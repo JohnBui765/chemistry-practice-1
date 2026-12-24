@@ -361,3 +361,25 @@ mark.pv { background: #fff0b3; color: inherit; border-radius: 3px; padding: 0 2p
 .sidekey .sv { background: #cfe3f4; } .sidekey .sh { background: #cdebc3; }
 .eqlist .eq { margin-top: 8px; }
 .keypad.dec button.go { grid-column: 1 / -1; }
+
+/* ---------- elements-v5: live scenes ---------- */
+.scene { width: 100%; }
+.sc-card { background: var(--surface); border: .5px solid var(--hair); border-radius: 16px; padding: 12px; margin: 8px 0; text-align: left; }
+.sc-title { font-weight: 700; margin-bottom: 6px; }
+svg.scsvg, .pic svg.scsvg, .qpic svg.scsvg { width: 100%; height: auto; max-height: 260px; display: block; }
+.pic .scene, .qpic .scene { flex-basis: 100%; }
+.sc-tl { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.sc-tl .btn { flex: none; min-height: 44px; }
+.sc-slider { flex: 1; min-width: 0; height: 44px; accent-color: var(--tint); }
+.sc-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; min-height: 44px; }
+.sc-row input[type=range] { flex: 1; min-width: 0; height: 44px; accent-color: var(--tint); }
+.sc-row .btn { min-width: 44px; min-height: 44px; flex: none; }
+.sc-cap { min-height: 40px; margin: 6px 0 0; }
+.sc-seg { margin: 4px 0; flex-wrap: wrap; }
+.sc-seg button { min-height: 44px; }
+.sc-tap { cursor: pointer; }
+.sc-rain { animation: scrain .5s ease-in both; }
+@keyframes scrain { from { transform: translateY(-14px); opacity: 0; } to { transform: translateY(14px); opacity: 1; } }
+.diagram .dtok { fill: var(--tint); }
+#sceneCheck.ok { background: var(--okf); color: #135a32; } #sceneCheck.bad { background: var(--badf); color: #7a1f1a; }
+@media (prefers-reduced-motion: reduce) { .sc-rain { animation: none; } }

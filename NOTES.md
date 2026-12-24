@@ -1,8 +1,29 @@
 # Elements — notes
 
-Current release: **elements-v4** (`VERSION` in `sw.js` and `js/engine/core.js`; cache `chemistry-practice-1-elements-v4`).
-Planned next (not yet approved): zone 4 (subshells and the filling order), zones 5–6 (ionic and covalent bonding, dot-and-cross), Rebuild on the table;
-then formulae, equations and the mole with a formula reader.
+Current release: **elements-v5** (`VERSION` in `sw.js` and `js/engine/core.js`; cache `chemistry-practice-1-elements-v5`).
+Planned next (not yet approved): release 6 (live equation balancer, filling ladder, build a molecule, aluminium cell, Mg and ATP, proteins,
+lead, arsenic and mercury), then the inorganic and organic tracks.
+
+## elements-v5: the body in action
+Why: the owner asked for real demonstrations in place of still pictures, with a heavy focus on elements in the human body
+(`chemistry-app-assessment/body-chemistry-assessment.md`, "Build release 5").
+**Acceptance list**
+- [x] A scene engine (`js/ui/scenes.js`): SVG scenes with Play, Step and a scrubbing slider; Reduce Motion jumps step by step and stops
+      the moving tokens; every scene's numbers come from the engine (`FACTS`, `saturation`, `transferOf`), not the drawing.
+- [x] Seven body scenes: haemoglobin with an oxygen slider, its S-shaped curve and carbon monoxide on 0–4 sites; the nerve signal
+      (Na⁺ in, K⁺ out, −70 to +30 mV) and the pump (3 Na⁺ out, 2 K⁺ in per ATP); calcium releasing a muscle and the bone formula;
+      carbonic anhydrase with and without zinc; iodine positions giving T4, T3 or reverse T3; enamel under acid, with and without fluoride;
+      the body by element, by mass or by atoms.
+- [x] Zone 5 pictures come alive: electron transfer (Mg → O) and sodium chloride solid, molten or dissolved with a bulb.
+- [x] Moving tokens run along the lit arrow on every process diagram (Uses, In the body, Where they meet).
+- [x] Zone 9, The chemistry of the body: ions as signals, metals inside proteins, bones, teeth and thyroid. Stage 1 questions are hands-on
+      (do it in the scene, then Check); Daily review of a body lesson starts with one of them. Worksheets keep stages 2–4.
+- [x] In the body: four new pages (sodium and potassium, calcium, iodine, fluoride), six in all, each with an In action scene; each says
+      it explains the chemistry and is not medical advice; no doses, no diet or supplement advice; sources NIH, WHO, CDC, OpenStax.
+- [x] 73 new words in 5 sections (bodyzone 25, nakb 12, calcium 12, iodine 12, fluoride 12), 482 in all.
+- [x] `VERSION` elements-v5; `js/engine/lessons-r5.js`, `js/ui/scenes.js` and `data/scene-facts.json` in `SHELL`.
+- [x] Tests: engine 81,608 checks (27 lessons × 50 seeds, scene goals and solves, FACTS, the Hill curve, hormone names, body pages);
+      browser checks for each scene driven to its goal, the three zone 9 runs, Reduce Motion and 320 px.
 
 ## elements-v4: formulae, equations, the mole, Where they meet
 Why: the owner approved `chemistry-app-assessment/release-4-plan.md` ("Build release 4"): the equations every crossover needs, then pages

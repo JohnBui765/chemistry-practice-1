@@ -250,7 +250,7 @@ export const LESSONS_R3 = [
       'Group 15 forms 3− ions, group 16 forms 2− ions, and group 17 forms 1− ions.',
       'Transition metals can form more than one ion. The Roman numeral gives the charge: iron(II) is Fe²⁺, iron(III) is Fe³⁺.',
       'A negative ion of one element ends in -ide: chlorine makes chloride, oxygen makes oxide.'],
-    pic: { t: 'transfer', a: 12, b: 8 }, cap: 'Magnesium gives 2 electrons to oxygen: Mg²⁺ and O²⁻',
+    pic: { t: 'scene', s: 'transfer', a: 12, b: 8 }, cap: 'Play it: magnesium gives 2 electrons to oxygen, Mg²⁺ and O²⁻ attract',
     make(stage) {
       const z = +pick(Object.keys(ION_OF)), e = BY(z), c = ION_OF[z], i = asIon(z);
       const wrongs = [1, 2, 3, -1, -2, -3].filter(x => x !== c).map(x => ionText({ s: e.s, c: x }));
@@ -304,7 +304,7 @@ export const LESSONS_R3 = [
       'In a dot-and-cross diagram the metal\'s electrons are crosses and the non-metal\'s are dots: [Na]⁺ [Cl]⁻, each with a full outer shell.',
       'The ions sit in a giant lattice, so ionic compounds have high melting points: sodium chloride melts at 801 °C.',
       'They conduct electricity only when molten or dissolved in water, because then the ions can move.'],
-    pic: { t: 'lattice' }, cap: 'Sodium chloride: Na⁺ and Cl⁻ ions in a lattice',
+    pic: { t: 'scene', s: 'lattice3' }, cap: 'Solid, molten or dissolved: does the bulb light?',
     make(stage) {
       const [za, zb] = pick(TRANSFER), t = transferOf(za, zb), name = tName(za, zb);
       if (stage === 1) {

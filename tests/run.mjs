@@ -22,7 +22,9 @@ async function page(w, h, opts) {
   p.errs = [];
   p.on('console', m => { if (m.type() === 'error') p.errs.push(m.text()); });
   p.on('pageerror', e => p.errs.push('pageerror: ' + e.message));
-  await p.setViewport(Object.assign({ width: w, height: h, deviceScaleFactor: 2, isMobile: w < 700, hasTouch: w < 700 }, opts || {}));
+  const o = Object.assign({}, opts || {}), rm = o.reducedMotion; delete o.reducedMotion;
+  await p.setViewport(Object.assign({ width: w, height: h, deviceScaleFactor: 2, isMobile: w < 700, hasTouch: w < 700 }, o));
+  if (rm) await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
   p.ctx = ctx;
   return p;
 }
@@ -46,7 +48,11 @@ async function answerRun(p, wrongAt) {
     if (!st || st.done) return st;
     if (st.locked) { await wait(150); if (await p.$('#nextBtn')) await p.click('#nextBtn'); continue; }
     const q = st.q, wrong = wrongAt && wrongAt.includes(st.i);
-    if (q.kind === 'num') {
+    if (q.kind === 'scene') {
+      await p.waitForSelector('#qPic .scene[data-on]');
+      if (!wrong) await H(p, s => __chem.sceneSet(s, '#qPic .scene'), q.solve);
+      await p.click('#sceneCheck');
+    } else if (q.kind === 'num') {
       const v = String(wrong ? q.answer + 1 : q.answer);
       for (const d of v) await p.click(`#keypad [data-k="${d}"]`);
       await p.click('#keypad [data-k="ok"]');
@@ -115,7 +121,7 @@ async function answerRun(p, wrongAt) {
   const p = await page(375, 812);
   await boot(p);
   await p.click('.tab[data-tab="learn"]'); await wait(200);
-  ok(await H(p, () => document.querySelectorAll('[data-lesson]').length) === 24, 'Learn lists 24 lessons');
+  ok(await H(p, () => document.querySelectorAll('[data-lesson]').length) === 27, 'Learn lists 27 lessons');
   if (SHOTS) await p.screenshot({ path: SHOTS + '/4-learn.png' });
   await p.click('[data-lesson="shells"]'); await wait(200);
   if (SHOTS) await p.screenshot({ path: SHOTS + '/5-lesson.png' });
@@ -233,11 +239,11 @@ async function answerRun(p, wrongAt) {
   const p = await page(375, 812);
   await boot(p);
   const secs = await H(p, () => __chem.words());
-  ok(secs.length === 21 && secs.reduce((a, s) => a + s[1], 0) === 409, 'words load: 21 sections, 409 entries');
+  ok(secs.length === 26 && secs.reduce((a, s) => a + s[1], 0) === 482, 'words load: 26 sections, 482 entries');
   ok((await H(p, () => __chem.search('dong vi'))).includes('word:atom:' + (await H(p, () => __chem.search('isotope')))[0].split(':')[2]), 'search "dong vi" finds isotope');
   await p.click('.tab[data-tab="learn"]'); await wait(200);
   await p.click('[data-open="words"]'); await wait(300);
-  ok(await H(p, () => !document.getElementById('pg').hidden && document.querySelectorAll('#pgBody [data-sec]').length === 21), 'Words lists 21 sections');
+  ok(await H(p, () => !document.getElementById('pg').hidden && document.querySelectorAll('#pgBody [data-sec]').length === 26), 'Words lists 26 sections');
   await p.type('#wq', 'dong vi'); await wait(200);
   ok(/isotope \(n\)/.test(await p.$eval('#whits', e => e.textContent)), 'typing "dong vi" shows isotope');
   await p.$eval('#wq', e => { e.value = ''; e.dispatchEvent(new Event('input')); });
@@ -352,7 +358,7 @@ async function answerRun(p, wrongAt) {
   const p = await page(375, 812);
   await boot(p);
   await p.click('.tab[data-tab="learn"]'); await wait(200);
-  for (const [id, sel] of [['boxes', '.pic .boxes'], ['order', '.pic svg.ordersvg'], ['lattice', '.pic svg.latsvg'], ['molecules', '.pic svg.dcsvg'], ['formulae', '.pic svg.trsvg']]) {
+  for (const [id, sel] of [['boxes', '.pic .boxes'], ['order', '.pic svg.ordersvg'], ['lattice', '.pic .scene svg.scsvg'], ['molecules', '.pic svg.dcsvg'], ['formulae', '.pic svg.trsvg']]) {
     await p.evaluate(id => document.querySelector(`[data-lesson="${id}"]`).click(), id); await wait(250);
     ok(await H(p, sel => !!document.querySelector('#lessonBody ' + sel), sel), id + ' lesson shows its picture');
     const wide = await H(p, () => Array.from(document.querySelectorAll('#lessonBody *')).filter(e => e.getBoundingClientRect().right > innerWidth + 1).length);
@@ -370,7 +376,7 @@ async function answerRun(p, wrongAt) {
   const saved = JSON.parse(await H(p, () => __chem.saved('chem.lessons')) || '{}');
   ok(saved.boxes && saved.boxes.mastered && saved.formulae && saved.molecules, 'new lessons saved as learned');
   await p.click('[data-open="body"]'); await wait(300);
-  ok(await H(p, () => document.querySelectorAll('#pgBody [data-use]').length) === 2, 'In the body: 2 pages');
+  ok(await H(p, () => document.querySelectorAll('#pgBody [data-use]').length) === 6, 'In the body: 6 pages');
   await p.click('[data-use="ironbody"]'); await wait(300);
   ok(/not medical advice/i.test(await p.$eval('#pgBody .body-note', e => e.textContent)), 'iron page says it is not medical advice');
   ok(await H(p, () => document.querySelectorAll('#pgBody .diagram .dstage').length === 8 && /class="darr back"/.test(document.querySelector('#pgBody .diagram').outerHTML)), 'iron diagram: 8 stages and the recycling loop');
@@ -479,6 +485,90 @@ async function answerRun(p, wrongAt) {
   const keys = await H(q, () => Array.from(document.querySelectorAll('#keypad button')).filter(b => b.offsetParent).map(b => b.getBoundingClientRect()));
   ok(!keys.length || keys.every(r => r.height >= 44 && r.bottom <= innerHeight + 1), '320 px: decimal keypad keys are 44 px and on screen');
   ok(q.errs.length === 0, 'no errors at 320 px zones 7–8: ' + q.errs.join(' | '));
+  await q.ctx.close();
+}
+
+/* ---------- 6f. the body in action (elements-v5): live scenes, zone 9, moving arrows ---------- */
+{
+  const p = await page(375, 812);
+  await boot(p);
+  ok((await H(p, () => __chem.scenes())).length === 9, 'nine scenes');
+  /* each body page has its scene; drive it to a state and read it back */
+  const drive = { ironbody: [{ p: 100, co: 0 }, s => s.o2 === 4], zincbody: [{ enzyme: true, converted: 2 }, s => s.converted === 2], nakb: [{ pumps: 2, fire: 1 }, s => s.naOut === 6 && s.kIn === 4 && s.fired === 1],
+    calcium: [{ t: 0.55 }, s => s.contracted === true], iodine: [{ sites: [1, 1, 1, 0] }, s => s.name === 'T3' && s.count === 3], fluoride: [{ fluoride: true, attacks: 2 }, s => s.fluoride && s.attacks === 2] };
+  for (const [id, [set, test]] of Object.entries(drive)) {
+    await H(p, id => { __chem.closeViews(); __chem.openUse(id); }, id); await wait(400);
+    ok(await H(p, () => !!document.querySelector('#pgBody .scene[data-on] svg')), id + ': In action scene drawn');
+    const st = await H(p, s => __chem.sceneSet(s, '#pgBody .scene'), set);
+    ok(st && test(st), id + ' scene state ' + JSON.stringify(st));
+    if (SHOTS) { await p.$eval('#pgBody .scene', e => e.scrollIntoView({ block: 'center' })); await wait(300); await p.screenshot({ path: SHOTS + '/r5-' + id + '.png' }); }
+  }
+  /* carbon monoxide: with 1 site taken, lung oxygen fills only 3 */
+  await H(p, () => { __chem.closeViews(); __chem.openUse('ironbody'); }); await wait(300);
+  ok((await H(p, () => __chem.sceneSet({ p: 100, co: 1 }, '#pgBody .scene'))).o2 === 3, 'CO on one site: 3 carry oxygen');
+  await p.click('#pgBody .sc-co\\+'); await wait(100);
+  ok((await H(p, () => __chem.sceneState('#pgBody .scene'))).co === 2, 'the CO button adds a site');
+  /* the nerve: Fire plays the signal; the pump button counts 3 out and 2 in */
+  await H(p, () => { __chem.closeViews(); __chem.openUse('nakb'); }); await wait(300);
+  await p.click('#pgBody .sc-pump'); await p.click('#pgBody .sc-fire'); await wait(4000);
+  const nv = await H(p, () => __chem.sceneState('#pgBody .scene'));
+  ok(nv.naOut === 3 && nv.kIn === 2 && nv.fired === 1 && nv.t === 1, 'nerve: pump 3 out 2 in, signal played to the end ' + JSON.stringify(nv));
+  /* the shelf: body by element, mass then atoms */
+  await H(p, () => __chem.closeViews()); await p.click('.tab[data-tab="learn"]'); await wait(200);
+  await p.click('[data-open="body"]'); await wait(300);
+  ok((await H(p, () => __chem.sceneState('#pgBody .scene'))).top === 'O', 'by mass, oxygen first');
+  await p.click('#pgBody [data-m="atoms"]'); await wait(100);
+  ok((await H(p, () => __chem.sceneState('#pgBody .scene'))).top === 'H', 'by atoms, hydrogen first');
+  if (SHOTS) { await p.$eval('#pgBody .scene', e => e.scrollIntoView({ block: 'center' })); await wait(200); await p.screenshot({ path: SHOTS + '/r5-bodyels.png' }); }
+  /* moving arrows on a process page */
+  await H(p, () => { __chem.closeViews(); __chem.openUse('water'); }); await wait(300);
+  await p.click('#dwrap [data-st="1"]').catch(() => {}); await wait(200);
+  ok(await H(p, () => document.querySelectorAll('#dwrap .dtok').length) === 3, 'process page: tokens move along the lit arrow');
+  await H(p, () => __chem.closeViews());
+  /* zone 5: electron transfer and the lattice in three states */
+  await p.click('.tab[data-tab="learn"]'); await wait(200);
+  await p.evaluate(() => document.querySelector('[data-lesson="ioncharge"]').click()); await wait(300);
+  await p.click('#lessonBody .sc-step'); await p.click('#lessonBody .sc-step'); await wait(100);
+  const tr = await H(p, () => __chem.sceneState('#lessonBody .scene'));
+  ok(tr.charge === 2, 'transfer: Mg gives 2 electrons by step 2 ' + JSON.stringify(tr));
+  if (SHOTS) { await p.$eval('#lessonBody .scene', e => e.scrollIntoView({ block: 'center' })); await wait(200); await p.screenshot({ path: SHOTS + '/r5-transfer.png' }); }
+  await p.click('#lesson [data-close="lesson"]'); await wait(150);
+  await p.evaluate(() => document.querySelector('[data-lesson="lattice"]').click()); await wait(300);
+  ok((await H(p, () => __chem.sceneState('#lessonBody .scene'))).conducts === false, 'solid salt: bulb off');
+  await p.click('#lessonBody [data-state="molten"]'); await wait(100);
+  ok((await H(p, () => __chem.sceneState('#lessonBody .scene'))).conducts === true, 'molten salt: bulb on');
+  if (SHOTS) { await p.$eval('#lessonBody .scene', e => e.scrollIntoView({ block: 'center' })); await wait(300); await p.screenshot({ path: SHOTS + '/r5-lattice.png' }); }
+  await p.click('#lesson [data-close="lesson"]'); await wait(150);
+  /* zone 9: each lesson run passes with hands-on questions in stage 1 */
+  for (const id of ['signals', 'proteins', 'bones']) {
+    await p.evaluate(id => document.querySelector(`[data-lesson="${id}"]`).click(), id); await wait(300);
+    ok(await H(p, () => !!document.querySelector('#lessonBody .scene')), id + ' lesson shows a live scene');
+    await p.click(`[data-go="${id}"]`); await wait(300);
+    if (SHOTS && id === 'proteins') { await p.waitForSelector('#qPic .scene[data-on]'); await wait(200); await p.screenshot({ path: SHOTS + '/r5-question.png' }); }
+    const end = await answerRun(p, [1]);
+    ok(end && end.done && end.res.filter(r => r.ok).length === 19, id + ': 19 of 20, a wrong hands-on answer counted');
+    await p.click('#runBack'); await wait(250);
+    await p.click('#lesson [data-close="lesson"]'); await wait(150);
+  }
+  ok(p.errs.length === 0, 'no errors in the body scenes: ' + p.errs.join(' | '));
+  await p.ctx.close();
+  /* 320 px and Reduce Motion: scenes fit, Play jumps a step, tokens stand still */
+  const q = await page(320, 640, { reducedMotion: true });
+  await boot(q);
+  for (const id of ['ironbody', 'nakb', 'calcium', 'iodine', 'fluoride', 'zincbody']) {
+    await H(q, id => { __chem.closeViews(); __chem.openUse(id); }, id); await wait(300);
+    const wide = await H(q, () => Array.from(document.querySelectorAll('#pgBody .scene *')).filter(e => e.getBoundingClientRect().right > innerWidth + 1).map(e => e.className.baseVal || e.className || e.tagName).slice(0, 3));
+    ok(!wide.length, '320 px ' + id + ' scene fits ' + wide.join(','));
+    const small = await H(q, () => Array.from(document.querySelectorAll('#pgBody .scene button')).filter(b => b.offsetParent && b.getBoundingClientRect().height < 44).length);
+    ok(small === 0, '320 px ' + id + ' scene buttons are 44 px');
+  }
+  await H(q, () => { __chem.closeViews(); __chem.openUse('calcium'); }); await wait(300);
+  await q.click('#pgBody .sc-play'); await wait(150);
+  ok((await H(q, () => __chem.sceneState('#pgBody .scene'))).t === 0.2, 'Reduce Motion: Play goes one step');
+  await H(q, () => { __chem.closeViews(); __chem.openUse('water'); }); await wait(300);
+  await q.click('#dwrap [data-st="1"]').catch(() => {}); await wait(200);
+  ok(await H(q, () => document.querySelectorAll('#dwrap .dtok').length === 3 && !document.querySelector('#dwrap animateMotion')), 'Reduce Motion: tokens stand still');
+  ok(q.errs.length === 0, 'no errors at 320 px scenes: ' + q.errs.join(' | '));
   await q.ctx.close();
 }
 

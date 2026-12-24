@@ -552,3 +552,104 @@
 13. odourless (adj) /ˈəʊdələs/: having no smell; carbon monoxide is colourless and odourless | không mùi
 > American books spell it odorless.
 14. ventilation (n) /ˌventɪˈleɪʃn/: the movement of fresh air into a room and of used air out of it | sự thông gió
+
+# bodyzone · The chemistry of the body · Hoá học trong cơ thể
+@ signals
+1. nerve impulse (n phr) /ˈnɜːv ˌɪmpʌls/: a signal that travels along a nerve cell as ions cross its membrane | xung thần kinh
+2. action potential (n phr) /ˌækʃn pəˈtenʃl/: the quick rise and fall in voltage across a cell membrane that carries a nerve signal | điện thế hoạt động
+3. resting potential (n phr) /ˌrestɪŋ pəˈtenʃl/: the voltage across the membrane of a nerve cell that is not sending a signal, about −70 mV | điện thế nghỉ
+4. voltage (n) /ˈvəʊltɪdʒ/: the difference in electrical energy between two points, measured in volts | hiệu điện thế, điện áp
+5. millivolt (n) /ˈmɪlivəʊlt/: one thousandth of a volt; its symbol is mV | milivôn (mV)
+> Read −70 mV as minus seventy millivolts.
+6. cell membrane (n phr) /ˈsel ˌmembreɪn/: the thin layer round a cell that controls what goes in and out | màng tế bào
+7. ion channel (n phr) /ˈaɪən ˌtʃænl/: a protein in a cell membrane that opens to let one kind of ion pass through | kênh ion
+8. sodium-potassium pump (n phr) /ˌsəʊdiəm pəˈtæsiəm ˌpʌmp/: a protein in the cell membrane that uses ATP to move 3 Na⁺ out of the cell and 2 K⁺ in | bơm natri-kali, bơm Na⁺/K⁺
+9. concentration (n) /ˌkɒnsnˈtreɪʃn/: the amount of a substance in a certain volume of liquid | nồng độ
+10. ATP (n) /ˌeɪ tiː ˈpiː/: adenosine triphosphate, the molecule that cells use to store and supply energy | ATP (adenosine triphosphate)
+> When ATP gives up its energy, it becomes ADP and phosphate.
+@ proteins
+11. haem group (n phr) /ˈhiːm ˌɡruːp/: the flat ring with an iron ion at its centre that binds oxygen in haemoglobin | nhóm heme
+> One haemoglobin molecule has four haem groups, so it can carry up to four oxygen molecules.
+12. binding site (n phr) /ˈbaɪndɪŋ ˌsaɪt/: the place on a protein where a particular molecule or ion attaches | vị trí liên kết, vị trí gắn
+13. affinity (n) /əˈfɪnəti/: how strongly one substance tends to bind to another; haemoglobin has a far higher affinity for carbon monoxide than for oxygen | ái lực
+14. oxygen saturation (n phr) /ˈɒksɪdʒən ˌsætʃəˌreɪʃn/: the percentage of haemoglobin's binding sites that are holding oxygen | độ bão hoà oxygen
+15. bind tightly (v phr) /ˌbaɪnd ˈtaɪtli/: to join so strongly that it is hard to come apart; carbon monoxide binds tightly to haem | liên kết bền chặt, gắn chặt
+16. cofactor (n) /ˈkəʊˌfæktə/: a metal ion or small molecule that an enzyme needs in order to work, such as Zn²⁺ in carbonic anhydrase | cofactor, yếu tố phụ trợ của enzyme [?]
+17. metalloprotein (n) /mɪˌtæləʊˈprəʊtiːn/: a protein that contains a metal ion, such as haemoglobin with iron | metalloprotein, protein chứa kim loại [?]
+@ bones
+18. mineral (n) /ˈmɪnərəl/: a solid inorganic substance found in nature, such as the calcium phosphate in bones | khoáng chất
+19. skeleton (n) /ˈskelɪtn/: the frame of bones that supports the body | bộ xương
+20. hydroxyapatite (n) /haɪˌdrɒksiˈæpətaɪt/: the hard calcium phosphate mineral in bones and teeth, Ca₁₀(PO₄)₆(OH)₂ | hydroxyapatite
+21. fluorapatite (n) /ˌflɔːrˈæpətaɪt/: a calcium phosphate mineral in which fluoride takes the place of hydroxide, Ca₁₀(PO₄)₆F₂ | fluorapatite [?]
+> It is also written Ca₅(PO₄)₃F, which is the same substance counted in half units.
+22. enamel (n) /ɪˈnæml/: the hard, white outer layer of a tooth | men răng
+23. demineralisation (n) /diːˌmɪnərəlaɪˈzeɪʃn/: the loss of minerals from teeth or bones, for example when acid dissolves enamel | sự khử khoáng, sự mất khoáng
+> American books spell it demineralization.
+24. remineralisation (n) /riːˌmɪnərəlaɪˈzeɪʃn/: the return of minerals to teeth or bones | sự tái khoáng hoá
+25. collagen (n) /ˈkɒlədʒən/: a strong protein that forms the flexible framework of bones, skin and tendons | collagen
+
+# nakb · Sodium and potassium in the body · Natri và kali trong cơ thể
+1. sodium (n) /ˈsəʊdiəm/: a soft, very reactive metal in Group 1; in the body it is always found as Na⁺ ions | sodium, natri
+> New Vietnamese textbooks write sodium; older books write natri.
+2. potassium (n) /pəˈtæsiəm/: a soft, very reactive metal in Group 1; in the body it is always found as K⁺ ions | potassium, kali
+> New Vietnamese textbooks write potassium; older books write kali.
+3. nerve cell (n phr) /ˈnɜːv ˌsel/: a cell that carries electrical signals round the body | tế bào thần kinh
+> The scientific name is neuron.
+4. axon (n) /ˈæksɒn/: the long, thin part of a nerve cell that carries signals away from the cell body | sợi trục, axon
+5. threshold (n) /ˈθreʃhəʊld/: the voltage, about −55 mV, that must be reached before a nerve cell fires | ngưỡng, điện thế ngưỡng
+6. depolarisation (n) /diːˌpəʊləraɪˈzeɪʃn/: a change in which the inside of a cell becomes less negative, as Na⁺ flows in | sự khử cực
+> American books spell it depolarization.
+7. repolarisation (n) /riːˌpəʊləraɪˈzeɪʃn/: the return of the voltage inside a cell to a negative value, as K⁺ flows out | sự tái phân cực
+8. myelin (n) /ˈmaɪəlɪn/: a fatty layer round many axons that insulates them, so that signals travel faster | bao myelin
+9. insulate sth (v) /ˈɪnsjuleɪt/: to cover sth so that electricity or heat cannot pass through it easily | cách điện, cách nhiệt
+10. fire (v) /ˈfaɪə/: of a nerve cell, to send an action potential | phát xung thần kinh
+11. rush in (phr v) /ˌrʌʃ ˈɪn/: to move in very quickly; when the channels open, Na⁺ ions rush in | ùa vào, tràn vào
+12. electrical signal (n phr) /ɪˌlektrɪkl ˈsɪɡnəl/: a message carried by moving charges, such as ions crossing a nerve cell membrane | tín hiệu điện
+
+# calcium · Calcium in the body · Canxi trong cơ thể
+1. contract (v) /kənˈtrækt/: of a muscle, to become shorter and tighter | co, co lại
+> As a noun meaning a written agreement, contract is stressed on the first syllable.
+2. contraction (n) /kənˈtrækʃn/: the shortening and tightening of a muscle | sự co cơ
+3. relax (v) /rɪˈlæks/: of a muscle, to become less tight and return to its resting length | giãn, giãn ra
+4. muscle fibre (n phr) /ˈmʌsl ˌfaɪbə/: one long, thin muscle cell | sợi cơ, tế bào cơ
+> American books spell it fiber.
+5. filament (n) /ˈfɪləmənt/: a very thin thread of protein inside a muscle fibre; there are thin and thick filaments | sợi mảnh và sợi dày trong tơ cơ [?]
+6. sarcoplasmic reticulum (n phr) /ˌsɑːkəˌplæzmɪk rɪˈtɪkjələm/: a network of tubes inside a muscle cell that stores Ca²⁺ ions | lưới cơ tương
+7. actin (n) /ˈæktɪn/: the protein that makes up most of the thin filaments in muscle | actin
+8. myosin (n) /ˈmaɪəsɪn/: the protein that makes up the thick filaments in muscle; its heads pull on the thin filaments | myosin
+9. troponin (n) /ˈtrəʊpənɪn/: a protein on the thin filaments that Ca²⁺ ions bind to | troponin
+10. slide past sth (phr v) /ˌslaɪd ˈpɑːst/: to move smoothly alongside sth; the thin filaments slide past the thick ones | trượt qua, trượt lên nhau
+11. calcium phosphate (n phr) /ˌkælsiəm ˈfɒsfeɪt/: a compound of calcium ions and phosphate ions, found in bones and teeth | calcium phosphate, canxi photphat
+12. tension (n) /ˈtenʃn/: the state of being pulled tight | sức căng, trạng thái căng
+
+# iodine · Iodine in the body · Iot trong cơ thể
+1. iodine (n) /ˈaɪədiːn/: a dark grey solid element in Group 17 that the body needs to make thyroid hormones | iodine, iot, i-ốt
+> New Vietnamese textbooks write iodine; older books write iot.
+2. iodide (n) /ˈaɪədaɪd/: the ion I⁻, the form in which iodine is absorbed and carried in the blood | iodide, ion iodua
+3. iodate (n) /ˈaɪədeɪt/: the ion IO₃⁻; potassium iodate is often added to salt | iodate
+4. thyroid gland (n phr) /ˈθaɪrɔɪd ˌɡlænd/: a gland in the front of the neck that makes hormones containing iodine | tuyến giáp
+5. gland (n) /ɡlænd/: an organ that makes substances, such as hormones, and releases them | tuyến
+6. hormone (n) /ˈhɔːməʊn/: a chemical messenger made in one part of the body and carried in the blood to act on another part | hormone, nội tiết tố
+7. thyroxine (n) /θaɪˈrɒksiːn/: the main thyroid hormone, T4, which contains four iodine atoms | thyroxine (T4)
+8. triiodothyronine (n) /traɪˌaɪədəʊˈθaɪrəniːn/: the thyroid hormone T3, which contains three iodine atoms | triiodothyronine (T3) [?]
+> Say tri-iodo, and count the atoms in the name: tri means three.
+9. thyroglobulin (n) /ˌθaɪrəʊˈɡlɒbjəlɪn/: the large protein in the thyroid gland on which thyroid hormones are built | thyroglobulin
+10. tyrosine (n) /ˈtaɪrəsiːn/: an amino acid; iodine is attached to tyrosine units to make thyroid hormones | tyrosine
+11. metabolism (n) /məˈtæbəlɪzəm/: all the chemical reactions that happen in a living thing | sự trao đổi chất, quá trình chuyển hoá
+12. metabolic rate (n phr) /ˌmetəˈbɒlɪk ˌreɪt/: how fast the body uses energy | tốc độ trao đổi chất
+
+# fluoride · Fluoride and teeth · Florua và răng
+1. fluoride (n) /ˈflɔːraɪd/: the ion F⁻, or a compound that contains it, such as sodium fluoride | fluoride, florua
+> New Vietnamese textbooks write fluoride; older books write florua.
+2. fluorine (n) /ˈflɔːriːn/: a pale yellow, very reactive, poisonous gas in Group 17, F₂ | fluorine, flo
+3. sodium fluoride (n phr) /ˌsəʊdiəm ˈflɔːraɪd/: NaF, an ionic compound added to many toothpastes | sodium fluoride, natri florua
+4. fluoridation (n) /ˌflɔːrɪˈdeɪʃn/: adding a small, controlled amount of fluoride to drinking water | sự bổ sung fluoride vào nước [?]
+5. tooth decay (n phr) /ˈtuːθ dɪˌkeɪ/: damage to a tooth caused by acid from bacteria, which can make a hole in it | sâu răng
+> The medical name is dental caries.
+6. plaque (n) /plæk/: a sticky layer of bacteria that forms on the teeth | mảng bám răng
+7. acid attack (n phr) /ˈæsɪd əˌtæk/: a time when acid in the mouth dissolves some of the mineral in enamel | sự tấn công của acid lên men răng
+8. weak base (n phr) /ˌwiːk ˈbeɪs/: a base that reacts only partly with an acid; fluoride is a weaker base than hydroxide | base yếu
+9. take the place of sth (phr) /ˌteɪk ðə ˈpleɪs əv/: to be used instead of sth; F⁻ takes the place of OH⁻ in enamel | thay thế cho, thế chỗ
+10. resist sth (v) /rɪˈzɪst/: to not be harmed or changed by sth; fluorapatite resists acid | chống lại, chịu được
+11. acid-resistant (adj) /ˌæsɪd rɪˈzɪstənt/: not easily damaged by acid | bền với acid, kháng acid
+12. sugar (n) /ˈʃʊɡə/: a sweet substance, such as sucrose or glucose, which bacteria in the mouth turn into acid | đường

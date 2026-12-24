@@ -12,15 +12,17 @@ elements. Made for the iPhone; it also runs on a laptop.
 - **The atom:** the nucleus and one ring per shell, the electrons turning slowly. **Build** adds the electrons one at a time,
   **− e⁻ / + e⁻** make ions (Na⁺ is 2, 8, like neon), **Subshells** shows the configuration and its orbital boxes.
   Shell counts come from the real configuration, and the card says where the planetary picture stops being true.
-- **Learn:** eight zones (inside the atom, electron shells, the periodic table, subshells, ionic bonding, covalent bonding, formulae and equations, the mole), 24 lessons, each with an idea, a picture and
+- **Learn:** nine zones (inside the atom, electron shells, the periodic table, subshells, ionic bonding, covalent bonding, formulae and equations, the mole, the chemistry of the body), 27 lessons, each with an idea, a picture and
   20 questions in four stages (key move, fill the step, whole question, speed round), and a zone check. A4 worksheets with answers.
-- **Words:** 213 chemistry words in ten sections, each line as *1. atom (n) /ˈætəm/: … | nguyên tử*, with a speaker, notes, search in
+- **Words:** 482 chemistry words in 26 sections, each line as *1. atom (n) /ˈætəm/: … | nguyên tử*, with a speaker, notes, search in
   English or Vietnamese (accents optional), Copy the list, and practice that comes back in Daily review. **Saying chemistry aloud**
   shows how symbols, formulae, ions and equations are read.
 - **Uses:** six pages (tap water, aluminium cans, sea salt, steel, cement, fertiliser), each with what you can see at home, the
   equation read aloud, a process diagram like IELTS Writing Task 1 (Next step lights each stage with its passive sentence), and
   **Write about it**: a 20-minute Task 1 answer with a word count, a checklist and a model answer.
-- **In the body:** how iron carries oxygen and how zinc helps carry carbon dioxide, each with a process diagram. These pages explain
+- **In the body:** six pages (iron, zinc, sodium and potassium, calcium, iodine, fluoride), each with a live scene to try (haemoglobin and
+  carbon monoxide, the nerve signal and its pump, a muscle contracting, the zinc enzyme, building thyroxine, enamel under acid) and a
+  process diagram, plus the body by element (by mass or by number of atoms). These pages explain
   the chemistry; they are not medical advice.
 - **Where they meet:** four everyday processes where inorganic and organic chemistry cross: photosynthesis and respiration, nitrogen from
   air to protein, soap and hard water, and the gas cooker. Each stage is tagged vô cơ or hữu cơ.

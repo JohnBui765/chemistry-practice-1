@@ -3,13 +3,14 @@
    Next step lights one stage and gives its sentence in the passive; Write about it is the Task 1 practice with a timer and a model. */
 import { S, save } from '../engine/core.js';
 import { sectionOf } from '../engine/words.js';
-import { esc, pushView, toast } from './ui.js';
+import { esc, pushView, reduced, toast } from './ui.js';
+import { sceneHTML } from './scenes.js';
 import { canSpeak, speak } from './voice.js';
 import { BODY, MEET, USES, entriesHTML, practiseSection, whenWords, wireSpeak } from './words.js';
 
 export const USE_ELS = [17, 13, 11, 26, 20, 7, 53];
 export const pageFor = z => (USES ? USES.pages.find(p => p.els.includes(z)) : null);
-export const BODY_ELS = [26, 30];
+export const BODY_ELS = [26, 30, 11, 19, 20, 15, 53, 9];
 export const bodyFor = z => (BODY ? BODY.pages.find(p => p.els.includes(z)) : null);
 /* a Uses page or an In the body page, by id */
 const pageById = id => (USES && USES.pages.find(p => p.id === id)) || (BODY && BODY.pages.find(p => p.id === id)) || (MEET && MEET.pages.find(p => p.id === id)) || null;
@@ -100,12 +101,13 @@ export function diagramSVG(d, cols, lit) {
   const pos = i => { const r = Math.floor(i / cols), c = i % cols, cc = r % 2 ? cols - 1 - c : c; return [cc * (W + GX), r * (H + GY)]; };
   const vw = cols * W + (cols - 1) * GX, vh = rows * H + (rows - 1) * GY;
   let arrows = '', boxes = '';
+  const legs = [];   /* each arrow's ends, for the moving tokens */
   d.stages.forEach((s, i) => {
     const [x, y] = pos(i), on = lit == null || lit === i, now = lit === i;
     if (i + 1 < n) {
       const [x2, y2] = pos(i + 1);
-      if (y2 === y) { const a = x2 > x ? [x + W + 4, x2 - 6] : [x - 4, x2 + W + 6]; arrows += `<line x1="${a[0]}" y1="${y + H / 2}" x2="${a[1]}" y2="${y + H / 2}" class="darr" marker-end="url(#dh)"/>`; }
-      else arrows += `<line x1="${x + W / 2}" y1="${y + H + 4}" x2="${x + W / 2}" y2="${y2 - 6}" class="darr" marker-end="url(#dh)"/>`;
+      if (y2 === y) { const a = x2 > x ? [x + W + 4, x2 - 6] : [x - 4, x2 + W + 6]; arrows += `<line x1="${a[0]}" y1="${y + H / 2}" x2="${a[1]}" y2="${y + H / 2}" class="darr" marker-end="url(#dh)"/>`; legs[i] = [a[0], y + H / 2, a[1], y + H / 2]; }
+      else { arrows += `<line x1="${x + W / 2}" y1="${y + H + 4}" x2="${x + W / 2}" y2="${y2 - 6}" class="darr" marker-end="url(#dh)"/>`; legs[i] = [x + W / 2, y + H + 4, x + W / 2, y2 - 6]; }
     }
     const lab = wrap(s.label, 18), extra = [];
     if (s.in) wrap(s.in, 22).forEach(l => extra.push(['din', l]));
@@ -128,7 +130,14 @@ export function diagramSVG(d, cols, lit) {
     else if (x1 === x2 && x1 === vw - W) arrows += `<path d="M${x1 + W} ${y1 + H / 2} H${vw + 20} V${y2 + H / 2} H${x2 + W + 6}" class="darr back" marker-end="url(#dh)"/>`;
     else arrows += `<path d="M${x1 + W / 2} ${y1} C ${x1 + W / 2} ${y1 - GY}, ${x2 + W / 2} ${y2 + H + GY}, ${x2 + W / 2} ${y2 + H + 6}" class="darr back" marker-end="url(#dh)"/>`;
   }
- const m = back > -1 ? 28 : 6;
+ /* moving tokens on the arrow out of the lit stage: what it passes on travels to the next stage */
+  if (lit != null && legs[lit]) {
+    const [a, b, c, e] = legs[lit];
+    arrows += [0, 1, 2].map(k => reduced()
+      ? `<circle cx="${a + (c - a) * (k + 1) / 4}" cy="${b + (e - b) * (k + 1) / 4}" r="4" class="dtok"/>`
+      : `<circle r="4" class="dtok"><animateMotion dur="1.5s" begin="${(k * 0.5).toFixed(1)}s" repeatCount="indefinite" path="M${a} ${b}L${c} ${e}"/></circle>`).join('');
+  }
+  const m = back > -1 ? 28 : 6;
   return `<svg class="diagram" viewBox="${-m} -6 ${vw + 2 * m} ${vh + 12}" role="img" aria-label="${esc(d.title)}"><defs><marker id="dh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="dhead"/></marker></defs>${arrows}${boxes}</svg>`;
 }
 const colsNow = () => (innerWidth >= 700 ? 4 : 2);
@@ -145,8 +154,8 @@ export function openUses() {
 /* ---------- the In the body shelf: elements with clear, well-established roles ---------- */
 export function openBody() {
   whenWords(() => {
-    const h = `<h1 style="margin-top:12px">In the body</h1><p class="small">How a few elements work inside the human body, each with a process diagram to describe. These pages explain the chemistry. They are not medical advice.</p><div class="card">` +
-      BODY.pages.map((p, i) => `<button type="button" class="item" data-use="${p.id}"><span class="dot">${i + 1}</span><span class="grow"><span class="t">${esc(p.title)}</span><br><span class="s">${esc(p.element)} · ${p.diagram.stages.length} stages${S.drafts[p.id] ? ' · draft saved' : ''}</span></span><span class="chev">›</span></button>`).join('') + '</div>';
+    const h = `<h1 style="margin-top:12px">In the body</h1><p class="small">How elements work inside the human body, each with a scene to try and a process diagram to describe. These pages explain the chemistry. They are not medical advice.</p>${sceneHTML('bodyels')}<div class="card">` +
+      BODY.pages.map((p, i) => `<button type="button" class="item" data-use="${p.id}"><span class="dot">${i + 1}</span><span class="grow"><span class="t">${esc(p.title)}</span><br><span class="s">${esc(p.element)} · ${p.scene ? 'live scene · ' : ''}${p.diagram.stages.length} stages${S.drafts[p.id] ? ' · draft saved' : ''}</span></span><span class="chev">›</span></button>`).join('') + '</div>';
     pushView('In the body', h, body => body.addEventListener('click', e => { const u = e.target.closest('[data-use]'); if (u) openUse(u.dataset.use); }));
   });
 }
@@ -171,6 +180,7 @@ export function openUse(id) {
       `<h2>What you can see at home</h2><div class="card">${p.observe.map(o => `<div class="item obs"><span class="grow"><span class="t">${esc(o.see)}</span><br><span class="s">${esc(o.why)}</span></span></div>`).join('')}</div>` +
       `<h2>${p.note ? 'What ' + esc(p.element.toLowerCase()) + ' does in the body' : 'Uses of ' + esc(p.element.toLowerCase())}</h2><ul class="points">${p.uses.map(u => `<li>${esc(u)}</li>`).join('')}</ul>` +
       (p.sides ? `<h2>Where the two sides meet</h2><p>${esc(p.sides)}</p>` : '') +
+      (p.scene ? `<h2>In action</h2>${sceneHTML(p.scene, p.sceneArgs)}` : '') +
       `<h2>${p.equations && p.equations.length ? 'The equations' : 'The equation'}</h2><div class="eqlist">` + [p.equation].concat(p.equations || []).map((q, i) => `<div class="eqn"><p class="eq">${esc(q.text)}</p><p class="small">“${esc(q.say)}”</p>${canSpeak() ? `<button type="button" class="btn quiet" data-say="${i}">▶ Hear it</button>` : ''}</div>`).join('') + '</div>' +
       `<h2>${esc(p.diagram.title)}</h2><div class="dwrap" id="dwrap">${diagramSVG(p.diagram, colsNow(), null)}</div>` +
       (p.diagram.stages.some(s => s.side) ? '<p class="sidekey"><span><i class="sv"></i>vô cơ: inorganic</span><span><i class="sh"></i>hữu cơ: organic</span><span>both: where they cross</span></p>' : '') +

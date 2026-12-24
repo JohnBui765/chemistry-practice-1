@@ -4,8 +4,9 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { withSeed } from '../js/engine/core.js';
 import { BY, EL, buildOrder, ionShells, matchName, neighbours, nobleLike, setElements, subshells } from '../js/engine/elements.js';
-import { LESSON, LESSONS, ZONES, checkQuestions, lessonQuestions } from '../js/engine/lessons.js';
+import { LESSON, LESSONS, ZONES, checkQuestions, lessonQuestions, reviewQuestions } from '../js/engine/lessons.js';
 import { AR, EQUATIONS, MOLAR, atomsOf, mr, sideAtoms } from '../js/engine/lessons-r4.js';
+import { BODY_MASS, FACTS, bodyAtoms, hormoneName, meets, o2Sites, saturation } from '../js/engine/lessons-r5.js';
 import { ENTRY, SECTIONS, fold, lessonWords, searchWords, sectionQuestions, setWords, wordFor } from '../js/engine/words.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -60,9 +61,11 @@ eq(neighbours(BY(11)).map(e => e.z).sort((a, b) => a - b), [3, 12, 19], 'sodium 
 eq(neighbours(BY(2)).map(e => e.z).sort((a, b) => a - b), [10], 'helium neighbours');
 
 /* ---------- the lessons: 50 seeded runs of each, every question answerable ---------- */
-eq(LESSONS.length, 24, 'twenty-four lessons');
-eq(ZONES.map(z => z.lessons.length), [3, 3, 3, 3, 3, 3, 3, 3], 'three per zone');
-eq(ZONES.map(z => z.id), ['atom', 'shells', 'table', 'subshells', 'ionic', 'covalent', 'equations', 'moles'], 'eight zones in order');
+eq(LESSONS.length, 27, 'twenty-seven lessons');
+eq(ZONES.map(z => z.lessons.length), [3, 3, 3, 3, 3, 3, 3, 3, 3], 'three per zone');
+eq(ZONES.map(z => z.id), ['atom', 'shells', 'table', 'subshells', 'ionic', 'covalent', 'equations', 'moles', 'body'], 'nine zones in order');
+const SCENE_NAMES = ['transfer', 'lattice3', 'hb', 'nerve', 'muscle', 'zinc', 'iodine', 'enamel', 'bodyels'];
+let sceneQs = 0;
 for (let seed = 1; seed <= 50; seed++) {
   withSeed(seed, () => {
     LESSONS.forEach(l => {
@@ -71,7 +74,11 @@ for (let seed = 1; seed <= 50; seed++) {
       qs.forEach((q, i) => {
         const tag = `${l.id} seed ${seed} q${i + 1} "${q.prompt}"`;
         ok(typeof q.prompt === 'string' && q.prompt.length > 5 && !/undefined|\bNaN\b|null/.test(q.prompt), tag + ' prompt');
-        if (q.kind === 'num') ok((q.dec ? Number.isFinite(q.answer) && String(q.answer).length <= 7 : Number.isInteger(q.answer)) && q.answer >= 0 && q.answer < 10000, tag + ' number answer ' + q.answer);
+        if (q.kind === 'scene') {
+          sceneQs++;
+          ok(SCENE_NAMES.includes(q.scene) && Array.isArray(q.goal) && q.goal.length && q.goal.every(g => g.key && ('eq' in g || 'min' in g || 'max' in g)), tag + ' scene goal');
+          ok(q.solve && typeof q.solve === 'object' && typeof q.answer === 'string' && q.answer.length > 3 && !/undefined|NaN/.test(q.answer), tag + ' scene answer and solve');
+        } else if (q.kind === 'num') ok((q.dec ? Number.isFinite(q.answer) && String(q.answer).length <= 7 : Number.isInteger(q.answer)) && q.answer >= 0 && q.answer < 10000, tag + ' number answer ' + q.answer);
         else {
           ok(Array.isArray(q.choices) && q.choices.length >= 2 && q.choices.includes(q.answer), tag + ' choices hold the answer');
           ok(new Set(q.choices).size === q.choices.length, tag + ' choices are different');
@@ -82,12 +89,23 @@ for (let seed = 1; seed <= 50; seed++) {
     ZONES.forEach(z => { const qs = checkQuestions(z.id); ok(qs.length === 12, z.id + ' check has 12'); });
   });
 }
+withSeed(3, () => ['signals', 'proteins', 'bones'].forEach(id => { const r = reviewQuestions(id, 2); ok(r[0].kind === 'scene' && r[1].kind !== 'scene', id + ' Daily review starts hands-on'); }));
+ok(sceneQs > 0, 'hands-on scene questions appear (' + sceneQs + ')');
+/* ---------- the body (elements-v5): facts the scenes use ---------- */
+eq([FACTS.rest, FACTS.peak, FACTS.pumpNa, FACTS.pumpK, FACTS.hbSites], [-70, 30, 3, 2, 4], 'nerve and haemoglobin facts');
+ok(saturation(FACTS.po2Lungs) > 0.95 && Math.abs(saturation(FACTS.p50) - 0.5) < 0.01 && saturation(FACTS.po2Tissue) > 0.6 && saturation(FACTS.po2Tissue) < 0.8, 'S-shaped curve: 50% at p50, lungs nearly full');
+eq([o2Sites(100, 0), o2Sites(100, 1), o2Sites(0, 0)], [4, 3, 0], 'oxygen sites with and without CO');
+eq([hormoneName([1, 1, 1, 1]), hormoneName([1, 1, 1, 0]), hormoneName([1, 0, 1, 1]), hormoneName([0, 0, 0, 0])], ['T4', 'T3', 'reverse T3', 'no iodine'], 'thyroid hormone names');
+eq(atomsOf(FACTS.hydroxyapatite), { Ca: 10, P: 6, O: 26, H: 2 }, 'hydroxyapatite atoms');
+ok(Object.values(BODY_MASS).reduce((a, b) => a + b, 0) > 98, 'six elements make about 99% of body mass');
+const ba = bodyAtoms(); ok(Object.entries(ba).sort((a, b) => b[1] - a[1])[0][0] === 'H' && Math.abs(Object.values(ba).reduce((a, b) => a + b, 0) - 100) < 0.5, 'by atoms, hydrogen first');
+ok(meets([{ key: 'o2', eq: 4 }, { key: 'p', min: 95 }], { o2: 4, p: 100 }) && !meets([{ key: 'o2', eq: 4 }], { o2: 3 }) && !meets([{ key: 'x', eq: 1 }], null), 'meets checks goals');
 /* ---------- the word lists (elements-v2): the owner's format, numbered from 1 in each section ---------- */
 const vocab = readFileSync(join(here, '..', 'data', 'vocabulary.txt'), 'utf8');
 const wr = setWords(vocab);
 eq(wr.problems, [], 'every vocabulary line parses');
-eq(SECTIONS.map(s => s.words.length).reduce((a, b) => a + b, 0), 409, 'word count');
-eq(SECTIONS.map(s => s.id), ['atom', 'shells', 'table', 'process', 'water', 'aluminium', 'salt', 'iron', 'cement', 'fertiliser', 'subshells', 'ionic', 'covalent', 'ironbody', 'zincbody', 'equations', 'moles', 'photo', 'nitrogen', 'soap', 'cooker'], 'sections in order');
+eq(SECTIONS.map(s => s.words.length).reduce((a, b) => a + b, 0), 482, 'word count');
+eq(SECTIONS.map(s => s.id), ['atom', 'shells', 'table', 'process', 'water', 'aluminium', 'salt', 'iron', 'cement', 'fertiliser', 'subshells', 'ionic', 'covalent', 'ironbody', 'zincbody', 'equations', 'moles', 'photo', 'nitrogen', 'soap', 'cooker', 'bodyzone', 'nakb', 'calcium', 'iodine', 'fluoride'], 'sections in order');
 SECTIONS.forEach(s => {
   ok(s.name && s.vi, s.id + ' has English and Vietnamese names');
   s.words.forEach((w, i) => {
@@ -124,7 +142,8 @@ uses.pages.forEach(p => {
 });
 /* ---------- In the body (elements-v3): iron and zinc, educational, never advice ---------- */
 const body = JSON.parse(readFileSync(join(here, '..', 'data', 'body.json'), 'utf8'));
-eq(body.pages.map(p => p.id), ['ironbody', 'zincbody'], 'body pages');
+eq(body.pages.map(p => p.id), ['ironbody', 'zincbody', 'nakb', 'calcium', 'iodine', 'fluoride'], 'body pages');
+body.pages.forEach(p => ok(SCENE_NAMES.includes(p.scene), p.id + ' has a live scene'));
 body.pages.forEach(p => {
   ok(/not medical advice/i.test(p.note), p.id + ' says it is not medical advice');
   const all = JSON.stringify(p);

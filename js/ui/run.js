@@ -3,6 +3,8 @@
 import { STAGE_TAG } from '../engine/lessons.js';
 import { picHTML } from './atom.js';
 import { $, closePage, esc, haptic, openPage } from './ui.js';
+import { meets } from '../engine/lessons-r5.js';
+import { sceneHTML, sceneState } from './scenes.js';
 
 let R = null;   /* { title, qs, i, typed, res: [{ ok, ms }], locked, onDone, shownAt } */
 export const runState = () => (R ? { i: R.i, n: R.qs.length, q: R.qs[R.i] || null, typed: R.typed, locked: R.locked, done: R.done, res: R.res.slice() } : null);
@@ -22,7 +24,12 @@ function show() {
   $('#qText').textContent = q.prompt;
   $('#qHint').textContent = (R.showStage && q.stage ? STAGE_TAG[q.stage] : '') + (q.hint ? (R.showStage && q.stage ? ' · ' : '') + q.hint : '');
   $('#qFb').className = 'feedback'; $('#qFb').innerHTML = '';
-  if (q.kind === 'num') {
+  if (q.kind === 'scene') {
+    /* a hands-on question: do it in the live scene, then Check (scored by the scene's own state) */
+    $('#qPic').innerHTML = sceneHTML(q.scene, q.args);
+    $('#keypad').hidden = true;
+    $('#qAns').innerHTML = '<button type="button" class="btn primary" id="sceneCheck">Check</button>';
+  } else if (q.kind === 'num') {
     $('#qAns').innerHTML = `<div class="typed" id="typed" aria-live="polite"></div>`;
     drawPad(!!q.dec);
     $('#keypad').hidden = false;
@@ -43,12 +50,13 @@ function key(k) {
 function answer(given) {
   const q = R.qs[R.i], ms = performance.now() - R.shownAt;
   /* a decimal answer allows its rounding (tol); every other answer must be exact */
-  const ok = q.kind === 'num' ? Math.abs(given - q.answer) <= (q.tol || 0) + 1e-9 : given === q.answer;
+  const ok = q.kind === 'num' ? Math.abs(given - q.answer) <= (q.tol || 0) + 1e-9 : q.kind === 'scene' ? given === true : given === q.answer;
   R.locked = true;
   R.res.push({ ok, ms, slow: ok && q.target && ms > q.target, q });
   haptic();
   const fb = $('#qFb');
   if (q.kind === 'num') $('#typed').classList.add(ok ? 'ok' : 'bad');
+  else if (q.kind === 'scene') { const b = $('#sceneCheck'); if (b) { b.disabled = true; b.classList.add(ok ? 'ok' : 'bad'); } }
   else document.querySelectorAll('#qAns .choice').forEach(b => {
     const c = q.choices[b.dataset.i];
     if (c === q.answer) b.classList.add('ok'); else if (c === given) b.classList.add('bad');
@@ -60,7 +68,7 @@ function answer(given) {
     R.next = setTimeout(next, q.target && ms > q.target ? 1200 : 650);
   } else {
     fb.className = 'feedback bad';
-    fb.innerHTML = `The answer is <b>${esc(q.answer)}</b>.${q.why ? ' ' + esc(q.why) : ''}<div class="btnrow"><button type="button" class="btn primary" id="nextBtn">Next</button></div>`;
+    fb.innerHTML = `${q.kind === 'scene' ? 'Not yet. It needs' : 'The answer is'} <b>${esc(q.answer)}</b>.${q.why ? ' ' + esc(q.why) : ''}<div class="btnrow"><button type="button" class="btn primary" id="nextBtn">Next</button></div>`;
     $('#nextBtn').focus({ preventScroll: true });
   }
   if (R.onAnswer) R.onAnswer(q, ok);
@@ -97,6 +105,7 @@ export function init() {
   drawPad(false);
   pad.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) key(b.dataset.k); });
   $('#qAns').addEventListener('click', e => {
+    if (e.target.id === 'sceneCheck' && R && !R.locked) { const q = R.qs[R.i]; answer(meets(q.goal, sceneState(document.querySelector('#qPic .scene')))); return; }
     const c = e.target.closest('.choice');
     if (c && R && !R.locked) answer(R.qs[R.i].choices[c.dataset.i]);
     if (e.target.id === 'runAgain' && R) { const o = R; startRun(Object.assign({}, o, { qs: o.again ? o.again() : o.qs, i: 0, typed: '', res: [], done: false })); }

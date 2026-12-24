@@ -1,0 +1,304 @@
+{
+ "facts": [
+  {
+   "id": "body-mass-O",
+   "value": 65.0,
+   "unit": "% of body mass",
+   "text": "O: 65.0% of body mass. The table reads: Oxygen 65.0, Carbon 18.5, Hydrogen 9.5, Nitrogen 3.2, Calcium 1.5, Phosphorus 1.0 (then K 0.4, S 0.3, Na 0.2, Cl 0.2, Mg 0.1). The six together make 98.7%.",
+   "source": {
+    "name": "Biology LibreTexts (De Anza College, Integrated Human Anatomy and Physiology I) — 2.9 Alternative Text Descriptions, text of Figure 2.1.1 (the OpenStax A&P element table)",
+    "url": "https://bio.libretexts.org/Courses/De_Anza_College/Integrated_Human_Anatomy_and_Physiology_-_I/02:_Chemical_Foundations_of_Life/2.09:_Alternative_Text_Descriptions"
+   },
+   "status": "verified"
+  },
+  {
+   "id": "body-mass-C",
+   "value": 18.5,
+   "unit": "% of body mass",
+   "text": "C: 18.5% of body mass. The table reads: Oxygen 65.0, Carbon 18.5, Hydrogen 9.5, Nitrogen 3.2, Calcium 1.5, Phosphorus 1.0 (then K 0.4, S 0.3, Na 0.2, Cl 0.2, Mg 0.1). The six together make 98.7%.",
+   "source": {
+    "name": "Biology LibreTexts (De Anza College, Integrated Human Anatomy and Physiology I) — 2.9 Alternative Text Descriptions, text of Figure 2.1.1 (the OpenStax A&P element table)",
+    "url": "https://bio.libretexts.org/Courses/De_Anza_College/Integrated_Human_Anatomy_and_Physiology_-_I/02:_Chemical_Foundations_of_Life/2.09:_Alternative_Text_Descriptions"
+   },
+   "status": "verified"
+  },
+  {
+   "id": "body-mass-H",
+   "value": 9.5,
+   "unit": "% of body mass",
+   "text": "H: 9.5% of body mass. The table reads: Oxygen 65.0, Carbon 18.5, Hydrogen 9.5, Nitrogen 3.2, Calcium 1.5, Phosphorus 1.0 (then K 0.4, S 0.3, Na 0.2, Cl 0.2, Mg 0.1). The six together make 98.7%.",
+   "source": {
+    "name": "Biology LibreTexts (De Anza College, Integrated Human Anatomy and Physiology I) — 2.9 Alternative Text Descriptions, text of Figure 2.1.1 (the OpenStax A&P element table)",
+    "url": "https://bio.libretexts.org/Courses/De_Anza_College/Integrated_Human_Anatomy_and_Physiology_-_I/02:_Chemical_Foundations_of_Life/2.09:_Alternative_Text_Descriptions"
+   },
+   "status": "verified"
+  },
+  {
+   "id": "body-mass-N",
+   "value": 3.2,
+   "unit": "% of body mass",
+   "text": "N: 3.2% of body mass. The table reads: Oxygen 65.0, Carbon 18.5, Hydrogen 9.5, Nitrogen 3.2, Calcium 1.5, Phosphorus 1.0 (then K 0.4, S 0.3, Na 0.2, Cl 0.2, Mg 0.1). The six together make 98.7%.",
+   "source": {
+    "name": "Biology LibreTexts (De Anza College, Integrated Human Anatomy and Physiology I) — 2.9 Alternative Text Descriptions, text of Figure 2.1.1 (the OpenStax A&P element table)",
+    "url": "https://bio.libretexts.org/Courses/De_Anza_College/Integrated_Human_Anatomy_and_Physiology_-_I/02:_Chemical_Foundations_of_Life/2.09:_Alternative_Text_Descriptions"
+   },
+   "status": "verified"
+  },
+  {
+   "id": "body-mass-Ca",
+   "value": 1.5,
+   "unit": "% of body mass",
+   "text": "Ca: 1.5% of body mass. The table reads: Oxygen 65.0, Carbon 18.5, Hydrogen 9.5, Nitrogen 3.2, Calcium 1.5, Phosphorus 1.0 (then K 0.4, S 0.3, Na 0.2, Cl 0.2, Mg 0.1). The six together make 98.7%.",
+   "source": {
+    "name": "Biology LibreTexts (De Anza College, Integrated Human Anatomy and Physiology I) — 2.9 Alternative Text Descriptions, text of Figure 2.1.1 (the OpenStax A&P element table)",
+    "url": "https://bio.libretexts.org/Courses/De_Anza_College/Integrated_Human_Anatomy_and_Physiology_-_I/02:_Chemical_Foundations_of_Life/2.09:_Alternative_Text_Descriptions"
+   },
+   "status": "verified"
+  },
+  {
+   "id": "body-mass-P",
+   "value": 1.0,
+   "unit": "% of body mass",
+   "text": "P: 1.0% of body mass. The table reads: Oxygen 65.0, Carbon 18.5, Hydrogen 9.5, Nitrogen 3.2, Calcium 1.5, Phosphorus 1.0 (then K 0.4, S 0.3, Na 0.2, Cl 0.2, Mg 0.1). The six together make 98.7%.",
+   "source": {
+    "name": "Biology LibreTexts (De Anza College, Integrated Human Anatomy and Physiology I) — 2.9 Alternative Text Descriptions, text of Figure 2.1.1 (the OpenStax A&P element table)",
+    "url": "https://bio.libretexts.org/Courses/De_Anza_College/Integrated_Human_Anatomy_and_Physiology_-_I/02:_Chemical_Foundations_of_Life/2.09:_Alternative_Text_Descriptions"
+   },
+   "status": "verified"
+  },
+  {
+   "id": "body-mass-order",
+   "value": [
+    "O",
+    "C",
+    "H",
+    "N"
+   ],
+   "unit": "order",
+   "text": "OpenStax A&P 2e 2.1 lists the body's most abundant elements in this order: \"oxygen (O), carbon (C), hydrogen (H), and nitrogen (N)\". Its own table is an image, so the numbers come from the LibreTexts text of the same table.",
+   "source": {
+    "name": "OpenStax Anatomy and Physiology 2e — 2.1 Elements and Atoms",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/2-1-elements-and-atoms-the-building-blocks-of-matter"
+   },
+   "status": "verified"
+  },
+  {
+   "id": "body-mass-alt",
+   "value": {
+    "O": 61,
+    "C": 23,
+    "H": 10,
+    "N": 2.6,
+    "Ca": 1.4,
+    "P": 1.1
+   },
+   "unit": "%",
+   "text": "A second table gives different values (O 61, C 23, H 10, N 2.6, Ca 1.4, P 1.1) and does not say whether they are by mass. Use the first table; the gap shows these figures are rounded estimates.",
+   "source": {
+    "name": "Chemistry LibreTexts — Fundamentals of GOB Chemistry 1.4 Chemical Elements and Symbols",
+    "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Fundamentals_of_General_Organic_and_Biological_Chemistry_(LibreTexts)/01:_Matter_and_Measurements/1.04:_Chemical_Elements_and_Symbols"
+   },
+   "status": "verified"
+  },
+  {
+   "id": "body-atoms-count",
+   "value": null,
+   "unit": "% of atoms",
+   "text": "No source opened gives the body's make-up by number of atoms. The scene can work it out from the mass table and relative atomic masses; hydrogen then comes first by number of atoms.",
+   "source": {
+    "name": "(none)",
+    "url": ""
+   },
+   "status": "not found"
+  },
+  {
+   "id": "resting-potential",
+   "value": -70,
+   "unit": "mV",
+   "text": "\"the difference in charge is measured at -70 mV, the value described as the resting membrane potential.\"",
+   "source": {
+    "name": "OpenStax Anatomy and Physiology 2e — 12.4 The Action Potential",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential"
+   },
+   "status": "verified"
+  },
+  {
+   "id": "threshold",
+   "value": -55,
+   "unit": "mV",
+   "text": "Stimulus channels help the cell \"to depolarize from -70 mV to -55 mV\"; at threshold the Na⁺ activation gate opens, \"allowing Na+ to rush into the cell.\"",
+   "source": {
+    "name": "OpenStax Anatomy and Physiology 2e — 12.4 The Action Potential",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential"
+   },
+   "status": "verified"
+  },
+  {
+   "id": "action-potential-peak",
+   "value": [
+    30,
+    40
+   ],
+   "unit": "mV",
+   "text": "A&P 2e: \"The membrane potential will reach +30 mV by the time sodium has entered the cell.\" Biology 2e 35.2: the neuron \"completely depolarizes to a membrane potential of about +40 mV.\" Use +30 to +40 mV.",
+   "source": {
+    "name": "OpenStax Anatomy and Physiology 2e 12.4; OpenStax Biology 2e 35.2",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential"
+   },
+   "status": "verified"
+  },
+  {
+   "id": "na-k-gradient",
+   "value": null,
+   "unit": "",
+   "text": "Biology 2e 35.2: \"potassium ions are maintained at high concentrations within the cell\" and \"sodium ions are maintained at high concentrations outside of the cell.\" K⁺ channels open on repolarisation, \"allowing K+ to leave the cell.\"",
+   "source": {
+    "name": "OpenStax Biology 2e — 35.2 How Neurons Communicate",
+    "url": "https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate"
+   },
+   "status": "verified"
+  },
+  {
+   "id": "na-k-pump",
+   "value": {
+    "Na_out": 3,
+    "K_in": 2,
+    "ATP": 1
+   },
+   "unit": "ions per ATP",
+   "text": "\"each Na+/K+ pump moves three Na+ ions out of the cell and two K+ ions into the cell for each ATP molecule that is used\". Biology 2e 35.2 says the same.",
+   "source": {
+    "name": "OpenStax Anatomy and Physiology 2e — 3.1 The Cell Membrane",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/3-1-the-cell-membrane"
+   },
+   "status": "verified"
+  },
+  {
+   "id": "hb-haem-groups",
+   "value": 4,
+   "unit": "haem groups, each binding one O₂",
+   "text": "\"Each hemoglobin molecule contains four iron-containing heme molecules\" and \"one hemoglobin molecule is capable of carrying up to four molecules of oxygen.\"",
+   "source": {
+    "name": "OpenStax Anatomy and Physiology 2e — 22.5 Transport of Gases",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-5-transport-of-gases"
+   },
+   "status": "verified"
+  },
+  {
+   "id": "hb-p50",
+   "value": [
+    26,
+    27
+   ],
+   "unit": "mmHg",
+   "text": "\"Adult hemoglobin has a P50 of about 26 to 27 mm Hg\". The same page gives about 98% saturation at about 100 mmHg and about 75% at about 40 mmHg.",
+   "source": {
+    "name": "Biology LibreTexts — Human Physiology (Open Path) 18.2 Gas Transport in the Blood",
+    "url": "https://bio.libretexts.org/Workbench/Human_Physiology:_A_Students_Open_Path_to_Understanding_the_Body/18:_Transport_and_Exchange_of_Respiratory_Gases/18.02:_Gas_Transport_in_the_Blood"
+   },
+   "status": "verified"
+  },
+  {
+   "id": "hb-hill",
+   "value": 2.8,
+   "unit": "(no unit)",
+   "text": "\"If n is set to 2.8, the theoretical curve of Y vs L gives the best, but still not perfect, fit to the experimental data.\"",
+   "source": {
+    "name": "Biology LibreTexts — Fundamentals of Biochemistry (Jakubowski and Flatt) 5.3 Oxygen-Binding Proteins and Allosterism",
+    "url": "https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/01:_Unit_I-_Structure_and_Catalysis/05:_Protein_Function/5.03:_A._Oxygen-Binding_Proteins_and_Allosterism"
+   },
+   "status": "verified"
+  },
+  {
+   "id": "po2-lungs",
+   "value": 104,
+   "unit": "mmHg",
+   "text": "\"The partial pressure of oxygen in alveolar air is about 104 mm Hg\". 22.5 adds that blood in the capillaries leaving the lungs is about 100 mmHg.",
+   "source": {
+    "name": "OpenStax Anatomy and Physiology 2e — 22.4 Gas Exchange",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange"
+   },
+   "status": "verified"
+  },
+  {
+   "id": "po2-tissues",
+   "value": 40,
+   "unit": "mmHg",
+   "text": "\"The partial pressure of oxygen in tissues is low, about 40 mm Hg\". 22.5: active muscle can lower it \"to about 20 mm Hg.\"",
+   "source": {
+    "name": "OpenStax Anatomy and Physiology 2e — 22.4 Gas Exchange",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-4-gas-exchange"
+   },
+   "status": "verified"
+  },
+  {
+   "id": "co-affinity",
+   "value": 200,
+   "unit": "times O₂ (more than)",
+   "text": "\"The binding affinity of carbon monoxide for hemoglobin is over 200 times greater than that of oxygen for hemoglobin.\" (Section 2.2). No source opened gives 250, so the scene should say \"more than 200 times\".",
+   "source": {
+    "name": "ATSDR — Toxicological Profile for Carbon Monoxide",
+    "url": "https://www.atsdr.cdc.gov/toxprofiles/tp201.pdf"
+   },
+   "status": "verified"
+  },
+  {
+   "id": "carbonic-anhydrase-rate",
+   "value": 1000000,
+   "unit": "reactions per second (kcat)",
+   "text": "\"When CA is present, the reaction is sped up to a rate of k = 10⁶ s⁻¹\" (about a million CO₂ molecules a second at each site). Neither page opened calls it the fastest enzyme, so say \"one of the fastest enzymes known\" only as our own words, or say \"about a million reactions a second\".",
+   "source": {
+    "name": "Chemistry LibreTexts — Bertini et al., Bioinorganic Chemistry 2.1 About Carbonic Anhydrase",
+    "url": "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Book3A_Bioinorganic_Chemistry_(Bertini_et_al.)/02:_The_Reaction_Pathways_of_Zinc_Enzymes_and_Related_Biological_Catalysts/2.01:_About_Carbonic_Anhydrase"
+   },
+   "status": "verified"
+  },
+  {
+   "id": "t4-t3-iodine",
+   "value": {
+    "T4": 4,
+    "T3": 3
+   },
+   "unit": "iodine atoms",
+   "text": "\"triiodothyronine (T3), a thyroid hormone with three iodines\" and \"thyroxine (T4), a thyroid hormone with four iodines.\" Iodine is attached to tyrosine units in thyroglobulin.",
+   "source": {
+    "name": "OpenStax Anatomy and Physiology 2e — 17.4 The Thyroid Gland",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-4-the-thyroid-gland"
+   },
+   "status": "verified"
+  },
+  {
+   "id": "hydroxyapatite",
+   "value": "Ca₁₀(PO₄)₆(OH)₂",
+   "unit": "formula",
+   "text": "Equation given: \"Ca10(PO4)6(OH)2 (s) ⇌ 10Ca2+ (aq) + 6PO43– (aq) + 2OH– (aq)\". OpenStax Chemistry writes the half unit Ca₅(PO₄)₃OH. ODS: \"More than 99% of calcium in the body is in the form of calcium hydroxyapatite.\"",
+   "source": {
+    "name": "Chemistry LibreTexts (Duke CHEM 110) — Acid-Base Chemistry in Tooth Decay",
+    "url": "https://chem.libretexts.org/Courses/Duke_University/CHEM_110_Honors_Writing_Projects/Duke_CHEM_110_Fall_2022:_Cox_and_Shorb/Acid-Base_Chemistry_in_Tooth_Decay"
+   },
+   "status": "verified"
+  },
+  {
+   "id": "fluorapatite",
+   "value": "Ca₅(PO₄)₃F (= Ca₁₀(PO₄)₆F₂)",
+   "unit": "formula",
+   "text": "\"fluoride ions help protect our teeth by reacting with hydroxylapatite to form fluorapatite, Ca5(PO4)3F\", \"replacing the strong base hydroxide with the weak base fluoride.\" Ca₁₀(PO₄)₆F₂ is the same formula doubled, to match Ca₁₀(PO₄)₆(OH)₂.",
+   "source": {
+    "name": "OpenStax Chemistry: Atoms First 2e — 15.3 Coupled Equilibria",
+    "url": "https://openstax.org/books/chemistry-atoms-first-2e/pages/15-3-coupled-equilibria"
+   },
+   "status": "verified"
+  },
+  {
+   "id": "muscle-calcium",
+   "value": null,
+   "unit": "",
+   "text": "\"This triggers the release of calcium ions (Ca++) from storage in the sarcoplasmic reticulum (SR)\"; Ca²⁺ binding to troponin lets tropomyosin \"slide away from the binding sites\"; for relaxation, \"ATP-driven pumps will move Ca++ out of the sarcoplasm back into the SR.\"",
+   "source": {
+    "name": "OpenStax Anatomy and Physiology 2e — 10.3 Muscle Fiber Contraction and Relaxation",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-3-muscle-fiber-contraction-and-relaxation"
+   },
+   "status": "verified"
+  }
+ ]
+}

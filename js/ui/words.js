@@ -40,7 +40,7 @@ export const entriesHTML = ws => `<div class="card wcard">${ws.map(w => entryHTM
 function wireSpeak(body) {
   body.addEventListener('click', e => { const b = e.target.closest('[data-speak]'); if (b) speak(b.dataset.speak); });
 }
-const GROUPS = [['Lessons', ['atom', 'shells', 'table', 'subshells', 'ionic', 'covalent', 'equations', 'moles']], ['Describing a process', ['process']], ['Uses in everyday life', ['water', 'aluminium', 'salt', 'iron', 'cement', 'fertiliser']], ['In the body', ['ironbody', 'zincbody']], ['Where they meet', ['photo', 'nitrogen', 'soap', 'cooker']]];
+const GROUPS = [['Lessons', ['atom', 'shells', 'table', 'subshells', 'ionic', 'covalent', 'equations', 'moles', 'bodyzone']], ['Describing a process', ['process']], ['Uses in everyday life', ['water', 'aluminium', 'salt', 'iron', 'cement', 'fertiliser']], ['In the body', ['ironbody', 'zincbody', 'nakb', 'calcium', 'iodine', 'fluoride']], ['Where they meet', ['photo', 'nitrogen', 'soap', 'cooker']]];
 
 /* ---------- the Words screen: search, then the sections ---------- */
 export function openWords() {

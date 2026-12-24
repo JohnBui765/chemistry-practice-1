@@ -3,6 +3,7 @@
 import { BY, capOf, subshells, sup } from '../engine/elements.js';
 import { MOLS, OUTER, transferOf } from '../engine/lessons-r3.js';
 import { AR, EQUATIONS, atomsOf, eqText, mr, sideAtoms } from '../engine/lessons-r4.js';
+import { sceneHTML } from './scenes.js';
 import { esc } from './ui.js';
 
 const DOT = '#1f2b33', CROSS = '#1d6a98';
@@ -151,6 +152,7 @@ export function molarHTML() {
 
 export function bondPic(p) {
   switch (p.t) {
+    case 'scene': return sceneHTML(p.s, p);
     case 'formula': return formulaHTML(p.f, p.mr);
     case 'balance': return balanceHTML(p.e);
     case 'triangle': return triangleSVG();
