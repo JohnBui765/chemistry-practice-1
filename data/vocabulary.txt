@@ -411,3 +411,144 @@
 12. essential (adj) /ɪˈsenʃl/: needed by the body, which cannot make it, so it must come from food | thiết yếu
 13. galvanised (adj) /ˈɡælvənaɪzd/: coated with a thin layer of zinc to stop the iron or steel underneath from rusting | mạ kẽm
 > American books spell it galvanized.
+
+# equations · Formulae and equations · Công thức và phương trình hoá học
+@ counting
+1. formula (n) /ˈfɔːmjələ/: a group of symbols and numbers that shows which atoms are in a substance and how many of each, such as H₂O | công thức hoá học
+> The plural is formulae in most British chemistry books, and formulas in American ones.
+2. compound (n) /ˈkɒmpaʊnd/: a substance made of two or more elements joined together by chemical bonds, such as water or salt | hợp chất
+> An element such as O₂ is a simple substance (đơn chất); a compound such as CO₂ is a hợp chất.
+3. bracket (n) /ˈbrækɪt/: one of a pair of marks ( ) put round a group of atoms; a subscript after a bracket counts everything inside it | dấu ngoặc đơn
+4. count sth (v) /kaʊnt/: to find how many there are of sth; to count the atoms in a formula, go through it symbol by symbol | đếm
+5. multiply sth by sth (v phr) /ˈmʌltɪplaɪ/: to add a number to itself a number of times; in Ca(OH)₂, both O and H are multiplied by 2 | nhân với
+6. total number of atoms (n phr) /ˌtəʊtl ˌnʌmbər əv ˈætəmz/: all the atoms in a formula added together; Ca(OH)₂ has 5 atoms in total | tổng số nguyên tử
+@ balancing
+7. chemical equation (n phr) /ˌkemɪkl ɪˈkweɪʒn/: a short way of showing a reaction, with the reactants on the left of an arrow and the products on the right | phương trình hoá học
+8. reactant (n) /riˈæktənt/: a substance that you start with in a chemical reaction | chất phản ứng, chất tham gia phản ứng
+9. product (n) /ˈprɒdʌkt/: a new substance that a chemical reaction makes | chất sản phẩm, sản phẩm
+10. balance sth (v) /ˈbæləns/: to make the number of atoms of each element the same on both sides of an equation | cân bằng (phương trình hoá học)
+> Balance an equation by changing the big numbers in front, never the small numbers inside a formula.
+11. coefficient (n) /ˌkəʊɪˈfɪʃnt/: the big number in front of a formula in an equation, which shows how many units of it react or form | hệ số
+12. conservation of mass (n phr) /ˌkɒnsəˌveɪʃn əv ˈmæs/: the rule that no atoms are made or destroyed in a reaction, so the total mass stays the same | định luật bảo toàn khối lượng
+13. state symbol (n phr) /ˈsteɪt ˌsɪmbl/: a letter or letters in brackets after a formula that show its state: (s), (l), (g) or (aq) | kí hiệu trạng thái
+> Say the word, not the letters: (aq) is aqueous, meaning dissolved in water.
+14. word equation (n phr) /ˈwɜːd ɪˌkweɪʒn/: an equation that uses the names of substances instead of their formulae, such as magnesium + oxygen → magnesium oxide | phương trình chữ
+15. symbol equation (n phr) /ˈsɪmbl ɪˌkweɪʒn/: an equation written with formulae, such as 2Mg + O₂ → 2MgO | phương trình hoá học viết bằng công thức
+@ mr
+16. relative formula mass (n phr) /ˌrelətɪv ˈfɔːmjələ ˌmæs/: the sum of the relative atomic masses of all the atoms in a formula; for H₂O it is 18 | khối lượng phân tử (tương đối), phân tử khối
+> Its symbol is Mr, and it has no unit.
+17. relative molecular mass (n phr) /ˌrelətɪv məˌlekjələ ˈmæs/: the relative formula mass of a substance made of molecules, such as water or carbon dioxide | phân tử khối
+18. Mr (symbol) /ˌem ˈɑː/: the symbol for relative formula mass, written with a small r; Mr of CO₂ = 44 | kí hiệu của khối lượng phân tử (Mr)
+> Say M R, never mister.
+19. Ar (symbol) /ˌeɪ ˈɑː/: the symbol for relative atomic mass, written with a small r; Ar of carbon = 12 | kí hiệu của nguyên tử khối (Ar)
+> Do not confuse it with Ar, the symbol for argon; the small r shows which one is meant.
+20. sum (n) /sʌm/: the number you get when you add numbers together | tổng
+21. add sth up (phr v) /ˌæd ˈʌp/: to put numbers together to find the total; add up the masses of all the atoms | cộng lại
+22. round sth (v) /raʊnd/: to change a number to the nearest whole number or to fewer decimal places; 35.45 rounded to one decimal place is 35.5 | làm tròn (số)
+23. decimal place (n phr) /ˌdesɪml ˈpleɪs/: the position of a digit after the decimal point; 24.79 has two decimal places | chữ số thập phân (sau dấu phẩy)
+> English writes a decimal point, 24.79; Vietnamese writes a comma, 24,79.
+
+# moles · The mole · Mol
+@ amount
+1. mole (n) /məʊl/: the unit for an amount of substance; one mole contains 6.02 × 10²³ particles | mol
+> Its symbol is mol. In everyday English, a mole is also a small animal that lives underground.
+2. amount of substance (n phr) /əˌmaʊnt əv ˈsʌbstəns/: how much of a substance there is, counted in moles; its symbol is n | lượng chất
+3. particle (n) /ˈpɑːtɪkl/: a very small piece of matter, such as an atom, a molecule or an ion | hạt, hạt vi mô
+4. Avogadro constant (n phr) /ˌævəˈɡɑːdrəʊ ˌkɒnstənt/: the number of particles in one mole of a substance, 6.02 × 10²³ | số Avogadro, hằng số Avogadro
+> Say Avogadro with the stress on GAH: a-vo-GAH-dro.
+5. number of moles (n phr) /ˌnʌmbər əv ˈməʊlz/: the amount of a substance in moles, worked out as mass divided by molar mass, n = m ÷ M | số mol
+6. molar mass (n phr) /ˌməʊlə ˈmæs/: the mass of one mole of a substance in grams; it has the same number as Mr, so for water it is 18 g/mol | khối lượng mol
+7. grams per mole (n phr) /ˌɡræmz pə ˈməʊl/: the unit of molar mass, written g/mol | gam trên mol (g/mol)
+@ reacting
+8. reacting mass (n phr) /riˌæktɪŋ ˈmæs/: the mass of a reactant used, or of a product made, in a reaction, worked out from a balanced equation | khối lượng các chất trong phản ứng [?]
+9. mole ratio (n phr) /ˈməʊl ˌreɪʃiəʊ/: the ratio of moles of substances in a reaction, given by the coefficients of the balanced equation | tỉ lệ mol, tỉ lệ số mol
+10. limiting reactant (n phr) /ˌlɪmɪtɪŋ riˈæktənt/: the reactant that is used up first and so decides how much product can form | chất hết, chất phản ứng hết
+> British books also say limiting reagent.
+11. in excess (phr) /ɪn ɪkˈses/: present in more than the amount needed, so some is left over after the reaction | dư, lấy dư
+> A reactant in excess is called chất dư in Vietnamese.
+12. used up (adj phr) /ˌjuːzd ˈʌp/: completely used in a reaction, so none is left | phản ứng hết, bị dùng hết
+13. theoretical yield (n phr) /ˌθɪəˌretɪkl ˈjiːld/: the largest mass of product that could form, worked out from the equation | lượng sản phẩm theo lí thuyết
+14. actual yield (n phr) /ˌæktʃuəl ˈjiːld/: the mass of product that is really made in an experiment | lượng sản phẩm thực tế
+15. percentage yield (n phr) /pəˌsentɪdʒ ˈjiːld/: the actual yield divided by the theoretical yield, multiplied by 100 | hiệu suất phản ứng (tính theo %)
+@ gases
+16. molar volume (n phr) /ˌməʊlə ˈvɒljuːm/: the volume that one mole of any gas takes up at a given temperature and pressure | thể tích mol (của chất khí)
+17. room temperature and pressure (n phr) /ˌruːm ˌtemprətʃər ən ˈpreʃə/: the conditions used for gas sums in Cambridge IGCSE, where one mole of gas takes up 24 dm³ | nhiệt độ và áp suất phòng
+> It is shortened to r.t.p.
+18. standard conditions (n phr) /ˌstændəd kənˈdɪʃnz/: 25 °C and 1 bar, used in Vietnamese textbooks, where one mole of gas takes up 24.79 L | điều kiện chuẩn (đkc)
+> Older Vietnamese books used đktc, 0 °C and 1 atm, with 22.4 L.
+19. bar (n) /bɑː/: a unit of pressure equal to 100,000 pascals, close to normal air pressure | bar (đơn vị áp suất)
+20. gas volume (n phr) /ˈɡæs ˌvɒljuːm/: the space that a gas takes up, worked out as moles multiplied by the molar volume | thể tích chất khí
+21. litre (n) /ˈliːtə/: a unit of volume equal to 1,000 cm³; its symbol is L | lít
+> American books spell it liter.
+22. cubic decimetre (n phr) /ˌkjuːbɪk ˈdesɪmiːtə/: a unit of volume, written dm³, the same as one litre | đềximét khối (dm³)
+23. cubic centimetre (n phr) /ˌkjuːbɪk ˈsentɪmiːtə/: a unit of volume, written cm³; 1,000 cm³ make 1 dm³ | xentimét khối (cm³)
+
+# photo · Light to sugar and back · Từ ánh sáng thành đường và ngược lại
+1. photosynthesis (n) /ˌfəʊtəʊˈsɪnθəsɪs/: the process in which green plants use light energy to make glucose and oxygen from carbon dioxide and water | quá trình quang hợp
+2. respiration (n) /ˌrespəˈreɪʃn/: the process in living cells that breaks down glucose with oxygen to release energy, giving carbon dioxide and water | hô hấp tế bào, quá trình hô hấp
+> In biology, respiration happens in cells; breathing is only the way air moves in and out of the lungs.
+3. chlorophyll (n) /ˈklɒrəfɪl/: the green substance in leaves that absorbs light for photosynthesis; it has a magnesium ion at its centre | chất diệp lục
+4. chloroplast (n) /ˈklɒrəplæst/: a small part of a plant cell that contains chlorophyll, where photosynthesis takes place | lục lạp
+5. pigment (n) /ˈpɪɡmənt/: a substance that gives colour to sth by absorbing some colours of light | sắc tố
+6. absorb light (v phr) /əbˌzɔːb ˈlaɪt/: to take in light energy; chlorophyll absorbs mostly red and blue light | hấp thụ ánh sáng
+7. glucose (n) /ˈɡluːkəʊs/: a simple sugar, C₆H₁₂O₆, made in photosynthesis and used by cells for energy | glucose
+8. starch (n) /stɑːtʃ/: a white substance made of many glucose units joined together, which plants use to store energy | tinh bột
+> Rice, potatoes and cassava are rich in starch.
+9. stoma (n) /ˈstəʊmə/: a tiny opening, usually on the underside of a leaf, that lets carbon dioxide in and oxygen and water vapour out | khí khổng
+> The plural is stomata.
+10. release sth (v) /rɪˈliːs/: to let sth go out or become free; photosynthesis releases oxygen into the air | giải phóng, thải ra
+11. carbon cycle (n phr) /ˈkɑːbən ˌsaɪkl/: the way carbon moves from the air into living things and back again | chu trình carbon
+12. organic compound (n phr) /ɔːˌɡænɪk ˈkɒmpaʊnd/: a compound of carbon, usually with hydrogen, such as glucose, fats and proteins | hợp chất hữu cơ
+> Carbon dioxide and carbonates contain carbon but are usually counted as inorganic.
+13. inorganic compound (n phr) /ˌɪnɔːˌɡænɪk ˈkɒmpaʊnd/: a compound that is not organic, such as water, salt or carbon dioxide | hợp chất vô cơ
+
+# nitrogen · From air to protein · Từ không khí đến protein
+1. nitrogen cycle (n phr) /ˈnaɪtrədʒən ˌsaɪkl/: the way nitrogen moves from the air into soil, plants and animals and back again | chu trình nitrogen
+2. nitrogen fixation (n phr) /ˌnaɪtrədʒən fɪkˈseɪʃn/: changing nitrogen gas from the air into compounds that plants can use, by bacteria or by factories | sự cố định nitrogen, sự cố định đạm
+3. root (n) /ruːt/: the part of a plant that grows under the ground and takes in water and minerals | rễ cây
+4. take sth up (phr v) /ˌteɪk ˈʌp/: to take a substance in; plant roots take up nitrate from the soil | hấp thụ, hút (chất dinh dưỡng)
+5. nitrifying bacteria (n phr) /ˌnaɪtrɪfaɪɪŋ bækˈtɪəriə/: bacteria in the soil that change ammonium into nitrite and then into nitrate | vi khuẩn nitrate hoá
+> Bacteria is a plural; one of them is a bacterium.
+6. amino acid (n phr) /əˌmiːnəʊ ˈæsɪd/: a small organic molecule containing nitrogen; living things join amino acids together to make proteins | amino acid
+7. protein (n) /ˈprəʊtiːn/: a large organic molecule made of many amino acids, needed for growth and repair in living things | protein, chất đạm
+8. excrete (v) /ɪkˈskriːt/: to get rid of waste substances from the body | bài tiết
+9. urine (n) /ˈjʊərɪn/: the liquid waste from the body, which contains urea | nước tiểu
+10. decompose (v) /ˌdiːkəmˈpəʊz/: to break down slowly into simpler substances after death | phân huỷ
+11. decomposer (n) /ˌdiːkəmˈpəʊzə/: a living thing, such as a bacterium or a fungus, that breaks down dead plants and animals | sinh vật phân giải
+12. synthesis (n) /ˈsɪnθəsɪs/: making a compound from simpler substances by chemical reactions | sự tổng hợp
+13. vital force (n phr) /ˌvaɪtl ˈfɔːs/: an old idea that organic compounds could only be made by living things, because they needed a special life force | lực sống
+> Wöhler's synthesis of urea in 1828 is usually told as the end of this idea, though historians say it faded more slowly.
+
+# soap · Soap and hard water · Xà phòng và nước cứng
+1. fat (n) /fæt/: a solid or liquid substance from animals or plants, made of esters of glycerol and fatty acids | chất béo
+2. vegetable oil (n phr) /ˌvedʒtəbl ˈɔɪl/: a fat that is liquid at room temperature, such as soybean or coconut oil | dầu thực vật
+3. ester (n) /ˈestə/: an organic compound made from an acid and an alcohol; fats and oils are esters | ester
+4. fatty acid (n phr) /ˌfæti ˈæsɪd/: a long-chain organic acid, such as stearic acid, found in fats and oils | acid béo
+5. glycerol (n) /ˈɡlɪsərɒl/: a sweet, thick, colourless liquid that is made together with soap | glycerol
+> It is also called glycerine.
+6. saponification (n) /səˌpɒnɪfɪˈkeɪʃn/: the reaction of a fat or oil with an alkali such as sodium hydroxide to make soap and glycerol | phản ứng xà phòng hoá
+7. hard water (n phr) /ˌhɑːd ˈwɔːtə/: water containing dissolved calcium and magnesium ions, which do not lather well with soap | nước cứng
+8. soft water (n phr) /ˌsɒft ˈwɔːtə/: water with few calcium or magnesium ions, which lathers easily with soap | nước mềm
+9. temporary hardness (n phr) /ˌtemprəri ˈhɑːdnəs/: hardness caused by calcium hydrogencarbonate, which can be removed by boiling | tính cứng tạm thời
+10. scum (n) /skʌm/: a grey solid that forms when soap reacts with calcium or magnesium ions in hard water | váng xà phòng, cặn xà phòng
+11. lather (n) /ˈlɑːðə/: the white bubbles made when soap is mixed with water | bọt xà phòng
+12. limescale (n) /ˈlaɪmskeɪl/: a hard white layer of calcium carbonate left inside kettles and pipes by hard water | cặn vôi, cáu cặn
+13. detergent (n) /dɪˈtɜːdʒənt/: a synthetic cleaning substance that, unlike soap, does not form scum in hard water | chất giặt rửa tổng hợp
+
+# cooker · The gas cooker · Bếp gas
+1. fuel (n) /ˈfjuːəl/: a substance that is burned to give heat or power | nhiên liệu
+2. hydrocarbon (n) /ˌhaɪdrəˈkɑːbən/: a compound made of carbon and hydrogen only, such as methane, propane or butane | hydrocarbon
+3. propane (n) /ˈprəʊpeɪn/: C₃H₈, a gas that is one of the two main parts of cooking gas | propane
+4. butane (n) /ˈbjuːteɪn/: C₄H₁₀, a gas that is the other main part of cooking gas | butane
+5. liquefied petroleum gas (n phr) /ˌlɪkwɪfaɪd pəˌtrəʊliəm ˈɡæs/: propane and butane kept as a liquid under pressure in a gas cylinder; it is shortened to LPG | khí dầu mỏ hoá lỏng (LPG)
+6. combustion (n) /kəmˈbʌstʃən/: burning; the reaction of a fuel with oxygen that gives out heat and light | sự cháy, sự đốt cháy
+7. complete combustion (n phr) /kəmˌpliːt kəmˈbʌstʃən/: burning with plenty of oxygen, so that a hydrocarbon gives only carbon dioxide and water | sự cháy hoàn toàn
+8. incomplete combustion (n phr) /ˌɪnkəmˌpliːt kəmˈbʌstʃən/: burning with too little oxygen, which gives carbon monoxide or carbon as well | sự cháy không hoàn toàn
+9. flame (n) /fleɪm/: the hot, bright gas that you see when sth burns | ngọn lửa
+> A clean gas flame is blue; a yellow, smoky flame shows that the burning is incomplete.
+10. soot (n) /sʊt/: black powder, mostly carbon, made when a fuel burns without enough air | muội than, bồ hóng
+11. limewater (n) /ˈlaɪmwɔːtə/: a solution of calcium hydroxide in water, used to test for carbon dioxide | nước vôi trong
+12. turn milky (v phr) /ˌtɜːn ˈmɪlki/: to become cloudy and white; limewater turns milky with carbon dioxide | hoá đục, vẩn đục
+13. odourless (adj) /ˈəʊdələs/: having no smell; carbon monoxide is colourless and odourless | không mùi
+> American books spell it odorless.
+14. ventilation (n) /ˌventɪˈleɪʃn/: the movement of fresh air into a room and of used air out of it | sự thông gió

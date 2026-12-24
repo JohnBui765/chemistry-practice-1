@@ -1,0 +1,504 @@
+{
+ "pages": [
+  {
+   "id": "photo",
+   "z": 6,
+   "els": [
+    6,
+    8,
+    12
+   ],
+   "title": "Light to sugar and back",
+   "element": "Carbon",
+   "hook": "How a leaf turns air and water into sugar, and how your cells turn that sugar back into air and water.",
+   "sides": "The inorganic side (vô cơ) is the carbon dioxide and water that a plant takes from the air and the soil. The organic side (hữu cơ) is the glucose and starch made in the leaf; chlorophyll is where the crossing happens, and respiration crosses back.",
+   "observe": [
+    {
+     "see": "A plant kept in a dark cupboard for a week turns pale and stops growing.",
+     "why": "Without light, chlorophyll cannot drive photosynthesis, so the plant cannot make new glucose."
+    },
+    {
+     "see": "A drop of iodine solution turns a slice of raw potato blue-black.",
+     "why": "The potato plant stored the glucose it made as starch, and iodine gives a blue-black colour with starch."
+    },
+    {
+     "see": "Leaves are green, and chlorophyll looks very like the haem in your blood when it is drawn.",
+     "why": "Both are built on the same kind of organic ring. Chlorophyll holds a magnesium ion at its centre, while haem holds an iron ion."
+    }
+   ],
+   "uses": [
+    "Rice fields in the Mekong Delta, where sunlight ends up as the starch in every grain",
+    "Green vegetables such as rau muống, coloured by chlorophyll",
+    "Every breath you breathe out, carrying carbon dioxide from respiration",
+    "Trees in city parks, which take in carbon dioxide and give out oxygen in the daytime"
+   ],
+   "equation": {
+    "text": "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ (light, chlorophyll)",
+    "say": "six C O two plus six aitch two oh, with light and chlorophyll, gives C six aitch twelve O six plus six O two"
+   },
+   "equations": [
+    {
+     "text": "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O",
+     "say": "C six aitch twelve O six plus six O two gives six C O two plus six aitch two oh"
+    }
+   ],
+   "diagram": {
+    "title": "How carbon moves from the air into sugar by photosynthesis and back to the air by respiration",
+    "loop": false,
+    "stages": [
+     {
+      "label": "Carbon dioxide from the air",
+      "icon": "air",
+      "side": "vo",
+      "caption": "First, carbon dioxide is taken in from the air through tiny openings in the leaf called stomata.",
+      "in": "CO₂ from the air"
+     },
+     {
+      "label": "Water from the soil",
+      "icon": "drop",
+      "side": "vo",
+      "caption": "At the same time, water is taken up from the soil by the roots and carried up to the leaves.",
+      "in": "H₂O from the soil"
+     },
+     {
+      "label": "Light absorbed",
+      "icon": "sun",
+      "side": "both",
+      "caption": "Next, sunlight is absorbed by chlorophyll, a green pigment with a magnesium ion at the centre of an organic ring.",
+      "in": "sunlight",
+      "cond": "chlorophyll (Mg²⁺)"
+     },
+     {
+      "label": "Glucose made",
+      "icon": "leaf",
+      "side": "both",
+      "caption": "The light energy is then used to turn the carbon dioxide and water into glucose, and oxygen is released into the air.",
+      "out": "O₂ to the air",
+      "cond": "in the chloroplasts"
+     },
+     {
+      "label": "Stored as starch",
+      "icon": "store",
+      "side": "huu",
+      "caption": "After that, some of the glucose is joined into starch and stored, for example in rice grains and potatoes.",
+      "out": "starch"
+     },
+     {
+      "label": "Starch used",
+      "icon": "plate",
+      "side": "huu",
+      "caption": "Later, the starch is broken back down into glucose, either by the plant itself or by a person or animal that eats it."
+     },
+     {
+      "label": "Respiration in cells",
+      "icon": "cell",
+      "side": "both",
+      "caption": "Next, the glucose reacts with oxygen inside living cells in respiration, and energy is released.",
+      "in": "+ O₂",
+      "out": "energy"
+     },
+     {
+      "label": "Carbon dioxide returned",
+      "icon": "air",
+      "side": "vo",
+      "caption": "Finally, carbon dioxide and water are given out, and the carbon dioxide returns to the air, where it can be used again.",
+      "out": "CO₂ and H₂O",
+      "back": 0
+     }
+    ]
+   },
+   "task": "The diagram below shows how carbon moves from the air into plants by photosynthesis and back to the air by respiration. Summarise the information by selecting and reporting the main features. Write at least 150 words.",
+   "model": "The diagram illustrates how carbon is taken from the air by plants during photosynthesis and returned to it through respiration.\n\nOverall, the process is a cycle of eight stages, which begins with carbon dioxide entering a leaf and ends with the same gas being released back into the atmosphere.\n\nFirst, carbon dioxide is absorbed from the air through small openings in the leaf, while water is drawn up from the soil by the roots. Next, sunlight is captured by chlorophyll, a green pigment that contains a magnesium ion. This energy is then used to convert the carbon dioxide and water into glucose, and oxygen is given off as a by-product.\n\nAfter that, some of the glucose is turned into starch and stored in places such as rice grains. The starch is later broken down into glucose again, either by the plant or by an animal that eats it. In the next stage, the glucose reacts with oxygen inside cells to release energy. Finally, carbon dioxide and water are produced, and the carbon dioxide returns to the air to begin the cycle again.",
+   "vocab": "photo",
+   "sources": [
+    {
+     "name": "OpenStax Biology 2e — 8.1 Overview of Photosynthesis",
+     "url": "https://openstax.org/books/biology-2e/pages/8-1-overview-of-photosynthesis"
+    },
+    {
+     "name": "OpenStax Biology 2e — 6.1 Energy and Metabolism",
+     "url": "https://openstax.org/books/biology-2e/pages/6-1-energy-and-metabolism"
+    },
+    {
+     "name": "OpenStax Biology 2e — 46.3 Biogeochemical Cycles",
+     "url": "https://openstax.org/books/biology-2e/pages/46-3-biogeochemical-cycles"
+    },
+    {
+     "name": "Imperial College London — Structure and Reactions of Chlorophyll",
+     "url": "https://www.ch.ic.ac.uk/local/projects/steer/chloro.htm"
+    }
+   ]
+  },
+  {
+   "id": "nitrogen",
+   "z": 7,
+   "els": [
+    7
+   ],
+   "title": "From air to protein",
+   "element": "Nitrogen",
+   "hook": "How nitrogen from a fertiliser factory ends up in the protein on your plate, and how it gets back to the soil.",
+   "sides": "The inorganic side (vô cơ) is nitrogen gas, ammonia, carbon dioxide and the ammonium and nitrate ions in the soil. The organic side (hữu cơ) is urea, amino acids and protein, and nitrogen crosses between the two sides several times: in the urea factory, in the soil, inside the plant and in decay.",
+   "observe": [
+    {
+     "see": "Farmers scatter small white pellets of urea (phân urê) on rice fields, and the leaves soon turn a darker green.",
+     "why": "In damp soil, the urea is broken down to ammonium, and bacteria change this into nitrate. The roots take these ions up and use the nitrogen to make proteins and chlorophyll."
+    },
+    {
+     "see": "A pile of rotting leaves or food waste slowly disappears and can smell of ammonia.",
+     "why": "Decomposers break down the proteins in the dead matter and release the nitrogen as ammonia and ammonium, which return to the soil."
+    },
+    {
+     "see": "The urea in a bag of fertiliser is exactly the same compound as the urea in urine.",
+     "why": "In 1828, Friedrich Wöhler made urea in a laboratory from ammonium cyanate, which was counted as inorganic. This is usually told as the moment chemists saw that organic compounds need no 'life force', although historians point out that the old idea faded gradually over many years."
+    }
+   ],
+   "uses": [
+    "Urea fertiliser (phân urê) for rice, maize and coffee across Vietnam",
+    "Protein foods such as fish, eggs, tofu and beans, all built with nitrogen from the soil",
+    "A urea solution used in some diesel lorries to clean their exhaust gases",
+    "Creams for dry skin, which often contain urea"
+   ],
+   "equation": {
+    "text": "2NH₃ + CO₂ → CO(NH₂)₂ + H₂O",
+    "say": "two N aitch three plus C O two gives C O, N aitch two, twice, plus aitch two oh"
+   },
+   "equations": [
+    {
+     "text": "NH₄OCN → CO(NH₂)₂",
+     "say": "N aitch four O C N, when heated, gives C O, N aitch two, twice"
+    }
+   ],
+   "diagram": {
+    "title": "How nitrogen moves from the air to fertiliser, into food and back to the soil",
+    "loop": false,
+    "stages": [
+     {
+      "label": "Ammonia from the air",
+      "icon": "reactor",
+      "side": "vo",
+      "caption": "First, nitrogen from the air is turned into ammonia by the Haber process, as shown on the page From air to fertiliser.",
+      "out": "NH₃",
+      "link": "fertiliser"
+     },
+     {
+      "label": "Urea made",
+      "icon": "pressure",
+      "side": "both",
+      "caption": "Next, the ammonia is reacted with carbon dioxide under high pressure, and urea, an organic compound, is produced.",
+      "in": "+ CO₂",
+      "cond": "about 200 atmospheres",
+      "out": "urea"
+     },
+     {
+      "label": "Spread on fields",
+      "icon": "field",
+      "side": "huu",
+      "caption": "The urea is then made into small pellets, transported to farms and spread on the fields.",
+      "out": "urea pellets"
+     },
+     {
+      "label": "Changed in the soil",
+      "icon": "pile",
+      "side": "both",
+      "caption": "In the soil, the urea is broken down to ammonium ions, which are then changed into nitrate ions by bacteria.",
+      "out": "NH₄⁺, then NO₃⁻"
+     },
+     {
+      "label": "Taken up by roots",
+      "icon": "plant",
+      "side": "vo",
+      "caption": "After that, the nitrate is dissolved in the soil water and taken up by the roots of the crop.",
+      "in": "nitrate in soil water"
+     },
+     {
+      "label": "Plant protein",
+      "icon": "leaf",
+      "side": "both",
+      "caption": "Inside the plant, the nitrogen is built into amino acids, which are joined together to make plant protein.",
+      "out": "amino acids and protein"
+     },
+     {
+      "label": "Eaten as food",
+      "icon": "person",
+      "side": "huu",
+      "caption": "Next, the plants are eaten by people and animals, and their protein is used to build the body's own proteins."
+     },
+     {
+      "label": "Back to the soil",
+      "icon": "recycle",
+      "side": "both",
+      "caption": "Finally, nitrogen is returned to the soil as urea in urine and in dead plants and animals, which are broken down by decomposers.",
+      "out": "urea and dead matter",
+      "back": 3
+     }
+    ]
+   },
+   "task": "The diagram below shows how nitrogen from the air is made into urea fertiliser and how it moves through plants and animals and back to the soil. Summarise the information by selecting and reporting the main features. Write at least 150 words.",
+   "model": "The diagram shows how nitrogen from the air is turned into urea fertiliser and how it then passes through crops and animals before returning to the soil.\n\nOverall, there are eight stages, starting with the production of ammonia in a factory and ending with nitrogen going back into the ground, where part of the process repeats.\n\nFirst, nitrogen from the air is converted into ammonia by the Haber process. Next, the ammonia is reacted with carbon dioxide at high pressure to produce urea, which is then made into pellets and spread on farmland. In the soil, the urea is broken down into ammonium, which is changed into nitrate by bacteria.\n\nAfter that, the nitrate is absorbed by the roots of crops and used to make amino acids, which are joined together to form plant protein. The plants are subsequently eaten by humans and animals, whose bodies use this protein to build their own. Finally, nitrogen is returned to the soil, both as urea in urine and in dead organisms that are broken down by decomposers, so it can be taken up by plants once again.",
+   "vocab": "nitrogen",
+   "sources": [
+    {
+     "name": "OpenStax Biology 2e — 46.3 Biogeochemical Cycles (the nitrogen cycle)",
+     "url": "https://openstax.org/books/biology-2e/pages/46-3-biogeochemical-cycles"
+    },
+    {
+     "name": "The Essential Chemical Industry — Urea",
+     "url": "https://essentialchemicalindustry.org/chemicals/urea.html"
+    },
+    {
+     "name": "University of Minnesota Extension — Fertilizer urea",
+     "url": "https://extension.umn.edu/nitrogen/fertilizer-urea"
+    },
+    {
+     "name": "Science History Institute — Friedrich Wöhler",
+     "url": "https://www.sciencehistory.org/education/scientific-biographies/friedrich-wohler/"
+    },
+    {
+     "name": "Complete Dictionary of Scientific Biography (Encyclopedia.com) — Wöhler, Friedrich",
+     "url": "https://www.encyclopedia.com/people/science-and-technology/chemistry-biographies/friedrich-wohler"
+    }
+   ]
+  },
+  {
+   "id": "soap",
+   "z": 11,
+   "els": [
+    11,
+    20
+   ],
+   "title": "Soap and hard water",
+   "element": "Sodium and calcium",
+   "hook": "Why soap is made from oil and caustic soda, and why it leaves a grey ring in hard water.",
+   "sides": "The organic side (hữu cơ) is the fat or oil, and the soap and glycerol made from it. The inorganic side (vô cơ) is sodium hydroxide and the calcium and magnesium ions in hard water; the two sides meet when soap is made and again when it turns into scum.",
+   "observe": [
+    {
+     "see": "In some places, soap makes very little lather and leaves a grey ring around the washbasin.",
+     "why": "The water is hard. Its calcium and magnesium ions react with the soap to form an insoluble solid, scum."
+    },
+    {
+     "see": "A hard white crust builds up inside an electric kettle.",
+     "why": "When water containing calcium hydrogencarbonate is heated, the compound breaks down and leaves solid calcium carbonate behind as limescale."
+    }
+   ],
+   "uses": [
+    "Bars of soap, including handmade soaps from coconut oil",
+    "Grey scum on bathroom tiles and a dull, greyish look on washed white clothes",
+    "Limescale inside kettles, water heaters and shower heads",
+    "Glycerol, the by-product of soap-making, in skin creams and toothpaste"
+   ],
+   "equation": {
+    "text": "fat or oil + sodium hydroxide → soap + glycerol (heat)",
+    "say": "fat or oil plus sodium hydroxide, when heated, gives soap plus glycerol"
+   },
+   "equations": [
+    {
+     "text": "2C₁₇H₃₅COONa + Ca²⁺ → (C₁₇H₃₅COO)₂Ca + 2Na⁺",
+     "say": "two molecules of sodium stearate plus a C A two plus ion give calcium stearate plus two N A plus ions"
+    },
+    {
+     "text": "Ca(HCO₃)₂ → CaCO₃ + H₂O + CO₂",
+     "say": "C A, aitch C O three, twice, when heated, gives C A C O three plus aitch two oh plus C O two"
+    }
+   ],
+   "diagram": {
+    "title": "How soap is made from fat, and how hard water turns it into scum and leaves limescale",
+    "loop": false,
+    "stages": [
+     {
+      "label": "Fat or oil",
+      "icon": "drop",
+      "side": "huu",
+      "caption": "First, an animal fat or a vegetable oil, such as coconut oil, is collected.",
+      "in": "fat or oil"
+     },
+     {
+      "label": "Alkali added",
+      "icon": "stir",
+      "side": "both",
+      "caption": "Next, the fat is mixed with sodium hydroxide solution, a strong alkali.",
+      "in": "+ NaOH(aq)"
+     },
+     {
+      "label": "Saponification",
+      "icon": "heat",
+      "side": "both",
+      "caption": "The mixture is then heated, and the fat is split into soap and glycerol in a reaction called saponification.",
+      "cond": "heat",
+      "out": "glycerol"
+     },
+     {
+      "label": "Soap bars",
+      "icon": "soap",
+      "side": "huu",
+      "caption": "After that, the soap, which is a sodium salt of fatty acids, is separated, dried and pressed into bars.",
+      "out": "bars of soap"
+     },
+     {
+      "label": "Washing in hard water",
+      "icon": "house",
+      "side": "both",
+      "caption": "When the soap is used with hard water, it reacts with the calcium and magnesium ions that are dissolved in the water.",
+      "in": "Ca²⁺ and Mg²⁺ in the water"
+     },
+     {
+      "label": "Scum",
+      "icon": "settle",
+      "side": "both",
+      "caption": "As a result, an insoluble grey scum is formed and little lather is produced, so more soap is needed.",
+      "out": "scum, (C₁₇H₃₅COO)₂Ca"
+     },
+     {
+      "label": "Limescale",
+      "icon": "kettle",
+      "side": "vo",
+      "caption": "Finally, when the same hard water is boiled in a kettle, calcium hydrogencarbonate breaks down and limescale is left inside.",
+      "cond": "boiling",
+      "out": "CaCO₃"
+     }
+    ]
+   },
+   "task": "The diagram below shows how soap is made from fat and what happens when it is used with hard water. Summarise the information by selecting and reporting the main features. Write at least 150 words.",
+   "model": "The diagram illustrates how soap is produced from fat or oil and what happens when this soap is used with hard water.\n\nOverall, the process consists of seven stages, beginning with the collection of fat or oil and ending with the formation of limescale when hard water is boiled.\n\nFirst, an animal fat or a vegetable oil, such as coconut oil, is obtained. Next, it is mixed with sodium hydroxide solution, which is a strong alkali. The mixture is then heated, and the fat is split into soap and glycerol in a reaction known as saponification. After that, the soap is separated from the mixture, dried and pressed into bars.\n\nAt the next stage, the soap is used for washing in hard water, where it reacts with dissolved calcium and magnesium ions. As a result, an insoluble grey scum is formed, very little lather is produced, and more soap is needed to get things clean. Finally, when the same hard water is boiled in a kettle, the calcium hydrogencarbonate in it breaks down, and a white layer of limescale is left behind.",
+   "vocab": "soap",
+   "sources": [
+    {
+     "name": "OpenStax Organic Chemistry — 27.2 Soap",
+     "url": "https://openstax.org/books/organic-chemistry/pages/27-2-soap"
+    },
+    {
+     "name": "Chemistry LibreTexts — Hard Water",
+     "url": "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_(Inorganic_Chemistry)/Descriptive_Chemistry/Main_Group_Reactions/Hard_Water"
+    }
+   ]
+  },
+  {
+   "id": "cooker",
+   "z": 6,
+   "els": [
+    6
+   ],
+   "title": "The gas cooker",
+   "element": "Carbon",
+   "hook": "What happens to the gas from a bình gas when you light the cooker, and why the flame should be blue.",
+   "note": "This page explains the chemistry of burning. It is not safety advice for using gas appliances.",
+   "sides": "The organic side (hữu cơ) is the fuel: propane and butane are hydrocarbons. The inorganic side (vô cơ) is the oxygen, carbon dioxide, water, carbon monoxide and limewater; burning is where the crossing happens.",
+   "observe": [
+    {
+     "see": "A gas cooker flame is blue and almost silent, and the bottom of the pan stays clean.",
+     "why": "With plenty of air, the gas burns completely, so only carbon dioxide and water are made."
+    },
+    {
+     "see": "When a burner's air holes are blocked, the flame turns yellow and the pan goes black underneath.",
+     "why": "With too little oxygen, the burning is incomplete. Glowing particles of carbon colour the flame yellow and are left on the pan as soot."
+    },
+    {
+     "see": "Many homes fit carbon monoxide alarms near gas cookers and boilers.",
+     "why": "Carbon monoxide has no colour and no smell, so people cannot notice it. It binds to haemoglobin much more strongly than oxygen does, so the blood carries less oxygen."
+    }
+   ],
+   "uses": [
+    "Gas cylinders (bình gas) in kitchens and street-food stalls across Vietnam",
+    "Camping stoves and cigarette lighters, which burn butane",
+    "Limewater, used in school laboratories to test for carbon dioxide",
+    "Carbon monoxide alarms near gas cookers and boilers"
+   ],
+   "equation": {
+    "text": "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O",
+    "say": "C three aitch eight plus five O two gives three C O two plus four aitch two oh"
+   },
+   "equations": [
+    {
+     "text": "2C₄H₁₀ + 13O₂ → 8CO₂ + 10H₂O",
+     "say": "two C four aitch ten plus thirteen O two gives eight C O two plus ten aitch two oh"
+    },
+    {
+     "text": "Ca(OH)₂ + CO₂ → CaCO₃ + H₂O",
+     "say": "C A, O aitch, twice, plus C O two gives C A C O three plus aitch two oh"
+    },
+    {
+     "text": "2C₃H₈ + 7O₂ → 6CO + 8H₂O",
+     "say": "two C three aitch eight plus seven O two gives six C O plus eight aitch two oh"
+    }
+   ],
+   "diagram": {
+    "title": "How cooking gas burns in a gas cooker, and what is produced with enough and with too little air",
+    "loop": false,
+    "stages": [
+     {
+      "label": "Gas cylinder",
+      "icon": "gas",
+      "side": "huu",
+      "caption": "First, liquefied petroleum gas, a mixture of propane and butane, is stored as a liquid under pressure in a gas cylinder.",
+      "cond": "under pressure"
+     },
+     {
+      "label": "Gas to the burner",
+      "icon": "tube",
+      "side": "huu",
+      "caption": "When the cooker is turned on, the liquid turns back into gas, which flows through a pipe to the burner."
+     },
+     {
+      "label": "Mixed with air",
+      "icon": "air",
+      "side": "both",
+      "caption": "At the burner, the gas is mixed with air, which supplies the oxygen that it needs to burn.",
+      "in": "+ air (O₂)"
+     },
+     {
+      "label": "Complete combustion",
+      "icon": "flame",
+      "side": "both",
+      "caption": "Next, the mixture is lit, and with enough air it burns completely with a blue flame, giving out heat.",
+      "cond": "blue flame",
+      "out": "heat"
+     },
+     {
+      "label": "Carbon dioxide and water",
+      "icon": "cool",
+      "side": "vo",
+      "caption": "Carbon dioxide and water vapour are produced and released into the air of the kitchen.",
+      "out": "CO₂ + H₂O"
+     },
+     {
+      "label": "Limewater test",
+      "icon": "tube",
+      "side": "vo",
+      "caption": "In a laboratory, the carbon dioxide can be identified with limewater, which turns milky as calcium carbonate is formed.",
+      "in": "limewater, Ca(OH)₂",
+      "out": "CaCO₃ (milky)"
+     },
+     {
+      "label": "Too little air",
+      "icon": "flame",
+      "side": "both",
+      "caption": "Finally, if too little air reaches the flame, combustion is incomplete, so poisonous carbon monoxide and soot are formed and the flame turns yellow.",
+      "cond": "yellow flame",
+      "out": "CO and soot"
+     }
+    ]
+   },
+   "task": "The diagram below shows how cooking gas burns in a gas cooker and what is produced when the air supply is good and when it is poor. Summarise the information by selecting and reporting the main features. Write at least 150 words.",
+   "model": "The diagram shows how the gas in a domestic cooker is burned and what is produced, depending on how much air reaches the flame.\n\nOverall, there are seven stages, starting with the storage of liquefied gas in a cylinder and ending with the harmful products that form when the supply of air is too low.\n\nFirst, a mixture of propane and butane is stored as a liquid under pressure in a gas cylinder. When the cooker is switched on, the liquid turns back into gas and flows through a pipe to the burner, where it is mixed with air. Next, the mixture is lit, and if there is enough oxygen, it burns completely with a blue flame and gives out heat.\n\nAfter that, carbon dioxide and water vapour are released into the kitchen. The carbon dioxide can be identified in a laboratory by passing it through limewater, which turns milky. Finally, if too little air reaches the flame, the gas burns incompletely, so the flame turns yellow and poisonous carbon monoxide and black soot are produced instead.",
+   "vocab": "cooker",
+   "sources": [
+    {
+     "name": "Chemguide — The combustion of alkanes and cycloalkanes",
+     "url": "https://www.chemguide.co.uk/organicprops/alkanes/oxygen.html"
+    },
+    {
+     "name": "Chemistry LibreTexts — Complete vs. Incomplete Combustion of Alkanes",
+     "url": "https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Supplemental_Modules_(Organic_Chemistry)/Alkanes/Reactivity_of_Alkanes/Complete_vs._Incomplete_Combustion_of_Alkanes"
+    },
+    {
+     "name": "CDC — Carbon Monoxide Poisoning Basics",
+     "url": "https://www.cdc.gov/carbon-monoxide/about/index.html"
+    },
+    {
+     "name": "Indiana University Chemistry Demonstrations — Limewater as an indicator of carbon dioxide gas",
+     "url": "https://www.chem.indiana.edu/faculty-research/faculty-resources/chemistry-demos/demo/limewater-as-indicator-of-carbon-dioxide-gas"
+    }
+   ]
+  }
+ ]
+}

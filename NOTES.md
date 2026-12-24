@@ -1,8 +1,28 @@
 # Elements — notes
 
-Current release: **elements-v3** (`VERSION` in `sw.js` and `js/engine/core.js`; cache `chemistry-practice-1-elements-v3`).
+Current release: **elements-v4** (`VERSION` in `sw.js` and `js/engine/core.js`; cache `chemistry-practice-1-elements-v4`).
 Planned next (not yet approved): zone 4 (subshells and the filling order), zones 5–6 (ionic and covalent bonding, dot-and-cross), Rebuild on the table;
 then formulae, equations and the mole with a formula reader.
+
+## elements-v4: formulae, equations, the mole, Where they meet
+Why: the owner approved `chemistry-app-assessment/release-4-plan.md` ("Build release 4"): the equations every crossover needs, then pages
+where inorganic and organic chemistry cross paths in real life.
+**Acceptance list**
+- [x] Zone 7, Formulae and equations: counting atoms (brackets and big numbers), balancing (20 equations, each checked by the tests),
+      relative formula mass from school Ar values (Cl 35.5).
+- [x] Zone 8, The mole: n = m ÷ M and the Avogadro constant; reacting masses through the mole ratio; gas volumes with both standards
+      side by side, 24 dm³ at r.t.p. (Cambridge 0620, 3.3) and 24.79 L at 25 °C and 1 bar (GDPT 2018), each question saying which.
+- [x] The keypad gains a decimal point (and puts ✓ on its own row) only for questions marked dec; a decimal answer accepts its rounding (tol 0.011).
+- [x] Pictures: a formula with its atom tally (and Mr), an equation with its atoms counted on each side, the n–m–M triangle,
+      the three steps of a reacting-mass sum, the two molar volumes.
+- [x] Where they meet (Learn): light to sugar and back, from air to protein, soap and hard water, the gas cooker. Every stage carries a
+      vô cơ, hữu cơ or both tag; extra equations each read aloud; loop arrows run down the margin when both ends are in the outside column.
+      Element cards (C, N, O, Na, Mg, Ca) link to them; a card now lists every page on any shelf about its element.
+- [x] 99 new words in 6 sections (equations 23, moles 23, photo 13, nitrogen 13, soap 13, cooker 14), 409 in all; Saying aloud adds
+      "Formulae, equations and moles".
+- [x] `VERSION` elements-v4; `js/engine/lessons-r4.js` and `data/meet.json` in `SHELL`.
+- [x] Tests: engine 71,638 checks (24 lessons × 50 seeds, every equation balances, Mr values, both molar volumes, every stage tagged);
+      browser 176 checks (new pictures, three new lessons run, the decimal keypad and its rounding, Where they meet, the magnesium card, 320 px).
 
 ## elements-v3: subshells, ionic bonding, covalent bonding, In the body
 Why: the owner approved the next stage (`chemistry-app-assessment/next-stage-assessment.md`): bonding before the organic and inorganic tracks,

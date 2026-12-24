@@ -5,6 +5,7 @@ import { dirname, join } from 'node:path';
 import { withSeed } from '../js/engine/core.js';
 import { BY, EL, buildOrder, ionShells, matchName, neighbours, nobleLike, setElements, subshells } from '../js/engine/elements.js';
 import { LESSON, LESSONS, ZONES, checkQuestions, lessonQuestions } from '../js/engine/lessons.js';
+import { AR, EQUATIONS, MOLAR, atomsOf, mr, sideAtoms } from '../js/engine/lessons-r4.js';
 import { ENTRY, SECTIONS, fold, lessonWords, searchWords, sectionQuestions, setWords, wordFor } from '../js/engine/words.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -59,9 +60,9 @@ eq(neighbours(BY(11)).map(e => e.z).sort((a, b) => a - b), [3, 12, 19], 'sodium 
 eq(neighbours(BY(2)).map(e => e.z).sort((a, b) => a - b), [10], 'helium neighbours');
 
 /* ---------- the lessons: 50 seeded runs of each, every question answerable ---------- */
-eq(LESSONS.length, 18, 'eighteen lessons');
-eq(ZONES.map(z => z.lessons.length), [3, 3, 3, 3, 3, 3], 'three per zone');
-eq(ZONES.map(z => z.id), ['atom', 'shells', 'table', 'subshells', 'ionic', 'covalent'], 'six zones in order');
+eq(LESSONS.length, 24, 'twenty-four lessons');
+eq(ZONES.map(z => z.lessons.length), [3, 3, 3, 3, 3, 3, 3, 3], 'three per zone');
+eq(ZONES.map(z => z.id), ['atom', 'shells', 'table', 'subshells', 'ionic', 'covalent', 'equations', 'moles'], 'eight zones in order');
 for (let seed = 1; seed <= 50; seed++) {
   withSeed(seed, () => {
     LESSONS.forEach(l => {
@@ -70,7 +71,7 @@ for (let seed = 1; seed <= 50; seed++) {
       qs.forEach((q, i) => {
         const tag = `${l.id} seed ${seed} q${i + 1} "${q.prompt}"`;
         ok(typeof q.prompt === 'string' && q.prompt.length > 5 && !/undefined|\bNaN\b|null/.test(q.prompt), tag + ' prompt');
-        if (q.kind === 'num') ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 10000, tag + ' number answer ' + q.answer);
+        if (q.kind === 'num') ok((q.dec ? Number.isFinite(q.answer) && String(q.answer).length <= 7 : Number.isInteger(q.answer)) && q.answer >= 0 && q.answer < 10000, tag + ' number answer ' + q.answer);
         else {
           ok(Array.isArray(q.choices) && q.choices.length >= 2 && q.choices.includes(q.answer), tag + ' choices hold the answer');
           ok(new Set(q.choices).size === q.choices.length, tag + ' choices are different');
@@ -85,8 +86,8 @@ for (let seed = 1; seed <= 50; seed++) {
 const vocab = readFileSync(join(here, '..', 'data', 'vocabulary.txt'), 'utf8');
 const wr = setWords(vocab);
 eq(wr.problems, [], 'every vocabulary line parses');
-eq(SECTIONS.map(s => s.words.length).reduce((a, b) => a + b, 0), 310, 'word count');
-eq(SECTIONS.map(s => s.id), ['atom', 'shells', 'table', 'process', 'water', 'aluminium', 'salt', 'iron', 'cement', 'fertiliser', 'subshells', 'ionic', 'covalent', 'ironbody', 'zincbody'], 'sections in order');
+eq(SECTIONS.map(s => s.words.length).reduce((a, b) => a + b, 0), 409, 'word count');
+eq(SECTIONS.map(s => s.id), ['atom', 'shells', 'table', 'process', 'water', 'aluminium', 'salt', 'iron', 'cement', 'fertiliser', 'subshells', 'ionic', 'covalent', 'ironbody', 'zincbody', 'equations', 'moles', 'photo', 'nitrogen', 'soap', 'cooker'], 'sections in order');
 SECTIONS.forEach(s => {
   ok(s.name && s.vi, s.id + ' has English and Vietnamese names');
   s.words.forEach((w, i) => {
@@ -133,6 +134,26 @@ body.pages.forEach(p => {
   const w = p.model.trim().split(/\s+/).length; ok(w >= 150 && w <= 200, p.id + ' model ' + w + ' words');
   ok(!!SECTIONS.find(s => s.id === p.vocab), p.id + ' word section');
   ok(p.sources.length >= 2 && p.sources.every(s => /^https:\/\//.test(s.url)), p.id + ' sources');
+});
+/* ---------- formulae, equations and moles (elements-v4) ---------- */
+EQUATIONS.forEach((e, i) => eq(sideAtoms(e[0]), Object.fromEntries(Object.keys(sideAtoms(e[0])).map(k => [k, sideAtoms(e[1])[k]])), 'equation ' + i + ' balances'));
+EQUATIONS.forEach((e, i) => eq(Object.keys(sideAtoms(e[0])).sort(), Object.keys(sideAtoms(e[1])).sort(), 'equation ' + i + ' same elements'));
+eq(atomsOf('Ca(OH)₂'), { Ca: 1, O: 2, H: 2 }, 'Ca(OH)₂ atoms');
+eq(atomsOf('(NH₄)₂SO₄'), { N: 2, H: 8, S: 1, O: 4 }, '(NH₄)₂SO₄ atoms');
+eq([mr('H₂O'), mr('CO₂'), mr('Ca(OH)₂'), mr('CaCO₃'), mr('NaCl'), mr('C₆H₁₂O₆'), mr('CO(NH₂)₂')], [18, 44, 74, 100, 58.5, 180, 60], 'Mr values');
+eq([MOLAR.cam.v, MOLAR.vn.v], [24, 24.79], 'molar volumes');
+ok(Object.keys(AR).length >= 18, 'Ar table');
+/* ---------- Where they meet: each stage on one side or where they cross ---------- */
+const meet = JSON.parse(readFileSync(join(here, '..', 'data', 'meet.json'), 'utf8'));
+eq(meet.pages.map(p => p.id), ['photo', 'nitrogen', 'soap', 'cooker'], 'meet pages');
+meet.pages.forEach(p => {
+  ok(p.sides && p.diagram.stages.every(s => ['vo', 'huu', 'both'].includes(s.side)), p.id + ' every stage has a side');
+  ok(p.diagram.stages.some(s => s.side === 'vo') && p.diagram.stages.some(s => s.side === 'huu'), p.id + ' has both sides');
+  ok(p.diagram.stages.every(s => s.label && s.icon && s.caption), p.id + ' stages');
+  p.diagram.stages.forEach((s, i) => { if (s.back != null) ok(s.back >= 0 && s.back < i, p.id + ' loop back'); });
+  const w = p.model.trim().split(/\s+/).length; ok(w >= 150 && w <= 200, p.id + ' model ' + w + ' words');
+  ok(!!SECTIONS.find(s => s.id === p.vocab) && p.sources.length >= 2 && p.sources.every(s => /^https:\/\//.test(s.url)), p.id + ' words and sources');
+  [p.equation].concat(p.equations || []).forEach(q => ok(q.text && q.say, p.id + ' equation read aloud'));
 });
 /* ---------- the service worker: every file of the app is in SHELL, and the versions match ---------- */
 const root = join(here, '..'), sw = readFileSync(join(root, 'sw.js'), 'utf8');

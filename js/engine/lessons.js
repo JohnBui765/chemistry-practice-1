@@ -6,6 +6,7 @@
 import { pick, rnd, shuffle } from './core.js';
 import { BY, CAT, EL, ionName, ionShells, kindOf, nobleLike, valence } from './elements.js';
 import { LESSONS_R3, ZONES_R3 } from './lessons-r3.js';
+import { LESSONS_R4, ZONES_R4 } from './lessons-r4.js';
 
 export const STAGES = [[1, 3], [2, 3], [3, 7], [4, 7]];
 export const STAGE_TAG = { 1: 'Key move', 2: 'Fill the step', 3: 'Whole question', 4: 'Speed round' };
@@ -35,7 +36,7 @@ export const ZONES = [
   { id: 'atom', name: 'Inside the atom', vi: 'Cấu tạo nguyên tử', lessons: ['particles', 'numbers', 'isotopes'] },
   { id: 'shells', name: 'Electron shells', vi: 'Lớp electron', lessons: ['shells', 'valence', 'ions'] },
   { id: 'table', name: 'The periodic table', vi: 'Bảng tuần hoàn', lessons: ['layout', 'families', 'trends'] }
-].concat(ZONES_R3);
+].concat(ZONES_R3, ZONES_R4);
 
 export const LESSONS = [
   /* ================= Zone 1: Inside the atom ================= */
@@ -278,7 +279,7 @@ export const LESSONS = [
     }
   }
 ];
-LESSONS.push(...LESSONS_R3);
+LESSONS.push(...LESSONS_R3, ...LESSONS_R4);
 export const LESSON = Object.fromEntries(LESSONS.map(l => [l.id, l]));
 export const ZONE = Object.fromEntries(ZONES.map(z => [z.id, z]));
 

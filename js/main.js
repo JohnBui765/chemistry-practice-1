@@ -14,8 +14,8 @@ import { $, init as initUi, showTab } from './ui/ui.js';
 import { init as initVoice } from './ui/voice.js';
 import { buildBlankTable, buildLessonSheet } from './ui/worksheets.js';
 import { SECTIONS, parseWords, searchWords, sectionQuestions } from './engine/words.js';
-import { countWords, diagramSVG, init as initUses, openBody, openUse, openUses } from './ui/uses.js';
-import { BODY, SAY, USES, init as initWords, loadWords, openSayAloud, openSection, openWords, sectionText } from './ui/words.js';
+import { countWords, diagramSVG, init as initUses, openBody, openMeet, openUse, openUses } from './ui/uses.js';
+import { BODY, MEET, SAY, USES, init as initWords, loadWords, openSayAloud, openSection, openWords, sectionText } from './ui/words.js';
 import { closeViews, viewDepth } from './ui/ui.js';
 
 /* ---------- updates: a new version installs in the background and waits for Update (as in Drill) ---------- */
@@ -58,7 +58,7 @@ window.__chem = {
   atom: atomState, card: () => (cardOpen() ? cardOpen().z : null), run: runState, game: gameState, zoom: zoomState,
   sheet: (id, seed) => { const r = buildLessonSheet(id, seed); return { pages: r.pages, size: r.bytes.length, head: String.fromCharCode(...r.bytes.slice(0, 8)), questions: r.questions.length }; },
   words: () => loadWords().then(() => SECTIONS.map(s => [s.id, s.words.length])), search: q => searchWords(q).map(w => w.key), sectionText, sectionQs: (id, n) => sectionQuestions(id, n),
-  parseWords, say: () => SAY, uses: () => USES, openWords, openSection, openSayAloud, openUses, openUse, openBody, body: () => BODY, countWords, diagram: (id, cols, lit) => diagramSVG((USES.pages.find(p => p.id === id) || BODY.pages.find(p => p.id === id)).diagram, cols, lit),
+  parseWords, say: () => SAY, uses: () => USES, openWords, openSection, openSayAloud, openUses, openUse, openBody, openMeet, body: () => BODY, meet: () => MEET, countWords, diagram: (id, cols, lit) => diagramSVG((USES.pages.find(p => p.id === id) || BODY.pages.find(p => p.id === id) || MEET.pages.find(p => p.id === id)).diagram, cols, lit),
   closeViews, viewDepth,
   blank: () => { const r = buildBlankTable({ first20: true }); return { size: r.bytes.length, head: String.fromCharCode(...r.bytes.slice(0, 8)) }; }
 };

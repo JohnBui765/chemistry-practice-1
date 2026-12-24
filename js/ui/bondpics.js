@@ -2,6 +2,7 @@
    electron transfer between ions, and an ionic lattice. Everything is drawn from the data, nothing is a stored image. */
 import { BY, capOf, subshells, sup } from '../engine/elements.js';
 import { MOLS, OUTER, transferOf } from '../engine/lessons-r3.js';
+import { AR, EQUATIONS, atomsOf, eqText, mr, sideAtoms } from '../engine/lessons-r4.js';
 import { esc } from './ui.js';
 
 const DOT = '#1f2b33', CROSS = '#1d6a98';
@@ -123,8 +124,38 @@ export function latticeSVG() {
   return s + '</svg>';
 }
 
+/* ---------- zones 7–8: a formula and its atoms, an equation with its atom count, the n = m ÷ M triangle, the three steps, the two molar volumes ---------- */
+export function formulaHTML(f, withMr) {
+  const a = atomsOf(f);
+  const tally = Object.entries(a).map(([k, v]) => `<span class="tally"><b>${esc(k)}</b> ${v}${withMr ? ` × ${AR[k]}` : ''}</span>`).join('');
+  return `<div class="fpic"><div class="fbig">${esc(f)}</div><div class="tallies">${tally}</div>${withMr ? `<div class="fsum">Mr = ${esc(String(mr(f)))}</div>` : ''}</div>`;
+}
+export function balanceHTML(i) {
+  const e = EQUATIONS[i], L = sideAtoms(e[0]), R = sideAtoms(e[1]);
+  const row = o => Object.entries(o).map(([k, v]) => `<span class="tally"><b>${esc(k)}</b> ${v}</span>`).join('');
+  return `<div class="fpic"><div class="fbig eqbig">${esc(eqText(e))}</div><div class="sides"><div><span class="small">left</span>${row(L)}</div><div><span class="small">right</span>${row(R)}</div></div></div>`;
+}
+export function triangleSVG() {
+  return `<svg class="trisvg" viewBox="0 0 200 150" role="img" aria-label="The triangle: m on top, n and M below; n = m ÷ M, m = n × M">
+<path d="M100 10 190 140H10z" fill="none" stroke="#1f2b33" stroke-width="2" stroke-linejoin="round"/><path d="M45 90h110M100 90v50" stroke="#1f2b33" stroke-width="1.6"/>
+<text x="100" y="70" text-anchor="middle" font-size="30" font-weight="700" fill="#1f2b33">m</text>
+<text x="66" y="128" text-anchor="middle" font-size="28" font-weight="700" fill="#1d6a98">n</text><text x="134" y="128" text-anchor="middle" font-size="28" font-weight="700" fill="#1f2b33">M</text>
+<text x="100" y="122" text-anchor="middle" font-size="18" fill="#5b6870">×</text></svg>`;
+}
+export function stepsHTML() {
+  return `<div class="steps"><span class="step">mass of A</span><span class="arr">÷ M →</span><span class="step">moles of A</span><span class="arr">× ratio →</span><span class="step">moles of B</span><span class="arr">× M →</span><span class="step">mass of B</span></div>`;
+}
+export function molarHTML() {
+  return `<div class="molar"><div><b>24 dm³</b><span>Cambridge, room temperature and pressure</span></div><div><b>24.79 L</b><span>Vietnamese books, 25 °C and 1 bar</span></div></div>`;
+}
+
 export function bondPic(p) {
   switch (p.t) {
+    case 'formula': return formulaHTML(p.f, p.mr);
+    case 'balance': return balanceHTML(p.e);
+    case 'triangle': return triangleSVG();
+    case 'steps': return stepsHTML();
+    case 'molar': return molarHTML();
     case 'boxes': return boxesHTML(p.z);
     case 'order': return orderSVG();
     case 'dc': return dcSVG(p.m);

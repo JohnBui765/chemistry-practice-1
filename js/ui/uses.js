@@ -5,14 +5,21 @@ import { S, save } from '../engine/core.js';
 import { sectionOf } from '../engine/words.js';
 import { esc, pushView, toast } from './ui.js';
 import { canSpeak, speak } from './voice.js';
-import { BODY, USES, entriesHTML, practiseSection, whenWords, wireSpeak } from './words.js';
+import { BODY, MEET, USES, entriesHTML, practiseSection, whenWords, wireSpeak } from './words.js';
 
 export const USE_ELS = [17, 13, 11, 26, 20, 7, 53];
 export const pageFor = z => (USES ? USES.pages.find(p => p.els.includes(z)) : null);
 export const BODY_ELS = [26, 30];
 export const bodyFor = z => (BODY ? BODY.pages.find(p => p.els.includes(z)) : null);
 /* a Uses page or an In the body page, by id */
-const pageById = id => (USES && USES.pages.find(p => p.id === id)) || (BODY && BODY.pages.find(p => p.id === id)) || null;
+const pageById = id => (USES && USES.pages.find(p => p.id === id)) || (BODY && BODY.pages.find(p => p.id === id)) || (MEET && MEET.pages.find(p => p.id === id)) || null;
+/* every page on any shelf that is about element z, with the words its button on the element card starts with */
+export function pagesFor(z) {
+  const out = [];
+  [[USES, 'Where you meet it'], [BODY, 'In your body'], [MEET, 'Where they meet']].forEach(([d, lead]) => { if (d) d.pages.filter(p => p.els.includes(z)).forEach(p => out.push([lead, p])); });
+  return out;
+}
+export const MEET_ELS = [6, 7, 8, 11, 12, 20];
 
 /* ---------- icons: a few strokes each, in a 32-unit box ---------- */
 const I = {
@@ -58,7 +65,14 @@ const I = {
   lungs: 'M16 4v11M16 12l-4 3M16 12l4 3M11 9c-4 2-7 8-7 14 0 3 4 4 7 2l1-14M21 9c4 2 7 8 7 14 0 3-4 4-7 2l-1-14',
   muscle: 'M5 22c2-8 6-12 11-12 4 0 6 3 5 6l7 2M5 22c5 2 12 2 18-1M14 10l-2-5h-3',
   store: 'M5 12h22v14H5zM9 12V7h14v5M5 18h22',
-  enzyme: 'M5 16a11 11 0 1 0 22 0 11 11 0 1 0-22 0M21 9l-5 7 5 7M13 16a2 2 0 1 0 0.01 0'
+  enzyme: 'M5 16a11 11 0 1 0 22 0 11 11 0 1 0-22 0M21 9l-5 7 5 7M13 16a2 2 0 1 0 0.01 0',
+  /* Where they meet (elements-v4) */
+  leaf: 'M6 26C6 12 14 5 27 5c0 13-7 21-21 21zM6 26 18 14',
+  flame: 'M16 3c5 6 8 10 8 16a8 8 0 0 1-16 0c0-4 2-6 4-8 0 3 1 5 3 6-1-5 0-10 1-14z',
+  kettle: 'M7 13h16l2 13H5zM10 13a6 6 0 0 1 12 0M25 16l4-3M13 6h6',
+  soap: 'M5 14h22v10a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3zM10 10a2 2 0 1 0 0.01 0M17 7a3 3 0 1 0 0.01 0M23 10a1.5 1.5 0 1 0 0.01 0',
+  tube: 'M12 3h8M13 3v20a3 3 0 0 0 6 0V3M13 15h6',
+  person: 'M16 9a4 4 0 1 0 0.01 0M8 28c0-7 4-11 8-11s8 4 8 11'
 };
 const icon = (k, x, y, s) => `<g transform="translate(${x} ${y}) scale(${s / 32})"><path d="${I[k] || 'M16 6a10 10 0 1 0 0.01 0'}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>`;
 /* break a label into lines of about n characters */
@@ -71,11 +85,18 @@ function wrap(t, n) {
 const tspans = (lines, x, y, dy, cls) => lines.map((l, i) => `<text x="${x}" y="${y + i * dy}" class="${cls}" text-anchor="middle">${esc(l)}</text>`).join('');
 
 /* ---------- the diagram: a snake of numbered boxes, two columns on a phone and four on a wide screen ---------- */
+/* Where they meet: which side of chemistry a stage is on (vô cơ inorganic, hữu cơ organic, or where they cross) */
+const SIDE = { vo: [['vô cơ', 'sv']], huu: [['hữu cơ', 'sh']], both: [['vô cơ', 'sv'], ['hữu cơ', 'sh']] };
+function sidePill(side, right, top) {
+  const parts = SIDE[side] || [], w = 38;
+  return parts.map(([t, c], i) => { const x = right - (parts.length - i) * (w + 2); return `<rect x="${x}" y="${top}" width="${w}" height="15" rx="7.5" class="${c}"/><text x="${x + w / 2}" y="${top + 11}" text-anchor="middle" class="dside">${t}</text>`; }).join('');
+}
 export function diagramSVG(d, cols, lit) {
   const W = 150, GX = 36, GY = 40, n = d.stages.length, rows = Math.ceil(n / cols);
   /* every box as tall as the fullest one needs */
   const lines = s => wrap(s.label, 18).length * 15 + ['in', 'out', 'cond'].reduce((a, k) => a + (s[k] ? wrap((k === 'out' ? '→ ' : '') + s[k], 22).length * 13 : 0), 0);
-  const H = Math.max(104, 66 + Math.max(...d.stages.map(lines)));
+  const tagged = d.stages.some(st => st.side);
+  const H = Math.max(104, 66 + Math.max(...d.stages.map(lines))) + (tagged ? 22 : 0);
   const pos = i => { const r = Math.floor(i / cols), c = i % cols, cc = r % 2 ? cols - 1 - c : c; return [cc * (W + GX), r * (H + GY)]; };
   const vw = cols * W + (cols - 1) * GX, vh = rows * H + (rows - 1) * GY;
   let arrows = '', boxes = '';
@@ -91,6 +112,7 @@ export function diagramSVG(d, cols, lit) {
     if (s.out) wrap('→ ' + s.out, 22).forEach(l => extra.push(['dout', l]));
     if (s.cond) wrap(s.cond, 22).forEach(l => extra.push(['dcond', l]));
     boxes += `<g class="dstage${on ? '' : ' dim'}${now ? ' now' : ''}" data-st="${i}"><rect x="${x}" y="${y}" width="${W}" height="${H}" rx="14" class="dbox"/>` +
+      (s.side ? sidePill(s.side, x + W - 8, y + H - 23) : '') +
       `<circle cx="${x + 16}" cy="${y + 16}" r="11" class="dnum"/><text x="${x + 16}" y="${y + 20.5}" text-anchor="middle" class="dnumt">${i + 1}</text>` +
       `<g class="dicon">${icon(s.icon, x + W / 2 - 17, y + 8, 34)}</g>` +
       tspans(lab, x + W / 2, y + 60, 15, 'dlab') +
@@ -101,9 +123,13 @@ export function diagramSVG(d, cols, lit) {
   if (back < 0) { back = d.stages.findIndex(s => s.icon === 'recycle'); to = d.stages.findIndex(s => s.icon === 'reactor'); }
   if (back > -1 && to > -1 && to < back) {
     const [x1, y1] = pos(back), [x2, y2] = pos(to);
-    arrows += `<path d="M${x1 + W / 2} ${y1} C ${x1 + W / 2} ${y1 - GY}, ${x2 + W / 2} ${y2 + H + GY}, ${x2 + W / 2} ${y2 + H + 6}" class="darr back" marker-end="url(#dh)"/>`;
+    /* both in the outside column: run the loop down the margin, clear of the boxes between; otherwise a curve */
+    if (x1 === x2 && x1 === 0) arrows += `<path d="M${x1} ${y1 + H / 2} H${-20} V${y2 + H / 2} H${x2 - 6}" class="darr back" marker-end="url(#dh)"/>`;
+    else if (x1 === x2 && x1 === vw - W) arrows += `<path d="M${x1 + W} ${y1 + H / 2} H${vw + 20} V${y2 + H / 2} H${x2 + W + 6}" class="darr back" marker-end="url(#dh)"/>`;
+    else arrows += `<path d="M${x1 + W / 2} ${y1} C ${x1 + W / 2} ${y1 - GY}, ${x2 + W / 2} ${y2 + H + GY}, ${x2 + W / 2} ${y2 + H + 6}" class="darr back" marker-end="url(#dh)"/>`;
   }
-  return `<svg class="diagram" viewBox="-6 -6 ${vw + 12} ${vh + 12}" role="img" aria-label="${esc(d.title)}"><defs><marker id="dh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="dhead"/></marker></defs>${arrows}${boxes}</svg>`;
+ const m = back > -1 ? 28 : 6;
+  return `<svg class="diagram" viewBox="${-m} -6 ${vw + 2 * m} ${vh + 12}" role="img" aria-label="${esc(d.title)}"><defs><marker id="dh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="dhead"/></marker></defs>${arrows}${boxes}</svg>`;
 }
 const colsNow = () => (innerWidth >= 700 ? 4 : 2);
 
@@ -125,7 +151,16 @@ export function openBody() {
   });
 }
 
-/* ---------- one Uses page (or In the body page) ---------- */
+/* ---------- Where they meet: inorganic and organic chemistry in the same everyday process ---------- */
+export function openMeet() {
+  whenWords(() => {
+    const h = `<h1 style="margin-top:12px">Where they meet</h1><p class="small">Inorganic chemistry (hoá học vô cơ) and organic chemistry (hoá học hữu cơ) in one everyday process. Each stage of a diagram shows which side it is on.</p><div class="card">` +
+      MEET.pages.map((p, i) => `<button type="button" class="item" data-use="${p.id}"><span class="dot">${i + 1}</span><span class="grow"><span class="t">${esc(p.title)}</span><br><span class="s">${esc(p.element)} · ${p.diagram.stages.length} stages${S.drafts[p.id] ? ' · draft saved' : ''}</span></span><span class="chev">›</span></button>`).join('') + '</div>';
+    pushView('Where they meet', h, body => body.addEventListener('click', e => { const u = e.target.closest('[data-use]'); if (u) openUse(u.dataset.use); }));
+  });
+}
+
+/* ---------- one Uses page (or In the body or Where they meet page) ---------- */
 export function openUse(id) {
   whenWords(() => {
     const p = pageById(id); if (!p) return;
@@ -135,8 +170,10 @@ export function openUse(id) {
     const h = `<h1 style="margin-top:12px">${esc(p.title)}</h1>${p.note ? `<div class="note body-note">${esc(p.note)}</div>` : ''}<p class="lede">${esc(p.hook)}</p>` +
       `<h2>What you can see at home</h2><div class="card">${p.observe.map(o => `<div class="item obs"><span class="grow"><span class="t">${esc(o.see)}</span><br><span class="s">${esc(o.why)}</span></span></div>`).join('')}</div>` +
       `<h2>${p.note ? 'What ' + esc(p.element.toLowerCase()) + ' does in the body' : 'Uses of ' + esc(p.element.toLowerCase())}</h2><ul class="points">${p.uses.map(u => `<li>${esc(u)}</li>`).join('')}</ul>` +
-      `<h2>The equation</h2><div class="eqn"><p class="eq">${esc(p.equation.text)}</p><p class="small">“${esc(p.equation.say)}”</p>${say}</div>` +
+      (p.sides ? `<h2>Where the two sides meet</h2><p>${esc(p.sides)}</p>` : '') +
+      `<h2>${p.equations && p.equations.length ? 'The equations' : 'The equation'}</h2><div class="eqlist">` + [p.equation].concat(p.equations || []).map((q, i) => `<div class="eqn"><p class="eq">${esc(q.text)}</p><p class="small">“${esc(q.say)}”</p>${canSpeak() ? `<button type="button" class="btn quiet" data-say="${i}">▶ Hear it</button>` : ''}</div>`).join('') + '</div>' +
       `<h2>${esc(p.diagram.title)}</h2><div class="dwrap" id="dwrap">${diagramSVG(p.diagram, colsNow(), null)}</div>` +
+      (p.diagram.stages.some(s => s.side) ? '<p class="sidekey"><span><i class="sv"></i>vô cơ: inorganic</span><span><i class="sh"></i>hữu cơ: organic</span><span>both: where they cross</span></p>' : '') +
       `<p class="dcap" id="dcap" aria-live="polite">Tap Next step to go through the process one stage at a time.</p>` +
       `<div class="btnrow"><button type="button" class="btn" id="dPrev" disabled>‹ Back</button><button type="button" class="btn primary" id="dNext">Next step</button><button type="button" class="btn" id="dAll">Show all</button></div>` +
       `<div class="btnrow"><button type="button" class="btn primary" data-write="${p.id}">Write about it</button></div>` +
@@ -153,7 +190,7 @@ export function openUse(id) {
         if (g && g.scrollIntoView) g.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       };
       body.addEventListener('click', e => {
-        if (e.target.closest('[data-say]')) speak(p.equation.say);
+        const sy = e.target.closest('[data-say]'); if (sy) speak(([p.equation].concat(p.equations || []))[+sy.dataset.say || 0].say);
         if (e.target.id === 'dNext') { lit = lit == null || lit >= p.diagram.stages.length - 1 ? 0 : lit + 1; paint(); }
         if (e.target.id === 'dPrev' && lit > 0) { lit--; paint(); }
         if (e.target.id === 'dAll') { lit = null; paint(); }

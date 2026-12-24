@@ -24,6 +24,7 @@ function show() {
   $('#qFb').className = 'feedback'; $('#qFb').innerHTML = '';
   if (q.kind === 'num') {
     $('#qAns').innerHTML = `<div class="typed" id="typed" aria-live="polite"></div>`;
+    drawPad(!!q.dec);
     $('#keypad').hidden = false;
   } else {
     $('#keypad').hidden = true;
@@ -34,13 +35,15 @@ function key(k) {
   if (!R || R.locked || R.done) return;
   const q = R.qs[R.i]; if (q.kind !== 'num') return;
   if (k === 'del') R.typed = R.typed.slice(0, -1);
-  else if (k === 'ok') { if (R.typed) answer(+R.typed); return; }
-  else if (R.typed.length < 4) R.typed += k;
+  else if (k === 'ok') { if (R.typed && R.typed !== '.') answer(+R.typed); return; }
+  else if (k === '.') { if (q.dec && !R.typed.includes('.') && R.typed.length < 7) R.typed = (R.typed || '0') + '.'; }
+  else if (R.typed.length < (q.dec ? 7 : 4)) R.typed += k;
   $('#typed').textContent = R.typed;
 }
 function answer(given) {
   const q = R.qs[R.i], ms = performance.now() - R.shownAt;
-  const ok = q.kind === 'num' ? given === q.answer : given === q.answer;
+  /* a decimal answer allows its rounding (tol); every other answer must be exact */
+  const ok = q.kind === 'num' ? Math.abs(given - q.answer) <= (q.tol || 0) + 1e-9 : given === q.answer;
   R.locked = true;
   R.res.push({ ok, ms, slow: ok && q.target && ms > q.target, q });
   haptic();
@@ -80,10 +83,18 @@ function finish() {
 }
 export function quitRun() { if (R) clearTimeout(R.next); R = null; closePage('run'); }
 
+/* the keypad: 0–9, delete and check; questions that need a decimal point (the mole) add "." and put check on its own row */
+let padDec = null;
+function drawPad(dec) {
+  if (padDec === dec) return;
+  padDec = dec;
+  const keys = dec ? ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', 'del', 'ok'] : ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'del', '0', 'ok'];
+  $('#keypad').classList.toggle('dec', dec);
+  $('#keypad').innerHTML = keys.map(k => `<button type="button" data-k="${k}"${k === 'ok' ? ' class="go"' : ''} aria-label="${k === 'del' ? 'Delete' : k === 'ok' ? 'Check' : k === '.' ? 'Decimal point' : k}">${k === 'del' ? '⌫' : k === 'ok' ? '✓' : k}</button>`).join('');
+}
 export function init() {
   const pad = $('#keypad');
-  pad.innerHTML = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'del', '0', 'ok']
-    .map(k => `<button type="button" data-k="${k}"${k === 'ok' ? ' class="go"' : ''} aria-label="${k === 'del' ? 'Delete' : k === 'ok' ? 'Check' : k}">${k === 'del' ? '⌫' : k === 'ok' ? '✓' : k}</button>`).join('');
+  drawPad(false);
   pad.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) key(b.dataset.k); });
   $('#qAns').addEventListener('click', e => {
     const c = e.target.closest('.choice');
@@ -99,6 +110,7 @@ export function init() {
     const q = R.qs[R.i]; if (!q || R.done) return;
     if (q.kind === 'num') {
       if (/^\d$/.test(ev.key)) key(ev.key);
+      else if (ev.key === '.' || ev.key === ',') key('.');
       else if (ev.key === 'Backspace') key('del');
       else if (ev.key === 'Enter') key('ok');
     } else if (/^[1-4]$/.test(ev.key) && !R.locked && q.choices[+ev.key - 1]) answer(q.choices[+ev.key - 1]);

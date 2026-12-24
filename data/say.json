@@ -635,6 +635,104 @@
      "the Vietnamese cộng hoá trị gives no clue to the stress"
     ]
    ]
+  },
+  {
+   "id": "moles",
+   "name": "Formulae, equations and moles",
+   "items": [
+    {
+     "show": "Ca(OH)₂",
+     "say": "C A, O aitch, twice",
+     "ipa": "/ˌsiː ˈeɪ ˌəʊ ˈeɪtʃ ˈtwaɪs/",
+     "vi": "calcium hydroxide (vôi tôi; tan trong nước thành nước vôi trong)",
+     "note": "You can also say 'C A, bracket O aitch, bracket two'. The 2 after the bracket doubles everything inside, so there are 5 atoms: 1 Ca, 2 O and 2 H."
+    },
+    {
+     "show": "CO(NH₂)₂",
+     "say": "C O, N aitch two, twice",
+     "ipa": "/ˌsiː ˈəʊ ˌen eɪtʃ ˈtuː ˈtwaɪs/",
+     "vi": "urea (phân urê)",
+     "note": "Or just say 'urea'. It has 8 atoms: 1 C, 1 O, 2 N and 4 H."
+    },
+    {
+     "show": "C₆H₁₂O₆",
+     "say": "C six aitch twelve O six",
+     "ipa": "/ˌsiː ˈsɪks ˌeɪtʃ ˈtwelv ˌəʊ ˈsɪks/",
+     "vi": "glucose",
+     "note": "Or just say 'glucose'. Say each number straight after its letter."
+    },
+    {
+     "show": "5O₂",
+     "say": "five O two",
+     "ipa": "/ˌfaɪv ˌəʊ ˈtuː/",
+     "vi": "5 phân tử oxygen (hệ số 5)",
+     "note": "The big number in front is the coefficient: it counts whole molecules, so 5O₂ has 10 oxygen atoms."
+    },
+    {
+     "show": "Mr = 18",
+     "say": "M R equals eighteen",
+     "ipa": "/ˌem ˈɑːr ˌiːkwəlz eɪˈtiːn/",
+     "vi": "khối lượng phân tử bằng 18 (của nước)",
+     "note": "Mr has no unit. Say the letters M R, never 'mister'."
+    },
+    {
+     "show": "18 g/mol",
+     "say": "eighteen grams per mole",
+     "ipa": "/eɪˌtiːn ˌɡræmz pə ˈməʊl/",
+     "vi": "18 gam/mol (khối lượng mol của nước)",
+     "note": "The slash is read 'per'. Molar mass has the same number as Mr, but with the unit g/mol."
+    },
+    {
+     "show": "6.02 × 10²³",
+     "say": "six point nought two times ten to the twenty-three",
+     "ipa": "/ˌsɪks pɔɪnt ˌnəʊt ˈtuː ˌtaɪmz ˌten tə ðə ˌtwenti ˈθriː/",
+     "vi": "số Avogadro, 6,02 × 10²³",
+     "note": "You can also say 'ten to the power of twenty-three'. Americans say 'zero' where British speakers often say 'nought'."
+    },
+    {
+     "show": "24.79 dm³",
+     "say": "twenty-four point seven nine cubic decimetres",
+     "ipa": "/ˌtwenti ˈfɔː pɔɪnt ˌsevn ˈnaɪn ˌkjuːbɪk ˈdesɪmiːtəz/",
+     "vi": "24,79 lít, thể tích của 1 mol khí ở điều kiện chuẩn (25 °C, 1 bar)",
+     "note": "One cubic decimetre is one litre, so you can also say 'twenty-four point seven nine litres'. Cambridge IGCSE uses 24 dm³ at room temperature and pressure."
+    },
+    {
+     "show": "n = m ÷ M",
+     "say": "n equals m divided by capital M",
+     "ipa": "/ˌen ˌiːkwəlz ˌem dɪˌvaɪdɪd baɪ ˌkæpɪtl ˈem/",
+     "vi": "số mol = khối lượng chia cho khối lượng mol",
+     "note": "Say 'small m' and 'capital M' when the difference matters: m is the mass in grams, and M is the molar mass in g/mol."
+    },
+    {
+     "show": "0.25 mol",
+     "say": "nought point two five moles",
+     "ipa": "/ˌnəʊt pɔɪnt ˌtuː ˈfaɪv ˌməʊlz/",
+     "vi": "0,25 mol",
+     "note": "Write mol, but say moles for any amount except exactly one."
+    }
+   ],
+   "fixes": [
+    [
+     "✗ 24.79 \"twenty-four point seventy-nine\"",
+     "✓ \"twenty-four point seven nine\": after the point, say each digit on its own",
+     "reading the decimals as one number"
+    ],
+    [
+     "✗ 24,79 written with a comma in English",
+     "✓ 24.79: English writes a decimal point and says \"point\"",
+     "the Vietnamese decimal comma"
+    ],
+    [
+     "✗ Ca(OH)₂ \"C A O aitch two\", as if the 2 belonged only to the H",
+     "✓ \"C A, O aitch, twice\": the 2 after the bracket doubles both O and H",
+     "ignoring the bracket"
+    ],
+    [
+     "✗ mole \"mon\" or \"mô\"",
+     "✓ mole /məʊl/, which rhymes with \"hole\"",
+     "the Vietnamese word mol"
+    ]
+   ]
   }
  ]
 }

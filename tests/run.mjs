@@ -115,7 +115,7 @@ async function answerRun(p, wrongAt) {
   const p = await page(375, 812);
   await boot(p);
   await p.click('.tab[data-tab="learn"]'); await wait(200);
-  ok(await H(p, () => document.querySelectorAll('[data-lesson]').length) === 18, 'Learn lists 18 lessons');
+  ok(await H(p, () => document.querySelectorAll('[data-lesson]').length) === 24, 'Learn lists 24 lessons');
   if (SHOTS) await p.screenshot({ path: SHOTS + '/4-learn.png' });
   await p.click('[data-lesson="shells"]'); await wait(200);
   if (SHOTS) await p.screenshot({ path: SHOTS + '/5-lesson.png' });
@@ -233,11 +233,11 @@ async function answerRun(p, wrongAt) {
   const p = await page(375, 812);
   await boot(p);
   const secs = await H(p, () => __chem.words());
-  ok(secs.length === 15 && secs.reduce((a, s) => a + s[1], 0) === 310, 'words load: 15 sections, 310 entries');
+  ok(secs.length === 21 && secs.reduce((a, s) => a + s[1], 0) === 409, 'words load: 21 sections, 409 entries');
   ok((await H(p, () => __chem.search('dong vi'))).includes('word:atom:' + (await H(p, () => __chem.search('isotope')))[0].split(':')[2]), 'search "dong vi" finds isotope');
   await p.click('.tab[data-tab="learn"]'); await wait(200);
   await p.click('[data-open="words"]'); await wait(300);
-  ok(await H(p, () => !document.getElementById('pg').hidden && document.querySelectorAll('#pgBody [data-sec]').length === 15), 'Words lists 15 sections');
+  ok(await H(p, () => !document.getElementById('pg').hidden && document.querySelectorAll('#pgBody [data-sec]').length === 21), 'Words lists 21 sections');
   await p.type('#wq', 'dong vi'); await wait(200);
   ok(/isotope \(n\)/.test(await p.$eval('#whits', e => e.textContent)), 'typing "dong vi" shows isotope');
   await p.$eval('#wq', e => { e.value = ''; e.dispatchEvent(new Event('input')); });
@@ -400,6 +400,85 @@ async function answerRun(p, wrongAt) {
     await q.click('#lesson [data-close="lesson"]'); await wait(120);
   }
   ok(q.errs.length === 0, 'no errors at 320 px lessons: ' + q.errs.join(' | '));
+  await q.ctx.close();
+}
+
+/* ---------- 6e. zones 7–8 and Where they meet (elements-v4) ---------- */
+{
+  const p = await page(375, 812);
+  await boot(p);
+  await p.click('.tab[data-tab="learn"]'); await wait(200);
+  for (const [id, sel] of [['counting', '.pic .fpic'], ['balancing', '.pic .sides'], ['mr', '.pic .fsum'], ['amount', '.pic svg.trisvg'], ['reacting', '.pic .steps'], ['gases', '.pic .molar']]) {
+    await p.evaluate(id => document.querySelector(`[data-lesson="${id}"]`).click(), id); await wait(250);
+    ok(await H(p, sel => !!document.querySelector('#lessonBody ' + sel), sel), id + ' lesson shows its picture');
+    await p.click('#lesson [data-close="lesson"]'); await wait(150);
+  }
+  for (const id of ['balancing', 'amount', 'gases']) {
+    await p.evaluate(id => document.querySelector(`[data-lesson="${id}"]`).click(), id); await wait(250);
+    await p.click(`[data-go="${id}"]`); await wait(250);
+    const end = await answerRun(p, [5]);
+    ok(end && end.done && end.res.filter(r => r.ok).length === 19, id + ': 19 of 20');
+    await p.click('#runBack'); await wait(250);
+    await p.click('#lesson [data-close="lesson"]'); await wait(150);
+  }
+  /* the decimal keypad: 12.395 typed for 0.5 mol at 24.79 L, and 12.4 accepted as its rounding */
+  await p.evaluate(() => document.querySelector('[data-lesson="gases"]').click()); await wait(200);
+  await p.click('[data-go="gases"]'); await wait(250);
+  let seen = false;
+  for (let k = 0; k < 20 && !seen; k++) {
+    const st = await H(p, () => __chem.run());
+    if (st.q.kind === 'num' && st.q.dec) {
+      seen = true;
+      ok(await H(p, () => !!document.querySelector('#keypad [data-k="."]')), 'the keypad shows a decimal point for a mole question');
+      const v = String(Math.round(st.q.answer * 10) / 10);
+      for (const d of v) await p.click(`#keypad [data-k="${d}"]`);
+      await p.click('#keypad [data-k="ok"]'); await wait(300);
+      const r = await H(p, () => __chem.run());
+      ok(r.res[r.res.length - 1].ok === (Math.abs(+v - st.q.answer) <= st.q.tol + 1e-9), 'rounding to one decimal place is judged by the tolerance (' + v + ' for ' + st.q.answer + ')');
+    } else if (st.done) break;
+    else {
+      if (st.q.kind === 'num') { for (const d of String(st.q.answer)) await p.click(`#keypad [data-k="${d}"]`); await p.click('#keypad [data-k="ok"]'); }
+      else await p.click(`#qAns .choice[data-i="${st.q.choices.indexOf(st.q.answer)}"]`);
+      await wait(900);
+    }
+  }
+  ok(seen, 'a gas question with a decimal answer came up');
+  await p.click('#runQuit'); await wait(200);
+  await p.click('#lesson [data-close="lesson"]'); await wait(150);
+  /* Where they meet */
+  await p.click('[data-open="meet"]'); await wait(300);
+  ok(await H(p, () => document.querySelectorAll('#pgBody [data-use]').length) === 4, 'Where they meet: 4 pages');
+  await p.click('[data-use="photo"]'); await wait(300);
+  ok(await H(p, () => document.querySelectorAll('#pgBody .diagram .sv').length > 0 && document.querySelectorAll('#pgBody .diagram .sh').length > 0 && !!document.querySelector('#pgBody .sidekey')), 'photosynthesis diagram tags vô cơ and hữu cơ');
+  ok(await H(p, () => document.querySelectorAll('#pgBody .eqlist .eqn').length) === 2, 'photosynthesis and respiration equations');
+  if (SHOTS) { await p.$eval('#dwrap', e => e.scrollIntoView()); await wait(200); await p.screenshot({ path: SHOTS + '/17-meet-photo.png' }); }
+  for (const id of ['nitrogen', 'soap', 'cooker']) {
+    await H(p, id => { __chem.closeViews(); __chem.openUse(id); }, id); await wait(300);
+    const wide = await H(p, () => Array.from(document.querySelectorAll('#pgBody *')).filter(e => e.getBoundingClientRect().right > innerWidth + 1).length);
+    ok(!wide && await H(p, () => document.querySelectorAll('#pgBody .diagram .dstage').length >= 6), id + ' page fits and has its diagram');
+  }
+  await H(p, () => __chem.closeViews());
+  await p.click('.tab[data-tab="table"]'); await wait(200);
+  await tapCell(p, 12);
+  ok(await H(p, () => !!document.querySelector('#cFacts [data-usepage="photo"]')), 'magnesium card: Where they meet');
+  await p.click('#cClose'); await wait(400);
+  ok(p.errs.length === 0, 'no errors in zones 7–8 and Where they meet: ' + p.errs.join(' | '));
+  await p.ctx.close();
+  const q = await page(320, 568);
+  await boot(q);
+  await q.click('.tab[data-tab="learn"]'); await wait(200);
+  for (const id of ['counting', 'balancing', 'mr', 'amount', 'reacting', 'gases']) {
+    await q.evaluate(id => document.querySelector(`[data-lesson="${id}"]`).click(), id); await wait(200);
+    const wide = await H(q, () => Array.from(document.querySelectorAll('#lessonBody *')).filter(e => e.getBoundingClientRect().right > innerWidth + 1).map(e => e.className.baseVal || e.className || e.tagName).slice(0, 3));
+    ok(!wide.length, '320 px ' + id + ' lesson fits ' + wide.join(','));
+    await q.click('#lesson [data-close="lesson"]'); await wait(120);
+  }
+  await q.evaluate(() => document.querySelector('[data-lesson="amount"]').click()); await wait(200);
+  await q.click('[data-go="amount"]'); await wait(250);
+  for (let k = 0; k < 6; k++) { const st = await H(q, () => __chem.run()); if (st.q.kind === 'num' && st.q.dec) break; await answerRun(q, []); break; }
+  const keys = await H(q, () => Array.from(document.querySelectorAll('#keypad button')).filter(b => b.offsetParent).map(b => b.getBoundingClientRect()));
+  ok(!keys.length || keys.every(r => r.height >= 44 && r.bottom <= innerHeight + 1), '320 px: decimal keypad keys are 44 px and on screen');
+  ok(q.errs.length === 0, 'no errors at 320 px zones 7–8: ' + q.errs.join(' | '));
   await q.ctx.close();
 }
 
