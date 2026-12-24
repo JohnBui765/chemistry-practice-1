@@ -14,6 +14,12 @@ elements. Made for the iPhone; it also runs on a laptop.
   Shell counts come from the real configuration, and the card says where the planetary picture stops being true.
 - **Learn:** three zones (inside the atom, electron shells, the periodic table), nine lessons, each with an idea, a picture and
   20 questions in four stages (key move, fill the step, whole question, speed round), and a zone check. A4 worksheets with answers.
+- **Words:** 213 chemistry words in ten sections, each line as *1. atom (n) /ˈætəm/: … | nguyên tử*, with a speaker, notes, search in
+  English or Vietnamese (accents optional), Copy the list, and practice that comes back in Daily review. **Saying chemistry aloud**
+  shows how symbols, formulae, ions and equations are read.
+- **Uses:** six pages (tap water, aluminium cans, sea salt, steel, cement, fertiliser), each with what you can see at home, the
+  equation read aloud, a process diagram like IELTS Writing Task 1 (Next step lights each stage with its passive sentence), and
+  **Write about it**: a 20-minute Task 1 answer with a word count, a checklist and a model answer.
 - **Practice:** Find it, Name it, Neighbours and Sprint on the table, for the first 20, the main groups or all 118, and Daily review.
 - **Progress:** lessons learned, the elements you know, recent results, and a backup file.
 

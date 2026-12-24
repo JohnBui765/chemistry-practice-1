@@ -274,3 +274,57 @@ p { margin: 8px 0; }
   .cell.bad { animation: none; background: var(--badf); }
 }
 @media print { .tabs, .zoom, .bar { display: none; } }
+
+/* ---------- Words (elements-v2): the owner's lines as written, a speaker, a small note under ---------- */
+.search { width: 100%; min-height: 44px; border-radius: 12px; border: .5px solid var(--hair); background: #fff; padding: 8px 12px; font: inherit; font-size: 16px; margin: 8px 0; }
+.wcard { padding: 0; }
+.went { padding: 10px 14px; border-top: .5px solid var(--hair); }
+.went:first-child { border-top: 0; }
+.wrow { display: flex; align-items: flex-start; gap: 8px; }
+.wrow .grow { flex: 1; }
+.wl { margin: 0; flex: 1; line-height: 1.45; }
+.wn { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+.say.sm { flex: none; width: 44px; height: 44px; margin: -8px -8px -8px 0; border: 0; background: none; color: var(--tint); display: flex; align-items: center; justify-content: center; }
+.say.sm svg { width: 22px; height: 22px; }
+.sayshow { margin: 0; min-width: 72px; font-size: 18px; font-weight: 700; }
+.fixes { margin: 4px 0 16px; font-size: 14px; }
+.fixes p { margin: 4px 0; }
+.fixes .no { color: var(--bad); text-decoration: line-through; }
+.fixes .yes { color: var(--ok); font-weight: 600; }
+.wlink { border: 0; background: none; padding: 0; font: inherit; color: var(--tint); text-align: left; min-height: 0; }
+.facts .wlink { font-size: inherit; }
+.faint { color: var(--faint); word-break: break-all; }
+.grow { flex: 1; }
+
+/* ---------- Uses: the process diagram, drawn like an IELTS Task 1 picture ---------- */
+.eqn { background: var(--surface); border: .5px solid var(--hair); border-radius: 16px; padding: 12px 14px; }
+.eqn .eq { font-size: 20px; font-weight: 700; margin: 0 0 4px; font-variant-numeric: tabular-nums; }
+.dwrap { background: var(--surface); border: .5px solid var(--hair); border-radius: 16px; padding: 12px; margin: 8px 0; }
+.diagram { width: 100%; height: auto; display: block; color: var(--ink); }
+.diagram .dbox { fill: var(--paper); stroke: rgba(31, 43, 51, .35); stroke-width: 1.2; }
+.diagram .now .dbox { fill: #fff6cc; stroke: var(--ink); stroke-width: 2; }
+.diagram .dim { opacity: .35; }
+.diagram .dnum { fill: var(--ink); }
+.diagram .dnumt { fill: var(--paper); font-size: 12px; font-weight: 700; }
+.diagram .dicon { color: var(--tint); }
+.diagram .dlab { font-size: 13px; font-weight: 700; fill: var(--ink); }
+.diagram .din { font-size: 11px; fill: var(--tint); }
+.diagram .dout { font-size: 11px; fill: var(--muted); }
+.diagram .dcond { font-size: 11px; fill: var(--muted); font-style: italic; }
+.diagram .darr { stroke: var(--ink); stroke-width: 1.6; fill: none; }
+.diagram .darr.back { stroke-dasharray: 5 4; }
+.diagram .dhead { fill: var(--ink); }
+.diagram .dstage { cursor: pointer; }
+.dcap { min-height: 66px; margin: 8px 0; }
+mark.sq { background: #d9ebf7; color: inherit; border-radius: 3px; padding: 0 2px; }
+mark.pv { background: #fff0b3; color: inherit; border-radius: 3px; padding: 0 2px; }
+.obs .t { font-weight: 500; }
+.wbar { display: flex; align-items: center; gap: 8px; margin: 12px 0 4px; font-weight: 600; }
+.wbar .ok { color: var(--ok); } .wbar .bad { color: var(--bad); }
+.wtext { width: 100%; border-radius: 12px; border: .5px solid var(--hair); background: #fff; padding: 12px; font: inherit; font-size: 16px; line-height: 1.5; resize: vertical; }
+.chk { gap: 10px; }
+.chk input { width: 22px; height: 22px; flex: none; accent-color: var(--ok); }
+.model { background: var(--surface); border: .5px solid var(--hair); border-radius: 16px; padding: 4px 14px; }
+@media (prefers-reduced-motion: reduce) { .diagram * { transition: none; } }
+.went .t { font-weight: 600; }
+.went .s { font-size: 13px; color: var(--muted); }

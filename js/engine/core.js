@@ -1,5 +1,5 @@
 /* Version, seeded random numbers, saved data and state. No DOM here. */
-export const VERSION = 'elements-v1';   /* keep in step with VERSION in sw.js (the tests check) */
+export const VERSION = 'elements-v2';   /* keep in step with VERSION in sw.js (the tests check) */
 export const KEY = 'chem.';             /* every saved key starts with this */
 
 /* ---------- randomness: one seedable source; ?seed=N replays a session ---------- */
@@ -100,10 +100,11 @@ function makeStore() {
    srs:     { itemKey: [box, 'YYYY-MM-DD' due] } for element facts and missed lesson questions
    lessons: { id: { best, runs, mastered: 'YYYY-MM-DD' } } and zone checks under 'check:' + zone id
    bests:   { mode + ':' + scope: best score }
-   streak:  { last, n } */
+   streak:  { last, n }
+   drafts:  Write about it answers, by Uses page (added in elements-v2; an older backup simply has none) */
 const DEFAULTS = { scope: 'all', speed: 'normal', voice: '' };
 export let S = null;
-const KEYS = ['cfg', 'srs', 'lessons', 'bests', 'streak', 'log'];
+const KEYS = ['cfg', 'srs', 'lessons', 'bests', 'streak', 'log', 'drafts'];
 export function loadState() {
   S = {
     cfg: Object.assign({}, DEFAULTS, Store.get(KEY + 'cfg', {})),
@@ -111,7 +112,8 @@ export function loadState() {
     lessons: Store.get(KEY + 'lessons', {}),
     bests: Store.get(KEY + 'bests', {}),
     streak: Store.get(KEY + 'streak', { last: null, n: 0 }),
-    log: Store.get(KEY + 'log', [])          /* the last 200 runs: [date, kind, id, score, of] */
+    log: Store.get(KEY + 'log', []),         /* the last 200 runs: [date, kind, id, score, of] */
+    drafts: Store.get(KEY + 'drafts', {})    /* Write about it: { useId: { text, saved } } */
   };
 }
 export function save(...which) { (which.length ? which : KEYS).forEach(k => Store.set(KEY + k, S[k])); }
@@ -129,6 +131,7 @@ export function restore(o) {
   Object.entries(o.bests || {}).forEach(([k, v]) => { if (!(S.bests[k] >= v)) S.bests[k] = v; });
   if (o.streak && (!S.streak.last || (o.streak.last && o.streak.last > S.streak.last))) S.streak = o.streak;
   if (Array.isArray(o.log)) S.log = S.log.concat(o.log).slice(-200);
+  Object.entries(o.drafts || {}).forEach(([k, v]) => { const cur = S.drafts[k]; if (!cur || (v.saved || '') > (cur.saved || '')) S.drafts[k] = v; });
   save();
 }
 export function bumpStreak() {

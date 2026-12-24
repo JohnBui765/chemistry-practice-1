@@ -1,0 +1,268 @@
+# atom · Inside the atom · Cấu tạo nguyên tử
+@ particles
+1. atom (n) /ˈætəm/: the smallest part of an element that can exist | nguyên tử
+2. nucleus (n) /ˈnjuːkliəs/: the very small centre of an atom, with protons and neutrons inside | hạt nhân, hạt nhân nguyên tử
+> The plural is nuclei, not nucleuses.
+3. subatomic particle (n phr) /ˌsʌbəˌtɒmɪk ˈpɑːtɪkl/: a particle smaller than an atom, such as a proton or an electron | hạt hạ nguyên tử, hạt cấu tạo nên nguyên tử
+4. proton (n) /ˈprəʊtɒn/: a particle in the nucleus with a positive charge | proton
+5. neutron (n) /ˈnjuːtrɒn/: a particle in the nucleus with no charge | neutron
+6. electron (n) /ɪˈlektrɒn/: a very light particle with a negative charge that moves around the nucleus | electron
+7. charge (n) /tʃɑːdʒ/: the electric property of a particle, which is positive, negative or zero | điện tích
+8. positive (adj) /ˈpɒzətɪv/: having a plus electric charge; protons are positive | dương, mang điện tích dương
+9. negative (adj) /ˈneɡətɪv/: having a minus electric charge; electrons are negative | âm, mang điện tích âm
+10. neutral (adj) /ˈnjuːtrəl/: having no overall electric charge; a whole atom is neutral | trung hòa về điện
+11. mass (n) /mæs/: the amount of matter in something | khối lượng
+> In science, mass is not the same as weight, which is the pull of gravity on a mass.
+12. relative mass (n phr) /ˌrelətɪv ˈmæs/: the mass of a particle compared with the mass of a proton, which is 1 | khối lượng tương đối
+13. nucleon (n) /ˈnjuːkliɒn/: a proton or a neutron, the two kinds of particle in a nucleus | nucleon, hạt trong hạt nhân
+14. be made up of sth (phr v) /bi ˌmeɪd ˈʌp əv/: to have certain parts; an atom is made up of three kinds of particle | được cấu tạo từ, gồm có
+15. atomic model (n phr) /əˌtɒmɪk ˈmɒdl/: a simple picture or idea that explains what an atom is like | mô hình nguyên tử
+16. plum pudding model (n phr) /ˌplʌm ˈpʊdɪŋ ˌmɒdl/: Thomson's 1904 idea of electrons sitting inside a ball of positive charge | mô hình Thomson, mô hình bánh pudding nho khô
+17. Rutherford model (n phr) /ˈrʌðəfəd ˌmɒdl/: the 1911 idea of a tiny positive nucleus with electrons moving around it | mô hình Rutherford
+18. Bohr model (n phr) /ˈbɔː ˌmɒdl/: the 1913 idea of electrons moving in fixed shells around the nucleus | mô hình Bohr
+19. planetary model (n phr) /ˈplænətri ˌmɒdl/: a picture of the atom in which electrons circle the nucleus like planets | mô hình hành tinh nguyên tử
+> Vietnamese textbooks use this name for the Rutherford–Bohr picture of the atom.
+@ numbers
+20. atomic number (n phr) /əˌtɒmɪk ˈnʌmbə/: the number of protons in an atom; its symbol is Z | số hiệu nguyên tử
+21. mass number (n phr) /ˈmæs ˌnʌmbə/: the number of protons plus neutrons in an atom; its symbol is A | số khối
+22. element (n) /ˈelɪmənt/: a substance made of atoms that all have the same atomic number | nguyên tố hóa học
+23. chemical symbol (n phr) /ˌkemɪkl ˈsɪmbl/: one or two letters that stand for an element, such as Na for sodium | kí hiệu hóa học
+> Vietnamese writes this word as both kí hiệu and ký hiệu.
+@ isotopes
+24. isotope (n) /ˈaɪsətəʊp/: one of two or more forms of an element with different numbers of neutrons | đồng vị
+25. relative atomic mass (n phr) /ˌrelətɪv əˌtɒmɪk ˈmæs/: the average mass of an element's atoms, compared with one twelfth of a carbon-12 atom | nguyên tử khối, nguyên tử khối trung bình
+> Its symbol is Ar, and American books often call it atomic weight.
+26. average (n) /ˈævərɪdʒ/: the number you get by adding amounts together and dividing by how many there are | giá trị trung bình
+27. radioactive (adj) /ˌreɪdiəʊˈæktɪv/: giving off harmful radiation as the nucleus breaks down | phóng xạ, có tính phóng xạ
+28. stable (adj) /ˈsteɪbl/: not likely to change or break down | bền, bền vững
+
+# shells · Electron shells · Lớp electron
+@ shells
+1. electron shell (n phr) /ɪˈlektrɒn ˌʃel/: a set of electrons at about the same distance from the nucleus | lớp electron
+2. energy level (n phr) /ˈenədʒi ˌlevl/: one of the fixed amounts of energy that an electron can have | mức năng lượng
+3. inner shell (n phr) /ˌɪnə ˈʃel/: a shell close to the nucleus | lớp electron bên trong
+4. outer shell (n phr) /ˌaʊtə ˈʃel/: the shell furthest from the nucleus | lớp electron ngoài cùng
+5. full shell (n phr) /ˌfʊl ˈʃel/: a shell that has as many electrons as it can hold | lớp electron bão hòa
+6. hold (v) /həʊld/: to have space for something; the second shell holds up to 8 electrons | chứa, chứa tối đa
+7. fill (v) /fɪl/: to put electrons into shells, starting with the one nearest the nucleus | điền electron, xếp electron
+8. electron arrangement (n phr) /ɪˈlektrɒn əˌreɪndʒmənt/: the number of electrons in each shell, such as 2,8,1 for sodium | sự phân bố electron trên các lớp
+9. subshell (n) /ˈsʌbʃel/: a part of a shell, named s, p, d or f | phân lớp electron
+10. orbital (n) /ˈɔːbɪtl/: a space around the nucleus that holds up to two electrons | orbital nguyên tử, AO
+11. electron configuration (n phr) /ɪˈlektrɒn kənˌfɪɡəˈreɪʃn/: the way electrons are shared out among subshells, such as 1s² 2s¹ for lithium | cấu hình electron
+12. ground state (n phr) /ˈɡraʊnd ˌsteɪt/: the state of an atom when all its electrons have the lowest possible energy | trạng thái cơ bản
+13. pair (n) /peə/: two electrons in the same orbital, spinning in opposite directions | cặp electron
+14. spin (n) /spɪn/: a property of an electron, shown in diagrams as an up or a down arrow | spin, chiều tự quay của electron
+15. Hund's rule (n phr) /ˈhʊndz ˌruːl/: the rule that electrons fill empty orbitals in a subshell singly before they pair up | quy tắc Hund [?]
+@ valence
+16. valence electron (n phr) /ˈveɪləns ɪˌlektrɒn/: an electron in the outer shell, which takes part in reactions | electron hóa trị
+> British books often say outer electron, and use valency for an element's combining power.
+17. octet (n) /ɒkˈtet/: a group of eight electrons in an outer shell | octet, bộ tám electron
+18. stable arrangement (n phr) /ˌsteɪbl əˈreɪndʒmənt/: an electron arrangement that is unlikely to change, usually with a full outer shell | cấu hình electron bền vững
+19. noble gas configuration (n phr) /ˌnəʊbl ˈɡæs kənˌfɪɡəˈreɪʃn/: the same electron arrangement as the nearest noble gas | cấu hình electron của khí hiếm
+20. dot diagram (n phr) /ˈdɒt ˌdaɪəɡræm/: a picture of an atom that shows its outer electrons as dots | kí hiệu Lewis, sơ đồ electron dạng chấm [?]
+@ ions
+21. ion (n) /ˈaɪən/: an atom or group of atoms with a charge, from gaining or losing electrons | ion
+22. cation (n) /ˈkætaɪən/: an ion with a positive charge | cation
+23. anion (n) /ˈænaɪən/: an ion with a negative charge | anion
+24. positive ion (n phr) /ˌpɒzətɪv ˈaɪən/: an atom that has lost one or more electrons; metals form positive ions | ion dương
+25. negative ion (n phr) /ˌneɡətɪv ˈaɪən/: an atom that has gained one or more electrons; non-metals form negative ions | ion âm
+26. lose sth (v) /luːz/: to give away something, such as electrons; sodium loses one electron | nhường, mất
+> Do not confuse lose, said with a z sound, with loose, which means not tight.
+27. gain sth (v) /ɡeɪn/: to get or take in something, such as electrons; chlorine gains one electron | nhận, thu thêm
+28. transfer (n) /ˈtrænsfɜː/: the movement of electrons from one atom to another | sự chuyển electron, sự cho nhận electron
+29. charge (n) /tʃɑːdʒ/: the size and sign of the electric charge on an ion, such as 2+ | điện tích ion
+> Write the number before the sign, as in Mg²⁺, not Mg⁺².
+30. dot-and-cross diagram (n phr) /ˌdɒt ən ˈkrɒs ˌdaɪəɡræm/: a bonding picture where one atom's electrons are dots and the other's are crosses | sơ đồ chấm và chéo, sơ đồ hình thành liên kết [?]
+
+# table · The periodic table · Bảng tuần hoàn
+@ layout
+1. periodic table (n phr) /ˌpɪəriɒdɪk ˈteɪbl/: a chart of all the elements in order of atomic number | bảng tuần hoàn các nguyên tố hóa học
+2. group (n) /ɡruːp/: a column of elements in the table, which have similar properties | nhóm
+3. period (n) /ˈpɪəriəd/: a row of elements in the periodic table | chu kì
+> Vietnamese writes this word as both chu kì and chu kỳ.
+4. block (n) /blɒk/: one of four parts of the table, s, p, d or f, named after its filling subshell | khối nguyên tố, khối s, p, d, f
+5. row (n) /rəʊ/: a line of things going from left to right | hàng
+6. column (n) /ˈkɒləm/: a line of things going from top to bottom | cột
+7. state of matter (n phr) /ˌsteɪt əv ˈmætə/: the form a substance takes, which is solid, liquid or gas | trạng thái của chất
+8. solid (n) /ˈsɒlɪd/: a substance that keeps its own shape | chất rắn
+9. liquid (n) /ˈlɪkwɪd/: a substance that flows and takes the shape of its container | chất lỏng
+10. gas (n) /ɡæs/: a substance that spreads out to fill any space | chất khí
+> In American English gas also means petrol, but never in chemistry.
+11. room temperature (n phr) /ˈruːm ˌtemprətʃə/: about 20–25 °C, the normal temperature inside a room | nhiệt độ phòng
+@ families
+12. family (n) /ˈfæməli/: a set of elements with similar properties, such as the halogens | họ nguyên tố
+13. metal (n) /ˈmetl/: an element that is usually shiny, conducts electricity and forms positive ions | kim loại
+14. non-metal (n) /ˌnɒnˈmetl/: an element that is usually dull, does not conduct electricity and forms negative ions | phi kim
+> American books usually write nonmetal, with no hyphen.
+15. metalloid (n) /ˈmetəlɔɪd/: an element with some properties of metals and some of non-metals, such as silicon | á kim
+16. alkali metal (n phr) /ˈælkəlaɪ ˌmetl/: a very reactive metal in Group 1, such as sodium | kim loại kiềm
+17. alkaline earth metal (n phr) /ˌælkəlaɪn ˈɜːθ ˌmetl/: a reactive metal in Group 2, such as calcium | kim loại kiềm thổ
+18. transition metal (n phr) /trænˈzɪʃn ˌmetl/: a metal in the middle block of the table, such as iron or copper | kim loại chuyển tiếp
+19. post-transition metal (n phr) /ˌpəʊst trænˈzɪʃn ˌmetl/: a fairly soft metal to the right of the transition metals, such as tin | kim loại sau chuyển tiếp [?]
+20. halogen (n) /ˈhælədʒən/: a reactive non-metal in Group 17, such as chlorine | halogen
+21. noble gas (n phr) /ˌnəʊbl ˈɡæs/: an unreactive gas in Group 18, such as neon | khí hiếm
+> Older Vietnamese books also call these khí trơ.
+22. lanthanide (n) /ˈlænθənaɪd/: one of the 15 metals from lanthanum to lutetium | nguyên tố họ lanthanide, họ lantan
+23. actinide (n) /ˈæktɪnaɪd/: one of the 15 radioactive metals from actinium to lawrencium | nguyên tố họ actinide, họ actini
+24. synthetic element (n phr) /sɪnˌθetɪk ˈelɪmənt/: an element made by scientists in a laboratory and not found in nature | nguyên tố nhân tạo
+25. conductor (n) /kənˈdʌktə/: a material that lets electricity or heat pass through it easily | chất dẫn điện, chất dẫn nhiệt
+26. malleable (adj) /ˈmæliəbl/: able to be hammered into a new shape without breaking | dễ dát mỏng, có tính dẻo
+27. brittle (adj) /ˈbrɪtl/: hard but easily broken into pieces | giòn, dễ vỡ
+28. shiny (adj) /ˈʃaɪni/: smooth and bright because it reflects light | sáng bóng, có ánh kim
+@ trends
+29. reactive (adj) /riˈæktɪv/: quick to take part in chemical reactions | hoạt động hóa học mạnh
+30. reactivity (n) /ˌriːækˈtɪvəti/: how easily a substance takes part in chemical reactions | khả năng phản ứng, tính hoạt động hóa học
+31. unreactive (adj) /ˌʌnriˈæktɪv/: very slow or unable to take part in chemical reactions | kém hoạt động, trơ về mặt hóa học
+32. react with sth (phr v) /riˈækt wɪð/: to change chemically when it meets something; sodium reacts with water | phản ứng với
+33. atomic radius (n phr) /əˌtɒmɪk ˈreɪdiəs/: the distance from the centre of the nucleus to the outer shell | bán kính nguyên tử
+> The plural is atomic radii.
+34. electronegativity (n) /ɪˌlektrəʊˌneɡəˈtɪvəti/: how strongly an atom pulls shared electrons towards itself | độ âm điện
+35. ionisation energy (n phr) /ˌaɪənaɪˈzeɪʃn ˌenədʒi/: the energy needed to remove one electron from an atom | năng lượng ion hóa
+> American books spell it ionization.
+36. trend (n) /trend/: a general pattern of change | xu hướng biến đổi, quy luật biến đổi
+37. across a period (phr) /əˌkrɒs ə ˈpɪəriəd/: moving from left to right along a row of the table | trong một chu kì, theo chiều từ trái sang phải
+38. down a group (phr) /ˌdaʊn ə ˈɡruːp/: moving from top to bottom in a column of the table | trong một nhóm, theo chiều từ trên xuống dưới
+39. increase (v) /ɪnˈkriːs/: to become bigger or higher | tăng
+> As a noun, increase is stressed on the first syllable.
+40. decrease (v) /dɪˈkriːs/: to become smaller or lower | giảm
+41. melting point (n phr) /ˈmeltɪŋ ˌpɔɪnt/: the temperature at which a solid turns into a liquid | nhiệt độ nóng chảy
+42. boiling point (n phr) /ˈbɔɪlɪŋ ˌpɔɪnt/: the temperature at which a liquid turns into a gas | nhiệt độ sôi
+43. density (n) /ˈdensəti/: how much mass a substance has in a certain volume | khối lượng riêng
+
+# process · The language of a process · Ngôn ngữ mô tả quy trình
+1. process (n) /ˈprəʊses/: a series of actions that produce something | quy trình, quá trình
+> American English says the first syllable as prah, not proh.
+2. stage (n) /steɪdʒ/: one part of a process | giai đoạn
+3. step (n) /step/: one action in a series of actions | bước
+4. input (n) /ˈɪnpʊt/: something put into a process, such as a material or energy | đầu vào
+5. output (n) /ˈaʊtpʊt/: something that a process produces | đầu ra, sản phẩm đầu ra
+6. raw material (n phr) /ˌrɔː məˈtɪəriəl/: a natural substance used to make a product | nguyên liệu thô
+7. by-product (n) /ˈbaɪ ˌprɒdʌkt/: a useful substance made while making something else | sản phẩm phụ
+8. waste (n) /weɪst/: material that is not wanted after a process | chất thải
+9. be pumped into sth (phr) /bi ˌpʌmpt ˈɪntuː/: to be moved into a place by a pump | được bơm vào
+> Process diagrams in IELTS Task 1 are usually described in the passive, because the machine matters less than the material.
+10. be fed into sth (phr) /bi ˌfed ˈɪntuː/: to be put steadily into a machine | được đưa vào, được nạp vào
+11. be heated to sth (phr) /bi ˈhiːtɪd tuː/: to be made hot until it reaches a temperature; it is heated to 1,450 °C | được nung nóng đến, được đun nóng đến
+12. be cooled (phr) /bi ˈkuːld/: to be made colder | được làm nguội, được làm lạnh
+13. be filtered (phr) /bi ˈfɪltəd/: to have solid bits removed by passing through a filter | được lọc
+14. be mixed with sth (phr) /bi ˈmɪkst wɪð/: to be combined with another substance | được trộn với
+15. be transported to sth (phr) /bi trænˈspɔːtɪd tuː/: to be carried to another place | được vận chuyển đến
+16. be stored in sth (phr) /bi ˈstɔːd ɪn/: to be kept in a place until it is needed | được lưu trữ trong, được chứa trong
+17. the process begins with sth (phr) /ðə ˈprəʊses bɪˌɡɪnz wɪð/: a phrase that introduces the first stage | quy trình bắt đầu với
+18. first of all (phr) /ˌfɜːst əv ˈɔːl/: before anything else; used for the first stage | trước hết, đầu tiên
+19. after that (phr) /ˌɑːftə ˈðæt/: following the stage just described | sau đó
+20. next (adv) /nekst/: straight after this | tiếp theo
+21. then (adv) /ðen/: after that | sau đó, rồi
+22. once (conj) /wʌns/: as soon as; once the water is clean, it is stored | một khi, ngay khi
+23. subsequently (adv) /ˈsʌbsɪkwəntli/: afterwards; a formal word | sau đó, tiếp đó
+24. at the next stage (phr) /ət ðə ˌnekst ˈsteɪdʒ/: in the part of the process that follows | ở giai đoạn tiếp theo
+25. finally (adv) /ˈfaɪnəli/: as the last step | cuối cùng
+26. in the final stage (phr) /ɪn ðə ˌfaɪnl ˈsteɪdʒ/: in the last part of the process | ở giai đoạn cuối cùng
+27. the process ends with sth (phr) /ðə ˈprəʊses ˌendz wɪð/: a phrase that introduces the last stage | quy trình kết thúc với
+
+# water · Clean tap water · Nước máy sạch
+1. reservoir (n) /ˈrezəvwɑː/: a large lake used to store water for a town | hồ chứa nước
+2. water treatment plant (n phr) /ˈwɔːtə ˌtriːtmənt ˌplɑːnt/: a factory that cleans river or lake water so that people can drink it | nhà máy xử lý nước
+3. intake (n) /ˈɪnteɪk/: the place where water is taken in from a river or lake | cửa lấy nước, công trình thu nước
+4. screen (n) /skriːn/: a metal net that stops leaves, fish and rubbish from getting in | lưới chắn rác
+5. coagulant (n) /kəʊˈæɡjələnt/: a chemical, such as alum, added to make tiny bits of dirt stick together | chất keo tụ
+6. coagulation (n) /kəʊˌæɡjuˈleɪʃn/: the process of making tiny bits of dirt in water stick together | sự keo tụ, quá trình keo tụ
+7. floc (n) /flɒk/: a soft clump of dirt that forms in water | bông cặn, bông keo tụ
+8. flocculation (n) /ˌflɒkjuˈleɪʃn/: gently mixing water so that small clumps join into bigger ones | quá trình tạo bông
+9. settle (v) /ˈsetl/: to sink slowly to the bottom of a liquid | lắng, lắng xuống
+10. sedimentation tank (n phr) /ˌsedɪmenˈteɪʃn ˌtæŋk/: a large tank where clumps of dirt sink to the bottom | bể lắng
+11. filtration (n) /fɪlˈtreɪʃn/: passing a liquid through a material to remove solid bits | sự lọc, quá trình lọc
+12. filter bed (n phr) /ˈfɪltə ˌbed/: a deep layer of sand and gravel that water passes through | bể lọc, lớp vật liệu lọc
+13. disinfect (v) /ˌdɪsɪnˈfekt/: to kill germs | khử trùng
+14. chlorine (n) /ˈklɔːriːn/: a green poisonous gas, used in tiny amounts to kill germs in water | chlorine, clo
+> New Vietnamese textbooks write chlorine; older books write clo.
+15. chlorination (n) /ˌklɔːrɪˈneɪʃn/: adding chlorine to water to kill germs | sự khử trùng bằng chlorine, sự clo hóa
+16. germ (n) /dʒɜːm/: a very small living thing that can cause disease | vi trùng, mầm bệnh
+17. distribute (v) /dɪˈstrɪbjuːt/: to send something to many places; water is distributed through pipes | phân phối, cấp nước
+
+# aluminium · From bauxite to a drinks can · Từ quặng bauxite đến lon nhôm
+1. ore (n) /ɔː/: rock from which a metal can be taken | quặng
+2. bauxite (n) /ˈbɔːksaɪt/: a reddish rock that is the main ore of aluminium | quặng bauxite
+3. mine (v) /maɪn/: to dig minerals out of the ground | khai thác mỏ
+4. crush (v) /krʌʃ/: to press or hit something until it breaks into small pieces | nghiền, đập vụn
+5. dissolve (v) /dɪˈzɒlv/: to mix with a liquid and become part of it | hòa tan
+6. sodium hydroxide (n phr) /ˌsəʊdiəm haɪˈdrɒksaɪd/: a strong alkali, NaOH, also called caustic soda | sodium hydroxide, xút
+> New Vietnamese textbooks write sodium hydroxide; older books write natri hiđroxit.
+7. red mud (n phr) /ˌred ˈmʌd/: the red waste left after alumina is taken out of bauxite | bùn đỏ
+8. precipitate (v) /prɪˈsɪpɪteɪt/: to make a solid form and separate out of a solution | kết tủa, tạo kết tủa
+9. aluminium hydroxide (n phr) /ˌæljəˌmɪniəm haɪˈdrɒksaɪd/: a white solid that separates out of the bauxite solution | aluminium hydroxide, nhôm hiđroxit
+> Aluminium is the British spelling, said with five syllables; Americans write aluminum and say it with four.
+10. calcine (v) /ˈkælsaɪn/: to heat a solid to a very high temperature to drive off water or gas | nung
+11. calcination (n) /ˌkælsɪˈneɪʃn/: the process of heating a solid strongly to change it | sự nung, quá trình nung
+12. alumina (n) /əˈluːmɪnə/: aluminium oxide, a white powder used to make aluminium | alumina, nhôm oxide
+13. cryolite (n) /ˈkraɪəlaɪt/: a mineral mixed with alumina so that it melts at a lower temperature | cryolite, băng thạch
+14. molten (adj) /ˈməʊltən/: turned into liquid by great heat | nóng chảy
+15. electrolysis (n) /ɪˌlekˈtrɒləsɪs/: using electricity to split a compound into simpler substances | sự điện phân
+16. electrode (n) /ɪˈlektrəʊd/: a rod or plate that carries electricity into or out of a liquid | điện cực
+17. smelter (n) /ˈsmeltə/: a factory where a metal is taken out of its ore | nhà máy luyện kim
+18. roll (v) /rəʊl/: to press metal between heavy rollers to make thin sheets | cán kim loại
+19. recycle (v) /ˌriːˈsaɪkl/: to treat used things so that they can be used again | tái chế
+
+# salt · Salt from the sea · Muối từ biển
+1. seawater (n) /ˈsiːwɔːtə/: salty water from the sea | nước biển
+2. salt field (n phr) /ˈsɔːlt ˌfiːld/: a flat area by the sea where seawater dries to leave salt | ruộng muối, đồng muối
+> British books also call these salt pans.
+3. dry season (n phr) /ˈdraɪ ˌsiːzn/: the months of the year with little rain | mùa khô
+4. evaporate (v) /ɪˈvæpəreɪt/: to change from a liquid into a gas | bay hơi
+5. evaporation (n) /ɪˌvæpəˈreɪʃn/: the process of a liquid changing into a gas | sự bay hơi
+6. crystal (n) /ˈkrɪstl/: a small solid piece with flat sides and a regular shape | tinh thể
+7. crystallise (v) /ˈkrɪstəlaɪz/: to form crystals | kết tinh
+> American books spell it crystallize.
+8. rake (v) /reɪk/: to pull something together with a long tool that has teeth | cào muối
+9. harvest (v) /ˈhɑːvɪst/: to collect a crop when it is ready | thu hoạch
+10. sodium chloride (n phr) /ˌsəʊdiəm ˈklɔːraɪd/: the chemical name for common salt, NaCl | sodium chloride, muối ăn
+11. iodised salt (n phr) /ˌaɪədaɪzd ˈsɔːlt/: salt with a little iodine added for health | muối iodine, muối i-ốt
+12. iodine deficiency (n phr) /ˈaɪədiːn dɪˌfɪʃnsi/: not having enough iodine in the body, which can harm the thyroid | thiếu iodine, thiếu i-ốt
+
+# iron · From ore to steel · Từ quặng sắt đến thép
+1. iron ore (n phr) /ˈaɪən ˌɔː/: rock that contains iron compounds, such as haematite | quặng sắt
+2. blast furnace (n phr) /ˈblɑːst ˌfɜːnɪs/: a very tall oven where iron is taken out of iron ore | lò cao
+3. coke (n) /kəʊk/: a solid fuel made from coal that is almost pure carbon | than cốc
+4. flux (n) /flʌks/: a substance, usually limestone, added to remove unwanted rock as slag | chất trợ dung
+5. hot air blast (n phr) /ˌhɒt ˈeə ˌblɑːst/: very hot air blown into the bottom of a blast furnace | luồng khí nóng thổi vào lò
+6. carbon monoxide (n phr) /ˌkɑːbən məˈnɒksaɪd/: a poisonous gas, CO, that takes oxygen away from iron oxide | carbon monoxide, khí CO
+7. reduce (v) /rɪˈdjuːs/: to remove oxygen from a substance | khử
+> In everyday English, reduce means to make something smaller.
+8. reduction (n) /rɪˈdʌkʃn/: the removal of oxygen from a substance | sự khử, quá trình khử
+9. slag (n) /slæɡ/: waste rock that floats on top of the molten iron | xỉ
+10. molten iron (n phr) /ˌməʊltən ˈaɪən/: iron so hot that it has turned into liquid | gang lỏng, sắt nóng chảy
+11. tap (v) /tæp/: to let liquid out through a hole at the bottom of a furnace | tháo ra khỏi lò
+12. steel (n) /stiːl/: a strong metal made from iron with a little carbon | thép
+13. alloy (n) /ˈælɔɪ/: a metal made by mixing a metal with other elements | hợp kim
+
+# cement · From limestone to cement · Từ đá vôi đến xi măng
+1. quarry (n) /ˈkwɒri/: a large open hole where stone is dug out of the ground | mỏ đá
+2. quarry (v) /ˈkwɒri/: to dig stone out of the ground | khai thác đá
+3. limestone (n) /ˈlaɪmstəʊn/: a common white or grey rock made mostly of calcium carbonate | đá vôi
+4. clay (n) /kleɪ/: soft, sticky earth that becomes hard when it is heated | đất sét
+5. grind (v) /ɡraɪnd/: to crush something into a fine powder | nghiền mịn
+> The past forms are ground and ground.
+6. raw meal (n phr) /ˌrɔː ˈmiːl/: the fine powder of limestone and clay that goes into the kiln | bột phối liệu
+7. kiln (n) /kɪln/: a very hot oven for heating clay or rock | lò nung
+8. rotary kiln (n phr) /ˌrəʊtəri ˈkɪln/: a long sloping tube that turns slowly while it heats rock | lò quay
+9. clinker (n) /ˈklɪŋkə/: hard grey lumps that come out of a cement kiln | clinker
+10. gypsum (n) /ˈdʒɪpsəm/: a soft white mineral added to cement to slow down setting | thạch cao
+11. cement (n) /sɪˈment/: a grey powder that sets hard when it is mixed with water | xi măng
+12. concrete (n) /ˈkɒŋkriːt/: a building material made of cement, sand, small stones and water | bê tông
+> Cement and concrete are not the same thing, because concrete contains cement.
+
+# fertiliser · From air to fertiliser · Từ không khí đến phân bón
+1. fertiliser (n) /ˈfɜːtəlaɪzə/: a substance added to soil to help plants grow | phân bón
+> American books spell it fertilizer.
+2. nitrogen (n) /ˈnaɪtrədʒən/: a gas that makes up about 78% of the air | nitrogen, nitơ
+3. natural gas (n phr) /ˌnætʃrəl ˈɡæs/: a gas found underground, mostly methane, used as a fuel | khí thiên nhiên
+4. hydrogen (n) /ˈhaɪdrədʒən/: the lightest gas; for fertiliser it is made from natural gas | hydrogen, hiđro
+5. ammonia (n) /əˈməʊniə/: a gas with a strong smell, NH3, made from nitrogen and hydrogen | ammonia, amoniac
+6. catalyst (n) /ˈkætəlɪst/: a substance that makes a reaction faster without being used up | chất xúc tác
+7. pressure (n) /ˈpreʃə/: the force of a gas pushing on the walls of its container | áp suất
+8. atmosphere (n) /ˈætməsfɪə/: a unit of pressure equal to normal air pressure at sea level; its symbol is atm | átmốtphe, atm [?]
+> In everyday English, the atmosphere is the air around the Earth.
+9. reactor (n) /riˈæktə/: a large closed container where a chemical reaction takes place | thiết bị phản ứng, tháp tổng hợp
+10. unreacted (adj) /ˌʌnriˈæktɪd/: not yet changed by a reaction; unreacted gases are sent back round | chưa phản ứng
+11. yield (n) /jiːld/: the amount of product made, compared with the most that is possible | hiệu suất phản ứng
+12. urea (n) /juˈriːə/: a white solid fertiliser made from ammonia and carbon dioxide | urea, phân urê

@@ -1,0 +1,580 @@
+{
+ "pages": [
+  {
+   "id": "water",
+   "z": 17,
+   "els": [
+    17
+   ],
+   "title": "Clean tap water",
+   "element": "Chlorine",
+   "hook": "Why tap water can smell a little like a swimming pool.",
+   "observe": [
+    {
+     "see": "Fill a clean glass from the tap and smell it: there is often a faint swimming-pool smell.",
+     "why": "A little chlorine is left in the water on purpose, so that germs cannot grow in the pipes on the way to your home."
+    },
+    {
+     "see": "Stir a spoonful of soil into a jar of water and leave it still for an hour: the soil sinks and the water above becomes clearer.",
+     "why": "Heavy particles settle to the bottom, which is the same idea as the sedimentation tank at a treatment plant."
+    },
+    {
+     "see": "Pour muddy water through a funnel lined with a coffee filter or a layer of clean sand (do not drink it): the water that drips out is clearer.",
+     "why": "The filter traps the solid particles, just as the sand and gravel filters do at a treatment plant."
+    }
+   ],
+   "uses": [
+    "Disinfecting tap water so that it is safe to drink",
+    "Keeping swimming pools free of germs",
+    "Household bleach for cleaning kitchens and bathrooms",
+    "Making PVC plastic for water pipes and window frames"
+   ],
+   "equation": {
+    "text": "Cl₂ + H₂O ⇌ HCl + HOCl",
+    "say": "C L two plus aitch two O is in equilibrium with aitch C L plus aitch O C L"
+   },
+   "diagram": {
+    "title": "How river water is made safe to drink",
+    "loop": false,
+    "stages": [
+     {
+      "label": "Intake and screening",
+      "icon": "screen",
+      "caption": "First, water is taken from a river or lake and passed through screens, which remove large objects.",
+      "in": "river water",
+      "out": "waste: large objects"
+     },
+     {
+      "label": "Coagulation",
+      "icon": "dose",
+      "caption": "Next, chemicals with a positive charge, such as aluminium or iron salts, are added, so that dirt and tiny particles clump together.",
+      "in": "+ aluminium or iron salts"
+     },
+     {
+      "label": "Flocculation",
+      "icon": "stir",
+      "caption": "The water is then mixed gently, so that bigger, heavier clumps called flocs are formed."
+     },
+     {
+      "label": "Sedimentation tank",
+      "icon": "settle",
+      "caption": "After that, the water is left in a tank, where the flocs settle to the bottom.",
+      "out": "waste: settled flocs"
+     },
+     {
+      "label": "Filtration",
+      "icon": "filter",
+      "caption": "The clear water is then passed through filters of sand, gravel and charcoal, which remove dust, parasites, bacteria, viruses and chemicals.",
+      "in": "sand, gravel, charcoal"
+     },
+     {
+      "label": "Disinfection",
+      "icon": "dose",
+      "caption": "Chlorine is added, and any germs that remain are killed.",
+      "in": "+ chlorine"
+     },
+     {
+      "label": "Storage and distribution",
+      "icon": "house",
+      "caption": "Finally, the water is stored and piped to homes, with a little chlorine left in it to keep it safe.",
+      "out": "safe tap water"
+     }
+    ]
+   },
+   "task": "The diagram below shows the stages by which water from a river is treated so that it can be supplied to homes as safe drinking water. Summarise the information by selecting and reporting the main features. Write at least 150 words.",
+   "model": "The diagram illustrates the process by which water from a river is treated so that it is safe to drink at home.\n\nOverall, there are seven main stages, beginning with the intake and screening of river water and ending with its storage and delivery to homes through pipes.\n\nFirst, water is taken from a river and passed through screens, which remove large objects. Next, chemicals with a positive charge, such as aluminium or iron salts, are added, so that dirt and tiny particles clump together. The water is then mixed gently in order that bigger, heavier clumps known as flocs are formed. After that, it is left in a sedimentation tank, where the flocs settle to the bottom.\n\nOnce the flocs have been removed, the clear water is passed through filters of sand, gravel and charcoal, which take out dust, parasites, bacteria, viruses and chemicals. Chlorine is then added to kill any germs that remain. Finally, the treated water is stored and piped to homes, and a small amount of chlorine stays in it to keep it safe.",
+   "vocab": "water",
+   "sources": [
+    {
+     "name": "CDC — How Water Treatment Works",
+     "url": "https://cdc.gov/drinking-water/about/how-water-treatment-works.html"
+    }
+   ]
+  },
+  {
+   "id": "aluminium",
+   "z": 13,
+   "els": [
+    13
+   ],
+   "title": "From bauxite to a drinks can",
+   "element": "Aluminium",
+   "hook": "How red earth from Vietnam's Central Highlands becomes the light, shiny can in your hand.",
+   "observe": [
+    {
+     "see": "Hold an empty drinks can: it is very light for its size.",
+     "why": "Aluminium is a light metal with a low density, so things made from it are easy to carry and lift."
+    },
+    {
+     "see": "An old drinks can left outside does not go rusty like an iron nail.",
+     "why": "A very thin layer of aluminium oxide forms on the surface and protects the metal underneath from air and water."
+    },
+    {
+     "see": "Kitchen foil bends and folds easily without breaking.",
+     "why": "Aluminium is malleable: it can be rolled into very thin sheets."
+    }
+   ],
+   "uses": [
+    "Drinks cans and kitchen foil",
+    "Window frames and ladders that are light and do not rust",
+    "Overhead power cables",
+    "Parts of aeroplanes, bicycles and cars"
+   ],
+   "equation": {
+    "text": "2Al₂O₃ → 4Al + 3O₂",
+    "say": "two A L two O three gives four A L plus three O two"
+   },
+   "diagram": {
+    "title": "How aluminium drinks cans are made from bauxite",
+    "loop": false,
+    "stages": [
+     {
+      "label": "Bauxite mine",
+      "icon": "mine",
+      "caption": "First, bauxite ore is mined, for example at Tân Rai in Lâm Đồng.",
+      "out": "bauxite ore"
+     },
+     {
+      "label": "Crusher",
+      "icon": "crush",
+      "caption": "The ore is then crushed into small pieces."
+     },
+     {
+      "label": "Digestion",
+      "icon": "pressure",
+      "caption": "Next, the crushed bauxite is heated with sodium hydroxide solution under pressure, so that the aluminium oxide dissolves.",
+      "in": "+ sodium hydroxide",
+      "cond": "150–200 °C"
+     },
+     {
+      "label": "Filtration",
+      "icon": "filter",
+      "caption": "The undissolved solids are filtered off and stored safely as a waste called red mud.",
+      "out": "waste: red mud"
+     },
+     {
+      "label": "Crystallisation",
+      "icon": "crystal",
+      "caption": "After that, the solution is cooled and seeded, and crystals of aluminium hydroxide are formed."
+     },
+     {
+      "label": "Calcination",
+      "icon": "heat",
+      "caption": "These crystals are heated strongly, and alumina, a white powder, is produced.",
+      "out": "alumina (white powder)",
+      "cond": "about 1,200 °C"
+     },
+     {
+      "label": "Electrolysis cell",
+      "icon": "cell",
+      "caption": "The alumina is then dissolved in molten cryolite and electrolysed, and liquid aluminium collects at the bottom of the cell.",
+      "in": "+ cryolite, electricity",
+      "out": "waste: carbon dioxide",
+      "cond": "940–980 °C"
+     },
+     {
+      "label": "Casting and rolling",
+      "icon": "roll",
+      "caption": "Finally, the metal is cast, rolled into thin sheets and made into cans, and used cans are melted down and recycled.",
+      "in": "+ recycled cans",
+      "out": "drinks cans"
+     }
+    ]
+   },
+   "task": "The diagram below shows how aluminium drinks cans are produced from bauxite, a rock that is mined in the Central Highlands of Vietnam. Summarise the information by selecting and reporting the main features. Write at least 150 words.",
+   "model": "The diagram shows how bauxite, an ore mined in Vietnam's Central Highlands, is turned into aluminium drinks cans.\n\nOverall, the process consists of eight stages, starting with the mining of bauxite and finishing with the production of cans, which can later be recycled.\n\nFirst, bauxite is dug from the ground and crushed. Next, the crushed ore is heated with sodium hydroxide solution at 150–200 °C under pressure, so that the aluminium oxide in it dissolves. The undissolved solids are then filtered off and stored safely as a waste called red mud. After that, the solution is cooled and seeded, and crystals of aluminium hydroxide are formed. These are heated to about 1,200 °C to produce alumina, a white powder.\n\nIn the next stage, the alumina is dissolved in molten cryolite and electrolysed, and liquid aluminium collects at the bottom of the cell, while carbon dioxide is given off. Finally, the metal is cast, rolled into thin sheets and made into cans. Used cans can be melted down and recycled without electrolysis.",
+   "vocab": "aluminium",
+   "sources": [
+    {
+     "name": "Wikipedia — Bayer process",
+     "url": "https://en.wikipedia.org/wiki/Bayer_process"
+    },
+    {
+     "name": "Wikipedia — Hall–Héroult process",
+     "url": "https://en.wikipedia.org/wiki/Hall%E2%80%93H%C3%A9roult_process"
+    },
+    {
+     "name": "Wikipedia — Bauxite mining in Vietnam",
+     "url": "https://en.wikipedia.org/wiki/Bauxite_mining_in_Vietnam"
+    }
+   ]
+  },
+  {
+   "id": "salt",
+   "z": 11,
+   "els": [
+    11,
+    17,
+    53
+   ],
+   "title": "Salt from the sea",
+   "element": "Sodium and chlorine",
+   "hook": "How the sun and the wind turn seawater in Bạc Liêu into the salt on your table.",
+   "observe": [
+    {
+     "see": "Put a little salty water in a saucer and leave it in the sun for a few days: white crystals are left behind.",
+     "why": "The water evaporates but the sodium chloride does not, so its ions join together into crystals."
+    },
+    {
+     "see": "Look at grains of table salt through a magnifying glass: many of them are tiny cubes.",
+     "why": "Sodium ions and chloride ions pack together in a regular cubic pattern."
+    },
+    {
+     "see": "Read the label on a packet of salt from the shop: it often says 'iodised salt' (muối i-ốt).",
+     "why": "A small amount of an iodine compound has been added, because the body needs iodine to make thyroid hormones."
+    }
+   ],
+   "uses": [
+    "Seasoning and preserving food, such as fish sauce and pickles",
+    "Iodised salt — yet in 2019 only 30% of Vietnamese households used enough of it (WHO and UNICEF)",
+    "Making sodium hydroxide and chlorine for industry",
+    "Melting ice on roads in cold countries"
+   ],
+   "equation": {
+    "text": "Na⁺(aq) + Cl⁻(aq) → NaCl(s)",
+    "say": "N A plus, aqueous, plus C L minus, aqueous, gives N A C L, solid"
+   },
+   "diagram": {
+    "title": "How salt is produced from seawater in Bạc Liêu",
+    "loop": false,
+    "stages": [
+     {
+      "label": "Field preparation",
+      "icon": "field",
+      "caption": "First, in the dry season, the ground of the salt fields is prepared and levelled.",
+      "cond": "December to April"
+     },
+     {
+      "label": "Seawater intake",
+      "icon": "sea",
+      "caption": "Next, seawater is let into the fields.",
+      "in": "seawater"
+     },
+     {
+      "label": "Evaporation",
+      "icon": "sun",
+      "caption": "The water is then evaporated by the sun and the wind, and salt is left behind.",
+      "out": "water vapour",
+      "cond": "12–18 days"
+     },
+     {
+      "label": "Raking",
+      "icon": "rake",
+      "caption": "After that, the salt is raked into mounds in the early morning or the afternoon."
+     },
+     {
+      "label": "Draining",
+      "icon": "pile",
+      "caption": "The mounds are left so that the water drains away.",
+      "cond": "3–4 hours"
+     },
+     {
+      "label": "Carrying",
+      "icon": "bag",
+      "caption": "The salt is then carried away in baskets or wheelbarrows.",
+      "cond": "about 40 kg a basket"
+     },
+     {
+      "label": "Cleaning and iodising",
+      "icon": "plant",
+      "caption": "Finally, the salt is cleaned at a factory, and iodine can be added to make iodised salt.",
+      "in": "+ iodine",
+      "out": "iodised salt"
+     }
+    ]
+   },
+   "task": "The diagram below shows how salt is produced from seawater in Bạc Liêu, on the southern coast of Vietnam. Summarise the information by selecting and reporting the main features. Write at least 150 words.",
+   "model": "The diagram illustrates the traditional way in which salt is produced from seawater in Bạc Liêu, on the southern coast of Vietnam.\n\nOverall, there are seven stages, beginning with the preparation of the fields in the dry season and ending with the cleaning of the salt in a factory.\n\nThe harvest takes place once a year, between December and April. First, the ground is prepared and levelled, and seawater is then let into the fields. Over the next 12 to 18 days, the water is evaporated by the sun and the wind, so that only salt is left behind. After that, the salt is raked into mounds, either early in the morning or in the afternoon.\n\nOnce the mounds have been made, they are left for three to four hours to drain. The salt is then carried away by workers, either in baskets weighing about 40 kilograms or in wheelbarrows. Finally, it is taken to a factory, where it is cleaned and where iodine can be added to produce iodised salt.",
+   "vocab": "salt",
+   "sources": [
+    {
+     "name": "VnExpress International — Bac Lieu salt harvest: a taste of perseverance",
+     "url": "https://e.vnexpress.net/news/travel/places/bac-lieu-salt-harvest-a-taste-of-perseverance-4078724.html"
+    },
+    {
+     "name": "UNICEF Viet Nam — WHO and UNICEF call on Vietnamese authorities to enforce food fortification regulations",
+     "url": "https://www.unicef.org/vietnam/press-releases/who-and-unicef-call-vietnamese-authorities-enforce-food-fortification-regulations"
+    }
+   ]
+  },
+  {
+   "id": "iron",
+   "z": 26,
+   "els": [
+    26
+   ],
+   "title": "From ore to steel",
+   "element": "Iron",
+   "hook": "Why an old bicycle left in the rain turns orange-brown, and how iron is made in the first place.",
+   "observe": [
+    {
+     "see": "An old bicycle or nail left outside in the rain becomes covered in orange-brown rust.",
+     "why": "Iron reacts with oxygen and water to form hydrated iron(III) oxide, which is rust."
+    },
+    {
+     "see": "A fridge magnet sticks to a steel food tin but not to an aluminium drinks can.",
+     "why": "Iron is one of the few magnetic metals, so a magnet can tell steel and aluminium apart."
+    },
+    {
+     "see": "Painted or oiled iron gates rust much more slowly than bare iron.",
+     "why": "The paint or oil keeps air and water away from the metal."
+    }
+   ],
+   "uses": [
+    "Steel for buildings, bridges and reinforced concrete",
+    "Cars, motorbikes and bicycles",
+    "Cooking pots and woks made of cast iron or steel",
+    "Nails, screws and tools"
+   ],
+   "equation": {
+    "text": "Fe₂O₃ + 3CO → 2Fe + 3CO₂",
+    "say": "iron three oxide plus three C O gives two iron plus three C O two"
+   },
+   "diagram": {
+    "title": "How iron is extracted from its ore in a blast furnace",
+    "loop": false,
+    "stages": [
+     {
+      "label": "Raw materials",
+      "icon": "truck",
+      "caption": "First, iron ore, coke and limestone are fed into the top of the blast furnace.",
+      "in": "iron ore, coke, limestone"
+     },
+     {
+      "label": "Hot air blast",
+      "icon": "air",
+      "caption": "Next, hot air is blown in near the bottom, and this air is heated by the waste gases.",
+      "in": "+ hot air"
+     },
+     {
+      "label": "Burning coke",
+      "icon": "heat",
+      "caption": "The coke is burnt to carbon dioxide, and heat is given out."
+     },
+     {
+      "label": "Carbon monoxide forms",
+      "icon": "gas",
+      "caption": "This carbon dioxide then reacts with more coke, and carbon monoxide is formed."
+     },
+     {
+      "label": "Reduction of ore",
+      "icon": "furnace",
+      "caption": "After that, the iron(III) oxide is reduced to iron by the carbon monoxide.",
+      "out": "waste gas: carbon dioxide"
+     },
+     {
+      "label": "Slag formation",
+      "icon": "pile",
+      "caption": "Meanwhile, the limestone is broken down to calcium oxide, which reacts with sand to form slag.",
+      "in": "sand in the ore",
+      "out": "waste: slag"
+     },
+     {
+      "label": "Tapping off",
+      "icon": "drop",
+      "caption": "The molten iron collects at the bottom and is tapped off, while the slag floats on top and is removed separately.",
+      "out": "cast iron (about 4% carbon)"
+     },
+     {
+      "label": "Steelmaking",
+      "icon": "plant",
+      "caption": "Finally, most of the iron is turned into steel by removing carbon from it.",
+      "out": "steel (mild steel up to about 0.25% carbon)"
+     }
+    ]
+   },
+   "task": "The diagram below shows how iron is extracted from iron ore in a blast furnace and then turned into steel. Summarise the information by selecting and reporting the main features. Write at least 150 words.",
+   "model": "The diagram shows how iron is extracted from iron ore in a blast furnace and then turned into steel.\n\nOverall, the process involves eight stages, beginning with the loading of raw materials at the top of the furnace and ending with the production of steel.\n\nFirst, iron ore, coke and limestone are fed into the top of the furnace, while hot air is blown in near the bottom. This air is heated by the waste gases from the furnace. Next, the coke is burnt to form carbon dioxide, which releases a great deal of heat. The carbon dioxide then reacts with more coke, and carbon monoxide is produced. After that, the iron(III) oxide in the ore is reduced to iron by this carbon monoxide.\n\nAt the same time, the limestone is broken down into calcium oxide, which reacts with sand to form a waste called slag. The molten iron collects at the bottom of the furnace and is tapped off, while the slag floats on top and is removed separately. Finally, most of the iron is converted into steel by removing carbon.",
+   "vocab": "iron",
+   "sources": [
+    {
+     "name": "Chemguide — Iron and steel",
+     "url": "https://chemguide.co.uk/inorganic/extraction/iron.html"
+    }
+   ]
+  },
+  {
+   "id": "cement",
+   "z": 20,
+   "els": [
+    20
+   ],
+   "title": "From limestone to cement",
+   "element": "Calcium",
+   "hook": "What the grey powder in a bag of cement really is, and why it turns as hard as stone.",
+   "observe": [
+    {
+     "see": "At a building site, builders mix grey cement powder with sand, gravel and water, and the wet concrete later becomes hard.",
+     "why": "Cement reacts with water (it does not simply dry), and the new compounds lock the sand and gravel together."
+    },
+    {
+     "see": "Drop a little vinegar on a seashell or a piece of eggshell: tiny bubbles appear.",
+     "why": "Shells are made of calcium carbonate, like limestone, and the acid in vinegar makes them give off carbon dioxide."
+    }
+   ],
+   "uses": [
+    "Concrete for houses, roads, bridges and dams",
+    "Mortar to join bricks together",
+    "Calcium carbonate in toothpaste and antacid tablets",
+    "Calcium in milk and small fish keeps our bones and teeth strong"
+   ],
+   "equation": {
+    "text": "CaCO₃ → CaO + CO₂",
+    "say": "C A C O three gives C A O plus C O two"
+   },
+   "diagram": {
+    "title": "How cement is manufactured from limestone and clay",
+    "loop": false,
+    "stages": [
+     {
+      "label": "Quarry",
+      "icon": "quarry",
+      "caption": "First, limestone and clay are dug from a quarry.",
+      "in": "limestone, clay"
+     },
+     {
+      "label": "Crusher",
+      "icon": "crush",
+      "caption": "Next, the rock is crushed into small pieces."
+     },
+     {
+      "label": "Raw mill",
+      "icon": "mill",
+      "caption": "These pieces are then ground into a fine powder called raw meal.",
+      "out": "raw meal"
+     },
+     {
+      "label": "Kiln",
+      "icon": "kiln",
+      "caption": "After that, the raw meal is heated in a kiln, where carbon dioxide is given off and rounded lumps called clinker are formed.",
+      "out": "clinker, 1–25 mm lumps",
+      "cond": "about 1,450 °C"
+     },
+     {
+      "label": "Cooler",
+      "icon": "cool",
+      "caption": "The clinker is then cooled."
+     },
+     {
+      "label": "Cement mill",
+      "icon": "mill",
+      "caption": "Once it is cool, the clinker is ground in a cement mill together with gypsum, and cement is produced.",
+      "in": "+ gypsum",
+      "out": "cement"
+     },
+     {
+      "label": "Concrete mixing",
+      "icon": "building",
+      "caption": "Finally, the cement is mixed with sand, gravel and water to make concrete.",
+      "in": "+ sand, gravel, water",
+      "out": "concrete"
+     }
+    ]
+   },
+   "task": "The diagram below shows how cement is manufactured from limestone and clay, and how it is then used to make concrete. Summarise the information by selecting and reporting the main features. Write at least 150 words.",
+   "model": "The diagram illustrates how cement is manufactured from limestone and clay, and how it is then used to make concrete.\n\nOverall, there are seven stages in the process, starting with the quarrying of raw materials and ending with the mixing of concrete.\n\nFirst, limestone and clay are dug from a quarry and transported to a crusher, where they are broken into small pieces. Next, these pieces are ground into a fine powder, which is known as raw meal. After that, the raw meal is heated in a kiln to about 1,450 °C. At this temperature, the limestone breaks down and gives off carbon dioxide, and rounded lumps called clinker, between 1 and 25 millimetres across, are formed.\n\nOnce the clinker has left the kiln, it is cooled. It is then ground in a cement mill together with gypsum, and the result is cement, a fine grey powder. Finally, the cement is mixed with sand, gravel and water to produce concrete, which is widely used for buildings, roads and bridges.",
+   "vocab": "cement",
+   "sources": [
+    {
+     "name": "Thermo Fisher Scientific — The cement manufacturing process",
+     "url": "https://www.thermofisher.com/blog/mining/the-cement-manufacturing-process/"
+    }
+   ]
+  },
+  {
+   "id": "fertiliser",
+   "z": 7,
+   "els": [
+    7
+   ],
+   "title": "From air to fertiliser",
+   "element": "Nitrogen",
+   "hook": "How nitrogen from the air ends up in the rice on your plate.",
+   "observe": [
+    {
+     "see": "Rice or vegetable plants given nitrogen fertiliser grow faster and have darker green leaves than plants without it.",
+     "why": "Plants need nitrogen to make proteins and chlorophyll, the green substance in their leaves."
+    },
+    {
+     "see": "Pump up a bicycle tyre: most of the air you push in is nitrogen.",
+     "why": "About 78% of the air is nitrogen gas, N₂, which is very unreactive."
+    }
+   ],
+   "uses": [
+    "Fertilisers such as urea, used by rice farmers across Vietnam",
+    "Nitrogen gas in packets of crisps to keep them fresh",
+    "Ammonia for cleaning products and for making nitric acid",
+    "Liquid nitrogen for freezing food quickly"
+   ],
+   "equation": {
+    "text": "N₂ + 3H₂ ⇌ 2NH₃",
+    "say": "N two plus three aitch two is in equilibrium with two N aitch three"
+   },
+   "diagram": {
+    "title": "How ammonia for fertiliser is made by the Haber process",
+    "loop": false,
+    "stages": [
+     {
+      "label": "Nitrogen from air",
+      "icon": "air",
+      "caption": "First, nitrogen is taken from the air.",
+      "in": "air"
+     },
+     {
+      "label": "Hydrogen from gas",
+      "icon": "gas",
+      "caption": "Meanwhile, hydrogen is obtained, mainly from natural gas (methane).",
+      "in": "natural gas"
+     },
+     {
+      "label": "Gas mixing",
+      "icon": "stir",
+      "caption": "The two gases are then mixed, one volume of nitrogen to three volumes of hydrogen.",
+      "cond": "1 : 3 by volume"
+     },
+     {
+      "label": "Compression",
+      "icon": "pressure",
+      "caption": "Next, the mixture is compressed to a high pressure.",
+      "cond": "about 200 atmospheres"
+     },
+     {
+      "label": "Reactor",
+      "icon": "reactor",
+      "caption": "After that, the gases are passed over an iron catalyst in a reactor, where about 15% of them are converted into ammonia.",
+      "in": "iron catalyst",
+      "cond": "400–450 °C"
+     },
+     {
+      "label": "Cooling",
+      "icon": "cool",
+      "caption": "The mixture is then cooled, so that the ammonia turns into a liquid and is removed.",
+      "out": "liquid ammonia"
+     },
+     {
+      "label": "Recycling",
+      "icon": "recycle",
+      "caption": "The unreacted nitrogen and hydrogen are recycled back into the reactor, so that about 98% is converted in the end.",
+      "out": "back to the reactor"
+     },
+     {
+      "label": "Fertiliser production",
+      "icon": "bag",
+      "caption": "Finally, most of the ammonia is made into nitrogen fertilisers, such as urea.",
+      "out": "fertiliser",
+      "cond": "about 85% of ammonia"
+     }
+    ]
+   },
+   "task": "The diagram below shows how ammonia is produced by the Haber process and then used to make nitrogen fertilisers. Summarise the information by selecting and reporting the main features. Write at least 150 words.",
+   "model": "The diagram shows how ammonia is produced by the Haber process and then used to make nitrogen fertilisers.\n\nOverall, the process has eight stages, beginning with the collection of nitrogen and hydrogen and ending with the production of fertilisers such as urea.\n\nFirst, nitrogen is taken from the air, while hydrogen is obtained mainly from natural gas. The two gases are then mixed in a ratio of one volume of nitrogen to three volumes of hydrogen. Next, the mixture is compressed to about 200 atmospheres and passed into a reactor, where it flows over an iron catalyst at 400–450 °C. Only about 15% of the gases are converted into ammonia on each pass.\n\nAfter that, the mixture is cooled, so that the ammonia turns into a liquid and can be removed. The unreacted nitrogen and hydrogen are recycled back into the reactor, and as a result about 98% of them are eventually converted. Finally, around 85% of the ammonia is used to make nitrogen fertilisers, which help crops such as rice to grow.",
+   "vocab": "fertiliser",
+   "sources": [
+    {
+     "name": "Chemguide — The Haber process",
+     "url": "https://www.chemguide.co.uk/14to16/largescale/ammonia.html"
+    }
+   ]
+  }
+ ]
+}

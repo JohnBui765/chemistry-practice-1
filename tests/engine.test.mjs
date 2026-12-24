@@ -4,7 +4,8 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { withSeed } from '../js/engine/core.js';
 import { BY, EL, buildOrder, ionShells, matchName, neighbours, nobleLike, setElements, subshells } from '../js/engine/elements.js';
-import { LESSONS, ZONES, checkQuestions, lessonQuestions } from '../js/engine/lessons.js';
+import { LESSON, LESSONS, ZONES, checkQuestions, lessonQuestions } from '../js/engine/lessons.js';
+import { ENTRY, SECTIONS, fold, lessonWords, searchWords, sectionQuestions, setWords, wordFor } from '../js/engine/words.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 setElements(JSON.parse(readFileSync(join(here, '..', 'data', 'elements.json'), 'utf8')));
@@ -79,11 +80,51 @@ for (let seed = 1; seed <= 50; seed++) {
     ZONES.forEach(z => { const qs = checkQuestions(z.id); ok(qs.length === 12, z.id + ' check has 12'); });
   });
 }
+/* ---------- the word lists (elements-v2): the owner's format, numbered from 1 in each section ---------- */
+const vocab = readFileSync(join(here, '..', 'data', 'vocabulary.txt'), 'utf8');
+const wr = setWords(vocab);
+eq(wr.problems, [], 'every vocabulary line parses');
+eq(SECTIONS.map(s => s.words.length).reduce((a, b) => a + b, 0), 213, 'word count');
+eq(SECTIONS.map(s => s.id), ['atom', 'shells', 'table', 'process', 'water', 'aluminium', 'salt', 'iron', 'cement', 'fertiliser'], 'sections in order');
+SECTIONS.forEach(s => {
+  ok(s.name && s.vi, s.id + ' has English and Vietnamese names');
+  s.words.forEach((w, i) => {
+    ok(w.n === i + 1, w.key + ' numbered in order');
+    ok(ENTRY.test(w.line) && w.line.startsWith(w.n + '. '), w.key + ' line in the owner format');
+    ok(/^\/[^/]+\/$/.test(w.ipa) && w.def && w.vi, w.key + ' has IPA, English and Vietnamese');
+    ok(!/\bsomething\b/.test(w.term), w.key + ' writes sth in phrases');
+    if (w.lesson) ok(!!LESSON[w.lesson], w.key + ' lesson ' + w.lesson + ' exists');
+  });
+});
+LESSONS.forEach(l => ok(lessonWords(l.id).length >= 3, l.id + ' has words in this lesson'));
+ok(searchWords('dong vi').some(w => w.term === 'isotope'), 'search without accents finds isotope');
+ok(searchWords('nucl')[0].term.startsWith('nucl'), 'search puts terms that start with it first');
+eq(fold('Đồng vị'), 'dong vi', 'accents folded');
+ok(!!wordFor('Electronegativity') && !!wordFor('Melting point'), 'card labels match words');
+withSeed(7, () => SECTIONS.forEach(s => {
+  const qs = sectionQuestions(s.id, 12);
+  ok(qs.length === Math.min(12, s.words.length), s.id + ' practice length');
+  qs.forEach(q => { ok(q.choices.includes(q.answer) && new Set(q.choices).size === q.choices.length && q.choices.length >= 3, s.id + ' practice choices ' + q.prompt); ok(/^word:/.test(q.srs), 'word srs key'); });
+}));
+/* ---------- Saying chemistry aloud and the Uses pages ---------- */
+const say = JSON.parse(readFileSync(join(here, '..', 'data', 'say.json'), 'utf8'));
+ok(say.groups.length >= 6, 'say groups');
+say.groups.forEach(g => { ok(g.name && g.items.length, g.id + ' has items'); g.items.forEach(it => ok(it.show && it.say && /^\/.+\/$/.test(it.ipa) && it.vi, g.id + ' item ' + it.show)); (g.fixes || []).forEach(f => ok(f.length >= 2 && f[0] && f[1], g.id + ' fix')); });
+const uses = JSON.parse(readFileSync(join(here, '..', 'data', 'uses.json'), 'utf8'));
+eq(uses.pages.map(p => p.id), ['water', 'aluminium', 'salt', 'iron', 'cement', 'fertiliser'], 'uses pages');
+uses.pages.forEach(p => {
+  ok(p.els.every(z => BY(z)) && p.title && p.hook && p.observe.length && p.uses.length && p.equation.text && p.equation.say, p.id + ' page fields');
+  ok(p.diagram.stages.length >= 6 && p.diagram.stages.every(s => s.label && s.icon && s.caption), p.id + ' diagram stages');
+  const words = p.model.trim().split(/\s+/).length;
+  ok(words >= 150 && words <= 200, p.id + ' model answer ' + words + ' words');
+  ok(!!SECTIONS.find(s => s.id === p.vocab), p.id + ' has a word section');
+  ok(p.sources.length >= 1 && p.sources.every(s => /^https:\/\//.test(s.url)), p.id + ' sources');
+});
 /* ---------- the service worker: every file of the app is in SHELL, and the versions match ---------- */
 const root = join(here, '..'), sw = readFileSync(join(root, 'sw.js'), 'utf8');
 const shell = sw.slice(sw.indexOf('const SHELL'), sw.indexOf('];'));
 const walk = d => readdirSync(join(root, d), { withFileTypes: true }).flatMap(f => (f.isDirectory() ? walk(d + '/' + f.name) : [d + '/' + f.name]));
-['js', 'css', 'data', 'fonts'].flatMap(walk).filter(f => !f.endsWith('.txt')).forEach(f => ok(shell.includes(`'./${f}'`), f + ' is in SHELL'));
+['js', 'css', 'data', 'fonts'].flatMap(walk).filter(f => !(f.startsWith('fonts/') && f.endsWith('.txt'))).forEach(f => ok(shell.includes(`'./${f}'`), f + ' is in SHELL'));
 const core = readFileSync(join(root, 'js/engine/core.js'), 'utf8');
 ok(core.includes(`VERSION = '${/const VERSION = '([^']+)'/.exec(sw)[1]}'`), 'VERSION in sw.js and core.js match');
 ok(/const PREFIX = 'chemistry-practice-1-';/.test(sw), 'cache prefix chemistry-practice-1-');

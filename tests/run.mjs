@@ -13,6 +13,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; } else { fail++; console.log('FAIL', m); } };
 
+const SWTXT = readFileSync(process.env.APP_DIR ? join(process.env.APP_DIR, 'sw.js') : new URL('../sw.js', import.meta.url), 'utf8');
+const V = /const VERSION = '([^']+)'/.exec(SWTXT)[1], CNAME = 'chemistry-practice-1-' + V;
 const browser = await puppeteer.launch({ args: ['--no-sandbox'] });
 async function page(w, h, opts) {
   const ctx = await browser.createBrowserContext();
@@ -226,6 +228,125 @@ async function answerRun(p, wrongAt) {
   await p.ctx.close();
 }
 
+/* ---------- 6b. words, Saying aloud, Uses, the card's Uses button, the Find it pan fix (elements-v2) ---------- */
+{
+  const p = await page(375, 812);
+  await boot(p);
+  const secs = await H(p, () => __chem.words());
+  ok(secs.length === 10 && secs.reduce((a, s) => a + s[1], 0) === 213, 'words load: 10 sections, 213 entries');
+  ok((await H(p, () => __chem.search('dong vi'))).includes('word:atom:' + (await H(p, () => __chem.search('isotope')))[0].split(':')[2]), 'search "dong vi" finds isotope');
+  await p.click('.tab[data-tab="learn"]'); await wait(200);
+  await p.click('[data-open="words"]'); await wait(300);
+  ok(await H(p, () => !document.getElementById('pg').hidden && document.querySelectorAll('#pgBody [data-sec]').length === 10), 'Words lists 10 sections');
+  await p.type('#wq', 'dong vi'); await wait(200);
+  ok(/isotope \(n\)/.test(await p.$eval('#whits', e => e.textContent)), 'typing "dong vi" shows isotope');
+  await p.$eval('#wq', e => { e.value = ''; e.dispatchEvent(new Event('input')); });
+  await p.click('[data-sec="atom"]'); await wait(300);
+  const first = await p.$eval('#pgBody .wl', e => e.textContent);
+  ok(/^1\. atom \(n\) \/ˈætəm\/: .+ \| nguyên tử$/.test(first), 'section line in the owner format: ' + first);
+  ok(await H(p, () => document.querySelectorAll('#pgBody .wn').length) > 0, 'notes on a small line');
+  if (SHOTS) await p.screenshot({ path: SHOTS + '/11-words-section.png' });
+  const txt = await H(p, () => __chem.sectionText('atom'));
+  ok(txt.split('\n').length === 29 && txt.split('\n')[1] === first, 'Copy the list gives the lines as written');
+  await p.click('[data-practise="atom"]'); await wait(300);
+  ok(await H(p, () => __chem.run().n) === 12, 'word practice: 12 questions');
+  const wr = await answerRun(p, [0, 1]);
+  ok(wr && wr.done && wr.res.filter(r => r.ok).length === 10, 'word practice answered (2 wrong)');
+  const srs = JSON.parse(await H(p, () => __chem.saved('chem.srs')) || '{}');
+  ok(Object.keys(srs).filter(k => k.startsWith('word:atom:')).length === 12, 'word practice saved on the boxes');
+  await p.click('#runBack'); await wait(300);
+  ok(await H(p, () => !document.getElementById('pg').hidden), 'back on the section after practice');
+  await H(p, () => __chem.closeViews());
+  await p.click('.tab[data-tab="practice"]'); await wait(300);
+  ok(await H(p, () => document.querySelector('#pReview .dot').textContent) === '2', 'Daily review counts the 2 missed words');
+  await p.click('#pReview'); await wait(300);
+  ok((await H(p, () => __chem.run())).q.srs.startsWith('word:'), 'review asks a word');
+  await answerRun(p); await p.click('#runBack'); await wait(300);
+  /* Saying aloud */
+  await p.click('.tab[data-tab="learn"]'); await wait(200);
+  await p.click('[data-open="say"]'); await wait(300);
+  ok(await H(p, () => document.querySelectorAll('#pgBody .sayshow').length >= 40 && document.querySelectorAll('#pgBody .fixes .no').length > 0), 'Saying aloud: items and ✗/✓ fixes');
+  if (SHOTS) await p.screenshot({ path: SHOTS + '/12-say.png' });
+  await p.click('#pgBack'); await wait(200);
+  ok(await H(p, () => document.getElementById('pg').hidden), 'Back closes the page');
+  /* Uses */
+  await p.click('[data-open="uses"]'); await wait(300);
+  ok(await H(p, () => document.querySelectorAll('#pgBody [data-use]').length) === 6, 'Uses: 6 pages');
+  await p.click('[data-use="aluminium"]'); await wait(300);
+  ok(await H(p, () => document.querySelectorAll('#pgBody .diagram .dstage').length) === 8, 'aluminium diagram: 8 stages');
+  await p.click('#dNext'); await p.click('#dNext'); await wait(200);
+  const cap = await p.$eval('#dcap', e => e.innerHTML);
+  ok(/Stage 2 of 8/.test(cap) && /mark class="pv"/.test(cap) && await H(p, () => document.querySelectorAll('#pgBody .dstage.dim').length === 7), 'Next step lights stage 2 with its passive marked');
+  if (SHOTS) await p.screenshot({ path: SHOTS + '/13-uses-diagram.png' });
+  await p.click('#dAll'); await wait(150);
+  ok(await H(p, () => document.querySelectorAll('#pgBody .dstage.dim').length === 0), 'Show all');
+  const wide = await H(p, () => Array.from(document.querySelectorAll('#pgBody *')).filter(e => e.getBoundingClientRect().right > innerWidth + 1).length);
+  ok(!wide, 'Uses page fits 375 px');
+  await p.click('[data-write="aluminium"]'); await wait(300);
+  await p.type('#wText', 'The diagram shows how bauxite is turned into drinks cans. First, the ore is mined.');
+  await wait(700);
+  ok(/^1[56] words$/.test(await p.$eval('#wCount', e => e.textContent)), 'word count: ' + await p.$eval('#wCount', e => e.textContent));
+  ok(/bauxite/.test((JSON.parse(await H(p, () => __chem.saved('chem.drafts')) || '{}').aluminium || {}).text || ''), 'draft saved');
+  await p.click('#wModel'); await wait(150);
+  ok(await H(p, () => document.querySelectorAll('#wModelBox mark.sq').length >= 5 && document.querySelectorAll('#wModelBox mark.pv').length >= 5), 'model answer marks sequencers and passives');
+  if (SHOTS) await p.screenshot({ path: SHOTS + '/14-write.png' });
+  await H(p, () => __chem.closeViews());
+  /* fertiliser: the recycling arrow goes back to the reactor */
+  ok(/class="darr back"/.test(await H(p, () => __chem.diagram('fertiliser', 2, null))), 'Haber diagram has the loop back');
+  /* the card */
+  await p.click('.tab[data-tab="table"]'); await wait(200);
+  await tapCell(p, 13);
+  ok(await H(p, () => !!document.querySelector('#cFacts [data-usepage="aluminium"]')), 'aluminium card has Where you meet it');
+  ok(await H(p, () => !!document.querySelector('#cFacts [data-word]')), 'card labels link to words');
+  await p.click('#cFacts [data-usepage]'); await wait(400);
+  ok(await H(p, () => __chem.card() === null && /bauxite/i.test(document.getElementById('pgBody').textContent)), 'Where you meet it opens the aluminium page');
+  await H(p, () => __chem.closeViews());
+  /* a lesson page shows its words */
+  await p.click('.tab[data-tab="learn"]'); await wait(200);
+  await p.click('[data-lesson="isotopes"]'); await wait(300);
+  ok(/Words in this lesson/.test(await p.$eval('#lessonBody', e => e.textContent)) && /isotope \(n\)/.test(await p.$eval('#lessonBody', e => e.textContent)), 'lesson page: Words in this lesson');
+  await p.click('#lesson [data-close="lesson"]'); await wait(200);
+  /* Find it: a wrong tap keeps a visible cell where it is (hydrogen stays on screen) */
+  await p.click('.tab[data-tab="practice"]'); await wait(200);
+  await p.click('[data-scope="all"]'); await p.click('[data-mode="find"]'); await wait(400);
+  const g0 = await H(p, () => __chem.game());
+  const wrongZ = g0.target === 1 ? 2 : 1;
+  await tapCell(p, wrongZ); await wait(300);
+  const hpos = await H(p, () => { const r = document.querySelector('.cell[data-z="1"]').getBoundingClientRect(); return [r.left, r.right]; });
+  const tpos = await H(p, z => { const r = document.querySelector(`.cell[data-z="${z}"]`).getBoundingClientRect(); return [r.left, r.right]; }, g0.target);
+  ok(!(hpos[0] < -1 && hpos[1] > 1), 'Find it pan: hydrogen is not cut by the edge (' + hpos.map(Math.round).join(' to ') + ')');
+  ok(tpos[0] >= -1 && tpos[1] <= 376, 'Find it pan: the lit cell is on screen');
+  await p.click('#slipStop'); await wait(200);
+  ok(p.errs.length === 0, 'no errors in words and uses: ' + p.errs.join(' | '));
+  await p.ctx.close();
+}
+/* ---------- 6c. laptop: the diagram in four columns; 320 px: the Uses page fits ---------- */
+{
+  const p = await page(1280, 800);
+  await boot(p);
+  await H(p, () => __chem.words());
+  await H(p, () => __chem.openUse('water')); await wait(300);
+  const vb = await p.$eval('#pgBody .diagram', e => e.getAttribute('viewBox').split(' ').map(Number));
+  ok(vb[2] > vb[3], 'laptop: the diagram is wider than tall (four columns)');
+  if (SHOTS) await p.screenshot({ path: SHOTS + '/15-uses-laptop.png' });
+  ok(p.errs.length === 0, 'no errors on a laptop page: ' + p.errs.join(' | '));
+  await p.ctx.close();
+  const q = await page(320, 568);
+  await boot(q);
+  await H(q, () => __chem.words());
+  for (const id of ['water', 'aluminium', 'salt', 'iron', 'cement', 'fertiliser']) {
+    await H(q, id => { __chem.closeViews(); __chem.openUse(id); }, id); await wait(250);
+    const wide = await H(q, () => Array.from(document.querySelectorAll('#pgBody *')).filter(e => e.getBoundingClientRect().right > innerWidth + 1).map(e => e.className.baseVal || e.className || e.tagName).slice(0, 3));
+    ok(!wide.length, '320 px ' + id + ' page fits ' + wide.join(','));
+  }
+  await H(q, () => { __chem.closeViews(); __chem.openWords(); }); await wait(250);
+  await q.click('[data-sec="shells"]'); await wait(250);
+  const wide2 = await H(q, () => Array.from(document.querySelectorAll('#pgBody *')).filter(e => e.getBoundingClientRect().right > innerWidth + 1).length);
+  ok(!wide2, '320 px words section fits');
+  ok(q.errs.length === 0, 'no errors at 320 px pages: ' + q.errs.join(' | '));
+  await q.ctx.close();
+}
+
 /* ---------- 6. offline: the worker caches every file under its own prefix and leaves other apps alone ---------- */
 {
   const p = await page(375, 812);
@@ -235,9 +356,9 @@ async function answerRun(p, wrongAt) {
   await H(p, () => navigator.serviceWorker.ready);
   await wait(1500);
   const keys = await H(p, () => caches.keys());
-  ok(keys.includes('chemistry-practice-1-elements-v1'), 'cache chemistry-practice-1-elements-v1 made: ' + keys.join(','));
+  ok(keys.includes(CNAME), 'cache ' + CNAME + ' made: ' + keys.join(','));
   ok(keys.includes('other-app-v3'), "another app's cache is kept");
-  const n = await H(p, () => caches.open('chemistry-practice-1-elements-v1').then(c => c.keys()).then(k => k.length));
+  const n = await H(p, CNAME => caches.open(CNAME).then(c => c.keys()).then(k => k.length), CNAME);
   const sw = readFileSync(process.env.APP_DIR ? join(process.env.APP_DIR, 'sw.js') : new URL('../sw.js', import.meta.url), 'utf8'), shell = (sw.slice(sw.indexOf('const SHELL'), sw.indexOf('];')).match(/'\.\/[^']*'/g) || []).length;
   ok(n >= shell, 'every SHELL file cached (' + n + ' of ' + shell + ')');
   await p.setOfflineMode(true);
@@ -256,7 +377,7 @@ if (COPY && COPY_DIR) {
   await p.reload({ waitUntil: 'networkidle0' });
   await p.waitForFunction(() => navigator.serviceWorker.controller, { timeout: 10000 });
   const swPath = join(COPY_DIR, 'sw.js'), coreSw = readFileSync(swPath, 'utf8');
-  writeFileSync(swPath, coreSw.replace("const VERSION = 'elements-v1';", "const VERSION = 'elements-v1-test';"));
+  writeFileSync(swPath, coreSw.replace(`const VERSION = '${V}';`, `const VERSION = '${V}-test';`));
   try {
     await H(p, () => navigator.serviceWorker.getRegistration().then(r => r.update()));
     await p.waitForFunction(() => !document.getElementById('update').hidden, { timeout: 15000 });
@@ -265,7 +386,7 @@ if (COPY && COPY_DIR) {
     await p.waitForNavigation({ timeout: 15000 }).catch(() => {});
     await wait(1500);
     const keys = await H(p, () => caches.keys());
-    ok(keys.includes('chemistry-practice-1-elements-v1-test') && !keys.includes('chemistry-practice-1-elements-v1'), 'old cache gone, new one there: ' + keys.join(','));
+    ok(keys.includes(CNAME + '-test') && !keys.includes(CNAME), 'old cache gone, new one there: ' + keys.join(','));
     ok(keys.includes('other-app-v3'), "another app's cache survives an update");
   } finally { writeFileSync(swPath, coreSw); }
   await p.ctx.close();

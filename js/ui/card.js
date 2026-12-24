@@ -5,6 +5,9 @@ import { gainOne, loseOne, showAtom, stopBuild, toggleBuild, toggleSubs } from '
 import { clearMarks } from './table.js';
 import { $, esc, fmtNum } from './ui.js';
 import { canSpeak, speak } from './voice.js';
+import { wordFor } from '../engine/words.js';
+import { USE_ELS, openUse, pageFor } from './uses.js';
+import { loadWords, openWord, wordsReady } from './words.js';
 
 let open = null, openedAt = 0;   /* the tap that opens the card also sends a click a moment later: the scrim ignores it */
 export const cardOpen = () => open;
@@ -25,7 +28,9 @@ function facts(e) {
     ['Discovered', e.yr === 'Ancient' ? 'known since ancient times' : e.yr],
     ['Most ' + (e.Ak === 'common' ? 'common' : 'stable') + ' isotope', e.n.toLowerCase() + '-' + e.A]
   ];
-  return `<div class="facts">${f.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>`;
+  /* a label that is one of the words (melting point, electronegativity…) opens its entry */
+  const lab = k => { const w = wordsReady() ? wordFor(k) : null; return w ? `<button type="button" class="wlink" data-word="${esc(w.key)}">${esc(k)}</button>` : `<span>${esc(k)}</span>`; };
+  return `<div class="facts">${f.map(([k, v]) => `<div>${lab(k)}<b>${esc(v)}</b></div>`).join('')}</div>`;
 }
 /* the honest notes: where the picture is a simplification */
 function notes(e) {
@@ -41,6 +46,7 @@ function notes(e) {
 }
 
 export function openCard(e) {
+  if (!wordsReady() && USE_ELS.includes(e.z)) loadWords().then(() => { if (open === e) openCard(e); }, () => {});
   open = e; openedAt = performance.now();
   $('#cTile').className = 'tile c-' + e.cat;
   $('#cTile').innerHTML = `<span class="z">${e.z}</span>${esc(e.s)}`;
@@ -49,7 +55,9 @@ export function openCard(e) {
   $('#cVi').textContent = 'Tên cũ: ' + e.vi;
   $('#cSay').hidden = !canSpeak();
   showAtom(e);
+  const up = pageFor(e.z);
   $('#cFacts').innerHTML = `<p class="use">${esc(e.use)}</p>` +
+    (up ? `<div class="btnrow"><button type="button" class="btn" data-usepage="${up.id}">Where you meet it: ${esc(up.title.toLowerCase())}</button></div>` : '') +
     `<div class="small">Electron configuration</div><div class="cfg" style="text-align:left">${esc(cfgPretty(e.cfg))}</div>` +
     facts(e) + notes(e) +
     `<p class="credit">Data: ${esc(META.source || 'PubChem')}. Names in IPA (British) and the older Vietnamese names were written for this app${e.ipaQ || e.viQ ? '; this one is still to be checked' : ''}.</p>`;
@@ -77,5 +85,9 @@ export function init() {
   $('#aLose').addEventListener('click', loseOne);
   $('#aGain').addEventListener('click', gainOne);
   $('#aSub').addEventListener('click', toggleSubs);
+  $('#cFacts').addEventListener('click', ev => {
+    const u = ev.target.closest('[data-usepage]'); if (u) { closeCard(); openUse(u.dataset.usepage); }
+    const w = ev.target.closest('[data-word]'); if (w) { closeCard(); openWord(w.dataset.word); }
+  });
   addEventListener('keydown', ev => { if (ev.key === 'Escape') closeCard(); });
 }

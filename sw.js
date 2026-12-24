@@ -5,7 +5,7 @@
    A new version installs quietly, then waits: the page shows "A new version of Elements is ready" and only
    takes over when the owner taps Update (the page sends 'skipWaiting'). */
 const PREFIX = 'chemistry-practice-1-';
-const VERSION = 'elements-v1';
+const VERSION = 'elements-v2';
 const CACHE = PREFIX + VERSION;
 const SHELL = [
   './',
@@ -17,6 +17,9 @@ const SHELL = [
   './apple-touch-icon.png',
   './css/app.css',
   './data/elements.json',
+  './data/say.json',
+  './data/uses.json',
+  './data/vocabulary.txt',
   './fonts/be-vietnam-pro-latin-400-normal.woff2',
   './fonts/be-vietnam-pro-latin-600-normal.woff2',
   './fonts/be-vietnam-pro-latin-700-normal.woff2',
@@ -27,6 +30,7 @@ const SHELL = [
   './js/engine/elements.js',
   './js/engine/lessons.js',
   './js/engine/srs.js',
+  './js/engine/words.js',
   './js/main.js',
   './js/ui/atom.js',
   './js/ui/card.js',
@@ -36,7 +40,9 @@ const SHELL = [
   './js/ui/run.js',
   './js/ui/table.js',
   './js/ui/ui.js',
+  './js/ui/uses.js',
   './js/ui/voice.js',
+  './js/ui/words.js',
   './js/ui/worksheets.js'
 ];
 

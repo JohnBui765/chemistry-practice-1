@@ -9,6 +9,8 @@ import { startRun } from './run.js';
 import { clearMarks, focusCell, fit, mark, setFamily, setHandler, setSpan, tableSpan } from './table.js';
 import { $, esc, onTab, showTab, toast } from './ui.js';
 import { speak } from './voice.js';
+import { wordByKey, wordQuestion } from '../engine/words.js';
+import { loadWords, wordsReady } from './words.js';
 
 const SCOPES = { first20: ['First 20', e => e.z <= 20], main: ['Main groups', e => e.g && (e.g <= 2 || e.g >= 13)], all: ['All 118', () => true] };
 const MODES = {
@@ -156,7 +158,8 @@ export function stopGame() {
 }
 
 /* ---------- Daily review: element names and learned lessons that are due, as one run of questions ---------- */
-function reviewItems() { return due('find:').concat(due('name:'), due('lesson:')); }
+/* word: items count only once the word lists are in (they load in the background at start-up) */
+function reviewItems() { return due('find:').concat(due('name:'), due('lesson:'), wordsReady() ? due('word:').filter(k => wordByKey(k)) : []); }
 function elementQ(key) {
   const [kind, zs] = key.split(':'), e = BY(+zs);
   const others = shuffle(EL.filter(o => o.z !== e.z && Math.abs(o.z - e.z) < 12)).slice(0, 3);
@@ -170,7 +173,8 @@ function startReview() {
   if (!items.length) { toast('Nothing is due today. Play Find it or Name it, or learn a lesson, to fill your review.'); return; }
   const qs = [];
   items.forEach(k => {
-    if (k.startsWith('lesson:')) { const id = k.slice(7); if (LESSON[id]) reviewQuestions(id, 2).forEach(q => qs.push(Object.assign(q, { srs: k }))); }
+    if (k.startsWith('word:')) qs.push(wordQuestion(wordByKey(k)));
+    else if (k.startsWith('lesson:')) { const id = k.slice(7); if (LESSON[id]) reviewQuestions(id, 2).forEach(q => qs.push(Object.assign(q, { srs: k }))); }
     else qs.push(elementQ(k));
   });
   const res = {};
@@ -183,7 +187,7 @@ function startReview() {
 }
 
 export function init() {
-  onTab('practice', paintPractice);
+  onTab('practice', () => { paintPractice(); if (!wordsReady()) loadWords().then(paintPractice, () => {}); });
   onTab('table', () => {});
   $('#practiceBody').addEventListener('click', e => {
     const s = e.target.closest('[data-scope]'); if (s) { S.cfg.scope = s.dataset.scope; save('cfg'); paintPractice(); }

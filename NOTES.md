@@ -1,8 +1,32 @@
 # Elements — notes
 
-Current release: **elements-v1** (`VERSION` in `sw.js` and `js/engine/core.js`; cache `chemistry-practice-1-elements-v1`).
-Planned next: zone 4 (subshells and the filling order), zones 5–6 (ionic and covalent bonding, dot-and-cross), Rebuild on the table;
+Current release: **elements-v2** (`VERSION` in `sw.js` and `js/engine/core.js`; cache `chemistry-practice-1-elements-v2`).
+Planned next (not yet approved): zone 4 (subshells and the filling order), zones 5–6 (ionic and covalent bonding, dot-and-cross), Rebuild on the table;
 then formulae, equations and the mole with a formula reader.
+
+## elements-v2: Words, Saying chemistry aloud and Uses
+Why: the owner asked for vocabulary sections learned from Drill, in their own entry format, and for everyday uses of a handful of
+elements with IELTS Task 1-style process diagrams ("Build both").
+**Acceptance list**
+- [x] `data/vocabulary.txt`: 213 entries in 10 sections (atom 28, shells 30, table 43, process 27, water 17, aluminium 19, salt 12,
+      iron 13, cement 12, fertiliser 12), the owner's format, numbered from 1 in each section, British IPA, 27 notes, 5 marked [?].
+- [x] Learn › Words: sections by group with counts; a section shows the lines exactly as written, a speaker per line, the note on a
+      small grey line, Practise these words and Copy the list. Search ignores accents ("dong vi" finds isotope).
+- [x] Word practice: 12 choice questions (Vietnamese, definition, English word); each word goes on the spaced boxes (`word:` keys)
+      and comes back in Daily review.
+- [x] Lesson pages: Words in this lesson. Element card: labels that are words (Melting point, Electronegativity…) open the entry.
+- [x] Saying chemistry aloud: 53 items in 7 groups (show, say, IPA, Vietnamese, note, speaker) and ✗/✓ fixes.
+- [x] Uses: 6 pages. Diagram drawn in SVG: numbered boxes in a snake, 2 columns on a phone and 4 on a wide screen, an icon per stage,
+      inputs (+), outputs (→) and conditions; the Haber page loops back to the reactor. Next step / Back / Show all, or tap a stage;
+      the caption marks sequencers and passives. Write about it: task, diagram, word count, 20-minute timer, checklist, model answer
+      with marks, Copy; the draft is saved (`chem.drafts`, in backups).
+- [x] Element card: Where you meet it on Cl, Al, Na, Fe, Ca, N and I.
+- [x] Find it: a wrong tap that pans or zooms the table lines the left edge up with a column, so hydrogen is never cut in half;
+      a lit cell that is already fully on screen is not moved.
+- [x] `VERSION` elements-v2; the three data files, `js/engine/words.js`, `js/ui/words.js` and `js/ui/uses.js` in `SHELL`.
+- [x] Tests: engine 29,257 checks (adds the word lists, Saying aloud and Uses data); browser 100 checks (adds Words, search, the
+      section format, practice and review, Saying aloud, Uses diagram and Next step, Write about it, the card buttons, the Find it pan,
+      the laptop diagram, every Uses page at 320 px).
 
 ## elements-v1: the table, the atom and zones 1–3
 Why: the owner wants a chemistry app in the spirit of Map Learning (look) and Drill (scaffolding), starting with the periodic table

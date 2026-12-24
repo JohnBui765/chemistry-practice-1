@@ -128,7 +128,7 @@ function pointerSetup() {
     const now = performance.now(), dbl = now - lastTap < 300; lastTap = now;
     const cellPx = U[span] * view.k;
     if (s.cell) {
-      if (cellPx < 30) { zoomAt(Math.max(view.k * 2.4, 34 / U[span]), p.x, p.y, true); return; }
+      if (cellPx < 30) { zoomAt(Math.max(view.k * 2.4, 34 / U[span]), p.x, p.y, false); snapLeft(); apply(true); return; }
       tap(EL[s.cell.dataset.z - 1], s.cell);
     } else if (dbl) zoomAt(view.k * 2, p.x, p.y, true);
   };
@@ -150,12 +150,24 @@ function tap(e, cell) {
   clearMarks(); cell.classList.add('pick');
   if (onOpen) onOpen(e);
 }
-/* bring a cell into view (Find it hints, the card's "show on table") */
+/* bring a cell into view (Find it, Name it): only if it is not already in full view, so a table that fits stays put */
 export function focusCell(z) {
   const c = cellOf(z); if (!c) return;
+  const r = c.getBoundingClientRect(), st = $('#stage').getBoundingClientRect(), slip = $('#slip');
+  const top = slip.hidden ? st.top : Math.max(st.top, slip.getBoundingClientRect().bottom);
+  if (r.left >= st.left && r.right <= st.right && r.top >= top && r.bottom <= st.bottom && r.width >= 24) return;
   const b = stageBox(), k = Math.max(view.k, Math.min(2, 46 / U[span]));
   const cx = (parseFloat(c.style.left) + U[span] / 2), cy = (parseFloat(c.style.top) + U[span] / 2);
-  view.k = k; view.x = b.w / 2 - cx * k; view.y = b.h / 2 - cy * k; clamp(); apply(true);
+  view.k = k; view.x = b.w / 2 - cx * k; view.y = b.h / 2 - cy * k;
+  snapLeft(); apply(true);
+}
+/* after a zoom in to a cell, line the left edge up just before a column, so no cell (hydrogen, say) is left cut in half there */
+function snapLeft() {
+  clamp();
+  const step = U[span] + GAP, x0 = parseFloat(cellOf(1).style.left) - GAP, gx = -view.x / view.k;
+  if (gx <= 0) return;
+  view.x = -Math.max(0, x0 + Math.floor((gx - x0) / step) * step) * view.k;
+  clamp();
 }
 
 export function init() {

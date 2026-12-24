@@ -28,9 +28,33 @@ export function showTab(name) {
 export function openPage(id) { $('#' + id).hidden = false; }
 export function closePage(id) { $('#' + id).hidden = true; }
 
+/* ---------- a stack of simple pages (Words, a section, Saying it aloud, a Uses page, Write about it) ----------
+   pushView(title, html, wire): wire(body) adds the page's own events; Back returns to the page before. */
+const stack = [];
+export function pushView(title, html, wire, opts) {
+  stack.push({ title, html, wire, opts: opts || {} });
+  showTop();
+  $('#pgScroll').scrollTop = 0;
+}
+export function replaceView(title, html, wire) { stack.pop(); pushView(title, html, wire); }
+function showTop() {
+  const v = stack[stack.length - 1], pg = $('#pg');
+  if (!v) { pg.hidden = true; return; }
+  pg.hidden = false;
+  $('#pgTitle').textContent = v.title;
+  $('#pgBack').textContent = '‹ ' + (stack.length > 1 ? stack[stack.length - 2].title : 'Back');
+  const body = $('#pgBody');
+  body.innerHTML = v.html;
+  if (v.wire) v.wire(body);
+}
+export function popView() { const v = stack.pop(); if (v && v.opts.onLeave) v.opts.onLeave(); showTop(); }
+export function closeViews() { while (stack.length) popView(); }
+export const viewDepth = () => stack.length;
+
 export function haptic() { try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) { /* none */ } }
 
 export function init() {
   $$('.tab').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
   document.addEventListener('click', e => { const c = e.target.closest('[data-close]'); if (c) closePage(c.dataset.close); });
+  $('#pgBack').addEventListener('click', popView);
 }

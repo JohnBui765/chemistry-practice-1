@@ -5,6 +5,8 @@ import { srsUpdate } from '../engine/srs.js';
 import { picHTML } from './atom.js';
 import { startRun } from './run.js';
 import { $, esc, onTab, openPage } from './ui.js';
+import { openUses } from './uses.js';
+import { lessonWordsHTML, loadWords, openSayAloud, openWords, wireSpeak, wordsReady } from './words.js';
 import { makeSheet } from './worksheets.js';
 
 export const learned = id => !!(S.lessons[id] && S.lessons[id].mastered);
@@ -21,6 +23,10 @@ export function paintLearn() {
       `<button type="button" class="item" data-check="${z.id}"><span class="dot${chk && chk.mastered ? ' ok' : ''}">★</span><span class="grow"><span class="t">Zone check</span><br>` +
       `<span class="s">${chk ? 'Best ' + chk.best + ' / ' + CHECK_N : CHECK_N + ' questions from all ' + ls.length + ' lessons · ' + n + ' of ' + ls.length + ' learned'}</span></span><span class="chev">›</span></button></div></div>`;
   });
+  h += '<h2>Words and uses</h2><div class="card">' +
+    '<button type="button" class="item" data-open="words"><span class="dot">Aa</span><span class="grow"><span class="t">Words</span><br><span class="s">Chemistry words with IPA and Vietnamese, by lesson</span></span><span class="chev">›</span></button>' +
+    '<button type="button" class="item" data-open="say"><span class="dot">▶</span><span class="grow"><span class="t">Saying chemistry aloud</span><br><span class="s">How to read symbols, formulae, ions and equations</span></span><span class="chev">›</span></button>' +
+    '<button type="button" class="item" data-open="uses"><span class="dot">⚙</span><span class="grow"><span class="t">Uses</span><br><span class="s">Six elements in everyday life, with process diagrams to describe</span></span><span class="chev">›</span></button></div>';
   h += '<h2>Printable tables</h2><div class="btnrow"><button type="button" class="btn" data-blank="first20">First 20 to fill in</button><button type="button" class="btn" data-blank="all">Blank table</button></div>';
   h += '<p class="small" style="margin-top:24px">Coming next: subshells and the filling order, ionic and covalent bonding, formulae, equations and the mole.</p>';
   $('#learnBody').innerHTML = h;
@@ -33,9 +39,11 @@ export function openLesson(id) {
     `<ul class="points">${l.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` +
     `<div class="btnrow"><button type="button" class="btn primary" data-go="${id}">Start · 20 questions</button></div>` +
     `<div class="btnrow"><button type="button" class="btn" data-sheet="${id}">Worksheet (PDF)</button></div>` +
+    `<div id="lessonWords">${lessonWordsHTML(id)}</div>` +
     `<p class="small">${r ? 'Best ' + r.best + ' / 20 in ' + r.runs + (r.runs === 1 ? ' try' : ' tries') + (r.mastered ? ' · learned on ' + r.mastered : '') : 'Stages: key move, fill the step, whole questions, speed round.'}</p>`;
   openPage('lesson');
   $('#lesson .scroll').scrollTop = 0;
+  if (!wordsReady()) loadWords().then(() => { if (!$('#lesson').hidden) $('#lessonWords').innerHTML = lessonWordsHTML(id); }, () => {});
 }
 function record(id, right, n, pass) {
   const r = S.lessons[id] || { best: 0, runs: 0 };
@@ -71,7 +79,9 @@ export function init() {
     const l = e.target.closest('[data-lesson]'); if (l) openLesson(l.dataset.lesson);
     const c = e.target.closest('[data-check]'); if (c) runCheck(c.dataset.check);
     const b = e.target.closest('[data-blank]'); if (b) makeSheet('table', b.dataset.blank);
+    const o = e.target.closest('[data-open]'); if (o) ({ words: openWords, say: openSayAloud, uses: openUses })[o.dataset.open]();
   });
+  wireSpeak($('#lessonBody'));
   $('#lessonBody').addEventListener('click', e => {
     const g = e.target.closest('[data-go]'); if (g) runLesson(g.dataset.go);
     const s = e.target.closest('[data-sheet]'); if (s) makeSheet('lesson', s.dataset.sheet, s);

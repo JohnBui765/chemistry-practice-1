@@ -1,0 +1,542 @@
+{
+ "groups": [
+  {
+   "id": "letters",
+   "name": "Element symbols",
+   "items": [
+    {
+     "show": "C",
+     "say": "C",
+     "ipa": "/siː/",
+     "vi": "cacbon",
+     "note": "A one-letter symbol: say the letter name, or the element name, carbon."
+    },
+    {
+     "show": "H",
+     "say": "aitch",
+     "ipa": "/eɪtʃ/",
+     "vi": "hiđro (hydrogen)",
+     "note": "Careful British speech says 'aitch', not 'haitch'."
+    },
+    {
+     "show": "O",
+     "say": "O",
+     "ipa": "/əʊ/",
+     "vi": "oxi (oxygen)",
+     "note": "The letter name rhymes with 'go'."
+    },
+    {
+     "show": "N",
+     "say": "N",
+     "ipa": "/en/",
+     "vi": "nitơ (nitrogen)"
+    },
+    {
+     "show": "Na",
+     "say": "N A",
+     "ipa": "/ˌen ˈeɪ/",
+     "vi": "natri (sodium)",
+     "note": "Or say the name: sodium. The symbol comes from the Latin natrium."
+    },
+    {
+     "show": "Cl",
+     "say": "C L",
+     "ipa": "/ˌsiː ˈel/",
+     "vi": "clo (chlorine)",
+     "note": "Or say the name: chlorine."
+    },
+    {
+     "show": "Fe",
+     "say": "F E",
+     "ipa": "/ˌef ˈiː/",
+     "vi": "sắt (iron)",
+     "note": "Or say the name: iron. The symbol comes from the Latin ferrum."
+    },
+    {
+     "show": "Cu",
+     "say": "C U",
+     "ipa": "/ˌsiː ˈjuː/",
+     "vi": "đồng (copper)",
+     "note": "Or say the name: copper."
+    },
+    {
+     "show": "Mg",
+     "say": "M G",
+     "ipa": "/ˌem ˈdʒiː/",
+     "vi": "magie (magnesium)",
+     "note": "Or say the name: magnesium."
+    },
+    {
+     "show": "Ca",
+     "say": "C A",
+     "ipa": "/ˌsiː ˈeɪ/",
+     "vi": "canxi (calcium)",
+     "note": "Or say the name: calcium."
+    },
+    {
+     "show": "Al",
+     "say": "A L",
+     "ipa": "/ˌeɪ ˈel/",
+     "vi": "nhôm (aluminium)",
+     "note": "Or say the name: aluminium."
+    },
+    {
+     "show": "Zn",
+     "say": "Z N",
+     "ipa": "/ˌzed ˈen/",
+     "vi": "kẽm (zinc)",
+     "note": "Or say the name: zinc. British English says 'zed' for Z."
+    }
+   ],
+   "fixes": [
+    [
+     "✗ reading a symbol as one syllable: Na \"na\", Fe \"phe\"",
+     "✓ say the letter names, \"N A\", \"F E\", or the element's name",
+     "reading letters as Vietnamese syllables"
+    ],
+    [
+     "✗ H \"hát\" or \"hờ\"",
+     "✓ \"aitch\" /eɪtʃ/",
+     "the Vietnamese name of the letter H"
+    ],
+    [
+     "✗ C \"xê\", G \"giê\"",
+     "✓ C /siː/, G /dʒiː/",
+     "Vietnamese letter names"
+    ],
+    [
+     "✗ Z \"dét\"",
+     "✓ British \"zed\" /zed/ (American \"zee\")",
+     "the Vietnamese name of the letter Z"
+    ]
+   ]
+  },
+  {
+   "id": "formulae",
+   "name": "Formulae",
+   "items": [
+    {
+     "show": "H₂O",
+     "say": "aitch two oh",
+     "ipa": "/ˌeɪtʃ tuː ˈəʊ/",
+     "vi": "nước",
+     "note": "Common name: water."
+    },
+    {
+     "show": "CO₂",
+     "say": "C O two",
+     "ipa": "/ˌsiː əʊ ˈtuː/",
+     "vi": "khí cacbonic",
+     "note": "Common name: carbon dioxide."
+    },
+    {
+     "show": "O₂",
+     "say": "O two",
+     "ipa": "/ˌəʊ ˈtuː/",
+     "vi": "khí oxi",
+     "note": "Common name: oxygen gas."
+    },
+    {
+     "show": "NaCl",
+     "say": "N A C L",
+     "ipa": "/ˌen eɪ siː ˈel/",
+     "vi": "muối ăn",
+     "note": "Common name: sodium chloride, or table salt."
+    },
+    {
+     "show": "H₂SO₄",
+     "say": "aitch two S O four",
+     "ipa": "/ˌeɪtʃ tuː es əʊ ˈfɔː/",
+     "vi": "axit sunfuric",
+     "note": "Common name: sulfuric acid."
+    },
+    {
+     "show": "CaCO₃",
+     "say": "C A C O three",
+     "ipa": "/ˌsiː eɪ siː əʊ ˈθriː/",
+     "vi": "canxi cacbonat (đá vôi)",
+     "note": "Common name: calcium carbonate, found in limestone, chalk and shells."
+    },
+    {
+     "show": "NH₃",
+     "say": "N aitch three",
+     "ipa": "/ˌen eɪtʃ ˈθriː/",
+     "vi": "amoniac",
+     "note": "Common name: ammonia."
+    },
+    {
+     "show": "Fe₂O₃",
+     "say": "F E two O three",
+     "ipa": "/ˌef iː tuː əʊ ˈθriː/",
+     "vi": "sắt(III) oxit",
+     "note": "Common name: iron(III) oxide, said 'iron three oxide'; it is in iron ore and rust."
+    }
+   ],
+   "fixes": [
+    [
+     "✗ \"aitch sub two oh\"",
+     "✓ just \"two\": H₂O is \"aitch two oh\"",
+     "copying the way subscripts are typed"
+    ],
+    [
+     "✗ \"H hai O\": a Vietnamese number in the middle",
+     "✓ \"aitch two oh\": every part in English",
+     "reading formulae in Vietnamese at school"
+    ],
+    [
+     "✗ \"two aitch oh\" for H₂O",
+     "✓ the small number comes after its letter, \"aitch two\"; a big number in front is said first: 2H₂O is \"two aitch two oh\"",
+     "mixing up subscripts and the number in front"
+    ]
+   ]
+  },
+  {
+   "id": "ions",
+   "name": "Ions",
+   "items": [
+    {
+     "show": "Na⁺",
+     "say": "N A plus",
+     "ipa": "/ˌen eɪ ˈplʌs/",
+     "vi": "ion natri",
+     "note": "Or say 'a sodium ion'. The charge is said last."
+    },
+    {
+     "show": "Cl⁻",
+     "say": "C L minus",
+     "ipa": "/ˌsiː el ˈmaɪnəs/",
+     "vi": "ion clorua",
+     "note": "Or say 'a chloride ion'."
+    },
+    {
+     "show": "Mg²⁺",
+     "say": "M G two plus",
+     "ipa": "/ˌem dʒiː tuː ˈplʌs/",
+     "vi": "ion magie",
+     "note": "Or say 'a magnesium ion'. Number first, then the sign."
+    },
+    {
+     "show": "O²⁻",
+     "say": "O two minus",
+     "ipa": "/ˌəʊ tuː ˈmaɪnəs/",
+     "vi": "ion oxit",
+     "note": "Or say 'an oxide ion'."
+    },
+    {
+     "show": "SO₄²⁻",
+     "say": "S O four two minus",
+     "ipa": "/ˌes əʊ fɔː tuː ˈmaɪnəs/",
+     "vi": "ion sunfat",
+     "note": "Or say 'a sulfate ion'."
+    },
+    {
+     "show": "OH⁻",
+     "say": "O aitch minus",
+     "ipa": "/ˌəʊ eɪtʃ ˈmaɪnəs/",
+     "vi": "ion hiđroxit",
+     "note": "Or say 'a hydroxide ion'."
+    }
+   ],
+   "fixes": [
+    [
+     "✗ Mg²⁺ \"M G plus two\"",
+     "✓ \"M G two plus\": the number first, then the sign",
+     "reading the charge like a maths number, +2"
+    ],
+    [
+     "✗ ion \"i-ông\" /ˈiːɒn/",
+     "✓ ion /ˈaɪən/, \"EYE-un\"",
+     "reading the Vietnamese spelling ion"
+    ],
+    [
+     "✗ Cl⁻ \"a chlorine ion\"",
+     "✓ \"a chloride ion\": a negative ion of one element ends in -ide",
+     "using the element's name for its ion"
+    ]
+   ]
+  },
+  {
+   "id": "notation",
+   "name": "Atomic notation",
+   "items": [
+    {
+     "show": "²³₁₁Na",
+     "say": "sodium twenty-three",
+     "ipa": "/ˌsəʊdiəm ˌtwenti ˈθriː/",
+     "vi": "nguyên tử natri có số khối 23",
+     "note": "Say the name, then the mass number (top). The atomic number (bottom, 11) is usually not read aloud."
+    },
+    {
+     "show": "carbon-14",
+     "say": "carbon fourteen",
+     "ipa": "/ˌkɑːbən fɔːˈtiːn/",
+     "vi": "đồng vị cacbon-14",
+     "note": "The hyphen is not said."
+    },
+    {
+     "show": "Z",
+     "say": "zed, the atomic number",
+     "ipa": "/zed/ · /əˌtɒmɪk ˈnʌmbə/",
+     "vi": "số hiệu nguyên tử (số proton)"
+    },
+    {
+     "show": "A",
+     "say": "A, the mass number",
+     "ipa": "/eɪ/ · /ˈmæs ˌnʌmbə/",
+     "vi": "số khối (số proton + số nơtron)"
+    },
+    {
+     "show": "e⁻",
+     "say": "an electron",
+     "ipa": "/ən ɪˈlektrɒn/",
+     "vi": "electron",
+     "note": "When you read the symbol itself, say 'E minus'."
+    },
+    {
+     "show": "p⁺",
+     "say": "a proton",
+     "ipa": "/ə ˈprəʊtɒn/",
+     "vi": "proton",
+     "note": "When you read the symbol itself, say 'P plus'."
+    },
+    {
+     "show": "n⁰",
+     "say": "a neutron",
+     "ipa": "/ə ˈnjuːtrɒn/",
+     "vi": "nơtron",
+     "note": "No charge, so nothing comes after it."
+    }
+   ],
+   "fixes": [
+    [
+     "✗ ²³₁₁Na \"eleven twenty-three sodium\"",
+     "✓ \"sodium twenty-three\": the name first, then the mass number",
+     "reading the numbers in the order they are printed"
+    ],
+    [
+     "✗ electron \"ê-lếch-trôn\", every syllable equal",
+     "✓ e-LEC-tron /ɪˈlektrɒn/: stress the second syllable",
+     "Vietnamese gives each syllable its own tone and weight"
+    ],
+    [
+     "✗ neutron \"nơ-tron\"",
+     "✓ neutron /ˈnjuːtrɒn/, \"NYOO-tron\"",
+     "the Vietnamese spelling nơtron"
+    ]
+   ]
+  },
+  {
+   "id": "configurations",
+   "name": "Electron configurations",
+   "items": [
+    {
+     "show": "1s²",
+     "say": "one s two",
+     "ipa": "/ˌwʌn es ˈtuː/",
+     "vi": "phân lớp 1s có 2 electron",
+     "note": "The small 2 counts electrons; it is not a power."
+    },
+    {
+     "show": "2p⁶",
+     "say": "two p six",
+     "ipa": "/ˌtuː piː ˈsɪks/",
+     "vi": "phân lớp 2p có 6 electron"
+    },
+    {
+     "show": "[Ne] 3s¹",
+     "say": "neon core, three s one",
+     "ipa": "/ˌniːɒn ˈkɔː ˌθriː es ˈwʌn/",
+     "vi": "cấu hình rút gọn của natri",
+     "note": "The brackets mean 'the same electrons as neon'. You can also say 'neon, three s one'."
+    },
+    {
+     "show": "2, 8, 1",
+     "say": "two, eight, one",
+     "ipa": "/ˌtuː ˌeɪt ˈwʌn/",
+     "vi": "số electron ở từng lớp (natri)",
+     "note": "Pause briefly at each comma: shell by shell, from the inside out."
+    }
+   ],
+   "fixes": [
+    [
+     "✗ 1s² \"one s squared\"",
+     "✓ \"one s two\"",
+     "reading the raised number as a maths power"
+    ],
+    [
+     "✗ s \"ét\", p \"pê\"",
+     "✓ s /es/, p /piː/",
+     "Vietnamese letter names"
+    ],
+    [
+     "✗ 2, 8, 1 run together like \"two hundred and eighty-one\"",
+     "✓ \"two, eight, one\", with a short pause at each comma",
+     "reading the digits as one number"
+    ]
+   ]
+  },
+  {
+   "id": "equations",
+   "name": "Equations",
+   "items": [
+    {
+     "show": "+",
+     "say": "plus",
+     "ipa": "/plʌs/",
+     "vi": "cộng, và",
+     "note": "You can also say 'and'."
+    },
+    {
+     "show": "→",
+     "say": "gives",
+     "ipa": "/ɡɪvz/",
+     "vi": "tạo thành",
+     "note": "You can also say 'forms' or 'reacts to give'."
+    },
+    {
+     "show": "⇌",
+     "say": "is in equilibrium with",
+     "ipa": "/ɪz ɪn ˌiːkwɪˈlɪbriəm wɪð/",
+     "vi": "phản ứng thuận nghịch",
+     "note": "You can also say 'reversibly forms'. It is used for reactions that go both ways, such as the Haber process."
+    },
+    {
+     "show": "(s) (l) (g) (aq)",
+     "say": "solid, liquid, gas, aqueous",
+     "ipa": "/ˈsɒlɪd ˈlɪkwɪd ɡæs ˈeɪkwiəs/",
+     "vi": "rắn, lỏng, khí, dung dịch trong nước",
+     "note": "Say the word, not the letter: NaCl(aq) is 'N A C L, aqueous'."
+    },
+    {
+     "show": "Δ",
+     "say": "when heated",
+     "ipa": "/wen ˈhiːtɪd/",
+     "vi": "khi đun nóng",
+     "note": "Written above the arrow. CaCO₃ → CaO + CO₂ with Δ is 'C A C O three, when heated, gives C A O plus C O two'."
+    },
+    {
+     "show": "2H₂ + O₂ → 2H₂O",
+     "say": "two aitch two plus O two gives two aitch two oh",
+     "ipa": "/ˌtuː eɪtʃ ˈtuː plʌs ˌəʊ ˈtuː ɡɪvz ˌtuː eɪtʃ tuː ˈəʊ/",
+     "vi": "hiđro cháy trong oxi tạo thành nước",
+     "note": "Hydrogen and oxygen react to give water."
+    }
+   ],
+   "fixes": [
+    [
+     "✗ → \"equals\"",
+     "✓ \"gives\" or \"forms\": an equation is not a sum",
+     "reading the arrow like = in maths"
+    ],
+    [
+     "✗ aqueous \"a-qua\" /ˈækwəs/",
+     "✓ aqueous /ˈeɪkwiəs/, \"AY-kwee-us\"",
+     "guessing from the spelling"
+    ],
+    [
+     "✗ equilibrium stressed on the first syllable",
+     "✓ e-qui-LIB-ri-um /ˌiːkwɪˈlɪbriəm/",
+     "Vietnamese gives each syllable equal weight"
+    ]
+   ]
+  },
+  {
+   "id": "names",
+   "name": "Element names",
+   "items": [
+    {
+     "show": "aluminium (Al)",
+     "say": "a-lu-MIN-i-um",
+     "ipa": "/ˌæljəˈmɪniəm/",
+     "vi": "nhôm",
+     "note": "Stress the third syllable. American English says 'aluminum' /əˈluːmɪnəm/."
+    },
+    {
+     "show": "sodium (Na)",
+     "say": "SO-di-um",
+     "ipa": "/ˈsəʊdiəm/",
+     "vi": "natri",
+     "note": "Stress the first syllable."
+    },
+    {
+     "show": "potassium (K)",
+     "say": "po-TASS-i-um",
+     "ipa": "/pəˈtæsiəm/",
+     "vi": "kali",
+     "note": "Stress the second syllable."
+    },
+    {
+     "show": "chlorine (Cl)",
+     "say": "CHLOR-ine",
+     "ipa": "/ˈklɔːriːn/",
+     "vi": "clo",
+     "note": "Stress the first syllable; 'ch' sounds like k."
+    },
+    {
+     "show": "hydrogen (H)",
+     "say": "HY-dro-gen",
+     "ipa": "/ˈhaɪdrədʒən/",
+     "vi": "hiđro",
+     "note": "Stress the first syllable; the last two are weak."
+    },
+    {
+     "show": "oxygen (O)",
+     "say": "OX-y-gen",
+     "ipa": "/ˈɒksɪdʒən/",
+     "vi": "oxi",
+     "note": "Stress the first syllable."
+    },
+    {
+     "show": "nitrogen (N)",
+     "say": "NI-tro-gen",
+     "ipa": "/ˈnaɪtrədʒən/",
+     "vi": "nitơ",
+     "note": "Stress the first syllable, which sounds like 'night'."
+    },
+    {
+     "show": "iodine (I)",
+     "say": "I-o-dine",
+     "ipa": "/ˈaɪədiːn/",
+     "vi": "iot",
+     "note": "Stress the first syllable, which sounds like 'eye'."
+    },
+    {
+     "show": "sulfur (S)",
+     "say": "SUL-fur",
+     "ipa": "/ˈsʌlfə/",
+     "vi": "lưu huỳnh",
+     "note": "Stress the first syllable. The older British spelling is 'sulphur'; the sound is the same."
+    },
+    {
+     "show": "magnesium (Mg)",
+     "say": "mag-NEE-zi-um",
+     "ipa": "/mæɡˈniːziəm/",
+     "vi": "magie",
+     "note": "Stress the second syllable."
+    }
+   ],
+   "fixes": [
+    [
+     "✗ hy-đờ-rô-gien",
+     "✓ hydrogen /ˈhaɪdrədʒən/",
+     "a Vietnamese reading of the old name hiđro"
+    ],
+    [
+     "✗ i-ốt or ai-ô-đin",
+     "✓ iodine /ˈaɪədiːn/, \"EYE-uh-deen\"",
+     "the Vietnamese i-ốt, from French iode"
+    ],
+    [
+     "✗ alu-MI-num stress (US)",
+     "✓ British a-lu-MIN-i-um /ˌæljəˈmɪniəm/",
+     "American films and websites"
+    ],
+    [
+     "✗ ô-xy-gien, stress on the last syllable",
+     "✓ OX-y-gen /ˈɒksɪdʒən/: stress the first syllable and keep the rest weak",
+     "the Vietnamese oxi and French oxygène"
+    ]
+   ]
+  }
+ ]
+}

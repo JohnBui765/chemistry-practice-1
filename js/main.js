@@ -13,6 +13,10 @@ import { init as initTable, render, setOpener, zoomState } from './ui/table.js';
 import { $, init as initUi, showTab } from './ui/ui.js';
 import { init as initVoice } from './ui/voice.js';
 import { buildBlankTable, buildLessonSheet } from './ui/worksheets.js';
+import { SECTIONS, parseWords, searchWords, sectionQuestions } from './engine/words.js';
+import { countWords, diagramSVG, init as initUses, openUse, openUses } from './ui/uses.js';
+import { SAY, USES, init as initWords, loadWords, openSayAloud, openSection, openWords, sectionText } from './ui/words.js';
+import { closeViews, viewDepth } from './ui/ui.js';
 
 /* ---------- updates: a new version installs in the background and waits for Update (as in Drill) ---------- */
 let updating = false;
@@ -39,9 +43,12 @@ initRun();
 initLearn();
 initPractice();
 initProgress();
+initWords();
+initUses();
 setOpener(openCard);
 render();
 showTab('table');
+loadWords().catch(() => {});   /* the word lists and Uses pages load in the background; screens that need them wait for them */
 
 /* test hooks (tests/run.mjs) */
 window.__chem = {
@@ -50,6 +57,9 @@ window.__chem = {
   lessons: () => LESSONS.map(l => l.id), lessonQs: id => lessonQuestions(id), checkQs: id => checkQuestions(id), srsUpdate,
   atom: atomState, card: () => (cardOpen() ? cardOpen().z : null), run: runState, game: gameState, zoom: zoomState,
   sheet: (id, seed) => { const r = buildLessonSheet(id, seed); return { pages: r.pages, size: r.bytes.length, head: String.fromCharCode(...r.bytes.slice(0, 8)), questions: r.questions.length }; },
+  words: () => loadWords().then(() => SECTIONS.map(s => [s.id, s.words.length])), search: q => searchWords(q).map(w => w.key), sectionText, sectionQs: (id, n) => sectionQuestions(id, n),
+  parseWords, say: () => SAY, uses: () => USES, openWords, openSection, openSayAloud, openUses, openUse, countWords, diagram: (id, cols, lit) => diagramSVG(USES.pages.find(p => p.id === id).diagram, cols, lit),
+  closeViews, viewDepth,
   blank: () => { const r = buildBlankTable({ first20: true }); return { size: r.bytes.length, head: String.fromCharCode(...r.bytes.slice(0, 8)) }; }
 };
 
