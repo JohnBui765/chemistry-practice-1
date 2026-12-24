@@ -1,0 +1,66 @@
+/* Elements: start-up. Every module's init() runs in a fixed order (engine first, then the screens), then the app starts. */
+import { S, Store, VERSION, init as initCore, loadState } from './engine/core.js';
+import { BY, EL, loadElements, matchName, neighbours } from './engine/elements.js';
+import { LESSONS, checkQuestions, lessonQuestions } from './engine/lessons.js';
+import { srsUpdate } from './engine/srs.js';
+import { atomState } from './ui/atom.js';
+import { cardOpen, init as initCard, openCard } from './ui/card.js';
+import { init as initLearn } from './ui/learn.js';
+import { gameState, init as initPractice } from './ui/practice.js';
+import { init as initProgress } from './ui/progress.js';
+import { init as initRun, runState } from './ui/run.js';
+import { init as initTable, render, setOpener, zoomState } from './ui/table.js';
+import { $, init as initUi, showTab } from './ui/ui.js';
+import { init as initVoice } from './ui/voice.js';
+import { buildBlankTable, buildLessonSheet } from './ui/worksheets.js';
+
+/* ---------- updates: a new version installs in the background and waits for Update (as in Drill) ---------- */
+let updating = false;
+function offerUpdate(reg) {
+  if (!reg.waiting || !navigator.serviceWorker.controller) return;   /* the first install needs no prompt */
+  $('#update').hidden = false;
+  $('#updateBtn').onclick = () => {
+    updating = true; $('#updateBtn').disabled = true; $('#updateMsg').textContent = 'Updating…';
+    if (reg.waiting) reg.waiting.postMessage('skipWaiting');
+  };
+  $('#updateLater').onclick = () => { $('#update').hidden = true; };
+}
+
+initCore();
+await Store.open();
+loadState();
+try { await loadElements(); }
+catch (e) { document.body.insertAdjacentHTML('afterbegin', '<p class="body" style="color:var(--bad)">Elements could not load its element data. Open it once while online.</p>'); throw e; }
+initUi();
+initVoice();
+initTable();
+initCard();
+initRun();
+initLearn();
+initPractice();
+initProgress();
+setOpener(openCard);
+render();
+showTab('table');
+
+/* test hooks (tests/run.mjs) */
+window.__chem = {
+  version: VERSION, state: () => S, saved: k => Store.saved(k), storeMode: () => Store.mode,
+  el: z => BY(z), count: () => EL.length, matchName: s => { const e = matchName(s); return e ? e.z : null; }, neighbours: z => neighbours(BY(z)).map(e => e.z),
+  lessons: () => LESSONS.map(l => l.id), lessonQs: id => lessonQuestions(id), checkQs: id => checkQuestions(id), srsUpdate,
+  atom: atomState, card: () => (cardOpen() ? cardOpen().z : null), run: runState, game: gameState, zoom: zoomState,
+  sheet: (id, seed) => { const r = buildLessonSheet(id, seed); return { pages: r.pages, size: r.bytes.length, head: String.fromCharCode(...r.bytes.slice(0, 8)), questions: r.questions.length }; },
+  blank: () => { const r = buildBlankTable({ first20: true }); return { size: r.bytes.length, head: String.fromCharCode(...r.bytes.slice(0, 8)) }; }
+};
+
+if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (updating) location.reload(); });
+  navigator.serviceWorker.register('./sw.js').then(reg => {
+    offerUpdate(reg);
+    reg.addEventListener('updatefound', () => {
+      const w = reg.installing;
+      if (w) w.addEventListener('statechange', () => { if (w.state === 'installed') offerUpdate(reg); });
+    });
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+  }).catch(() => {});
+}

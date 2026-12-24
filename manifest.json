@@ -1,0 +1,18 @@
+{
+  "id": "/CHEMISTRY-PRACTICE-1/",
+  "name": "Elements — the periodic table and the atom",
+  "short_name": "Elements",
+  "description": "The periodic table with a planetary model of every atom, lessons on the atom, its shells and the table, and games to learn the elements.",
+  "lang": "en-GB",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#eef3f4",
+  "theme_color": "#eef3f4",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

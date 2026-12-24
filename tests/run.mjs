@@ -1,0 +1,276 @@
+/* Browser checks with Puppeteer (headless Chrome).
+   Once:  npm i puppeteer    (in any folder outside the app, or here; node_modules is not part of the app)
+   Run:   python3 -m http.server 8000   then   node tests/run.mjs http://localhost:8000/
+   The update check needs a second copy it can change: node tests/run.mjs URL COPY_URL COPY_FOLDER (see NOTES.md). */
+import puppeteer from 'puppeteer';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const BASE = (process.argv[2] || 'http://localhost:8000/').replace(/\/?$/, '/');
+const COPY = process.argv[3] ? process.argv[3].replace(/\/?$/, '/') : null, COPY_DIR = process.argv[4] || null;
+const SHOTS = process.env.SHOTS || null;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+let pass = 0, fail = 0;
+const ok = (c, m) => { if (c) { pass++; } else { fail++; console.log('FAIL', m); } };
+
+const browser = await puppeteer.launch({ args: ['--no-sandbox'] });
+async function page(w, h, opts) {
+  const ctx = await browser.createBrowserContext();
+  const p = await ctx.newPage();
+  p.errs = [];
+  p.on('console', m => { if (m.type() === 'error') p.errs.push(m.text()); });
+  p.on('pageerror', e => p.errs.push('pageerror: ' + e.message));
+  await p.setViewport(Object.assign({ width: w, height: h, deviceScaleFactor: 2, isMobile: w < 700, hasTouch: w < 700 }, opts || {}));
+  p.ctx = ctx;
+  return p;
+}
+async function boot(p, url) { await p.goto(url || BASE + '?seed=11', { waitUntil: 'networkidle0' }); await p.waitForFunction(() => window.__chem, { timeout: 10000 }); }
+const H = (p, f, ...a) => p.evaluate(f, ...a);
+async function tapAt(p, sel) {
+  const r = await p.$eval(sel, el => { const b = el.getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; });
+  if (p.viewport().hasTouch) await p.touchscreen.tap(r[0], r[1]); else await p.mouse.click(r[0], r[1]);
+  await wait(420);
+}
+/* tap a cell; if the table zooms in first, tap again */
+async function tapCell(p, z) {
+  const before = await H(p, () => __chem.zoom().k);
+  await tapAt(p, `.cell[data-z="${z}"]`);
+  const after = await H(p, () => __chem.zoom().k);
+  if (after > before + .01) await tapAt(p, `.cell[data-z="${z}"]`);
+}
+async function answerRun(p, wrongAt) {
+  for (let k = 0; k < 40; k++) {
+    const st = await H(p, () => __chem.run());
+    if (!st || st.done) return st;
+    if (st.locked) { await wait(150); if (await p.$('#nextBtn')) await p.click('#nextBtn'); continue; }
+    const q = st.q, wrong = wrongAt && wrongAt.includes(st.i);
+    if (q.kind === 'num') {
+      const v = String(wrong ? q.answer + 1 : q.answer);
+      for (const d of v) await p.click(`#keypad [data-k="${d}"]`);
+      await p.click('#keypad [data-k="ok"]');
+    } else {
+      const i = q.choices.findIndex(c => (wrong ? c !== q.answer : c === q.answer));
+      await p.click(`#qAns .choice[data-i="${i}"]`);
+    }
+    await wait(wrong ? 200 : 800);
+    if (wrong && await p.$('#nextBtn')) await p.click('#nextBtn');
+  }
+  return H(p, () => __chem.run());
+}
+
+/* ---------- 1. phone: boot, table, card, atom ---------- */
+{
+  const p = await page(375, 812);
+  await boot(p);
+  ok(await H(p, () => __chem.count()) === 118, 'boot: 118 elements');
+  ok(await H(p, () => document.querySelectorAll('#grid .cell').length) === 118, 'table: 118 cells');
+  ok(await H(p, () => __chem.storeMode()) === 'idb', 'storage: IndexedDB');
+  const fitK = await H(p, () => __chem.zoom().fit);
+  ok(fitK > .3 && fitK < 1, 'table fits a phone (' + fitK.toFixed(2) + ')');
+  await tapAt(p, '.cell[data-z="11"]');
+  ok(await H(p, () => __chem.card()) === null && await H(p, () => __chem.zoom().k) > fitK * 1.5, 'a small cell zooms in before it opens');
+  await tapAt(p, '.cell[data-z="11"]');
+  ok(await H(p, () => __chem.card()) === 11, 'second tap opens sodium');
+  ok((await H(p, () => __chem.atom())).shells.join() === '2,8,1', 'sodium atom 2, 8, 1');
+  ok(await H(p, () => document.querySelectorAll('#atom .e').length) === 11, 'sodium: 11 electrons drawn');
+  if (SHOTS) await p.screenshot({ path: SHOTS + '/1-card-na.png' });
+  await p.click('#aLose');
+  const na = await H(p, () => ({ a: __chem.atom(), cap: document.getElementById('aCap').textContent }));
+  ok(na.a.shells.join() === '2,8' && /Na⁺/.test(na.cap) && /neon/.test(na.cap), 'Na⁺ is 2, 8 like neon');
+  await p.click('#cClose'); await wait(400);
+  ok(await H(p, () => __chem.card()) === null, 'card closes');
+  /* iron: Build ends at the real configuration */
+  await p.click('#zFit'); await wait(400);
+  await tapCell(p, 26);
+  ok(await H(p, () => __chem.card()) === 26, 'iron opens');
+  ok(/2, 8, 8 rule stops/.test(await p.$eval('#cFacts', e => e.textContent)), 'iron says the 2, 8, 8 rule stops at calcium');
+  await p.click('#aBuild');
+  await p.waitForFunction(() => !__chem.atom().building, { timeout: 30000 });
+  ok((await H(p, () => __chem.atom())).shells.join() === '2,8,14,2', 'Build ends at 2, 8, 14, 2');
+  await p.click('#aSub'); await wait(150);
+  ok(await H(p, () => document.querySelectorAll('#aSubs .sub').length) === 7, 'iron subshells: 7');
+  await p.click('#aLose'); await p.click('#aLose');
+  ok((await H(p, () => __chem.atom())).shells.join() === '2,8,14', 'Fe²⁺ loses its 4s electrons first');
+  await p.click('#cClose'); await wait(400);
+  /* families and First 20 */
+  await p.click('#chips [data-fam="halogen"]');
+  ok(await H(p, () => document.querySelectorAll('#grid .cell:not(.dim)').length) === 6, 'halogens chip leaves 6 cells lit');
+  await p.click('#chips [data-fam=""]');
+  await p.click('[data-span="20"]'); await wait(300);
+  ok(await H(p, () => document.querySelectorAll('#grid .cell').length) === 20, 'First 20 shows 20 cells');
+  await tapAt(p, '.cell[data-z="17"]');
+  ok(await H(p, () => __chem.card()) === 17, 'First 20: one tap opens chlorine');
+  if (SHOTS) await p.screenshot({ path: SHOTS + '/2-card-cl-first20.png' });
+  await p.click('#cClose'); await wait(400);
+  if (SHOTS) await p.screenshot({ path: SHOTS + '/3-first20.png' });
+  await p.click('[data-span="all"]'); await wait(300);
+  ok(p.errs.length === 0, 'no errors on the table: ' + p.errs.join(' | '));
+  await p.ctx.close();
+}
+
+/* ---------- 2. lessons: a full run, learned, saved ---------- */
+{
+  const p = await page(375, 812);
+  await boot(p);
+  await p.click('.tab[data-tab="learn"]'); await wait(200);
+  ok(await H(p, () => document.querySelectorAll('[data-lesson]').length) === 9, 'Learn lists 9 lessons');
+  if (SHOTS) await p.screenshot({ path: SHOTS + '/4-learn.png' });
+  await p.click('[data-lesson="shells"]'); await wait(200);
+  if (SHOTS) await p.screenshot({ path: SHOTS + '/5-lesson.png' });
+  await p.click('[data-go="shells"]'); await wait(200);
+  ok(await H(p, () => __chem.run().n) === 20, 'a lesson has 20 questions');
+  if (SHOTS) await p.screenshot({ path: SHOTS + '/6-question.png' });
+  const end = await answerRun(p, [4]);
+  ok(end && end.done && end.res.filter(r => r.ok).length === 19, 'lesson: 19 of 20 right');
+  const saved = JSON.parse(await H(p, () => __chem.saved('chem.lessons')) || '{}');
+  ok(saved.shells && saved.shells.best === 19 && saved.shells.mastered, 'lesson learned and saved in IndexedDB');
+  await p.click('#runBack'); await wait(200);
+  ok(await H(p, () => !document.getElementById('lesson').hidden), 'back on the lesson page after Done');
+  await p.click('#lesson [data-close="lesson"]'); await wait(200);
+  await p.click('[data-check="atom"]'); await wait(200);
+  ok(await H(p, () => __chem.run().n) === 12, 'zone check: 12 questions');
+  const e2 = await answerRun(p);
+  ok(e2 && e2.done && e2.res.every(r => r.ok), 'zone check answered');
+  await p.click('#runBack'); await wait(200);
+  ok(p.errs.length === 0, 'no errors in lessons: ' + p.errs.join(' | '));
+  await p.ctx.close();
+}
+
+/* ---------- 3. games on the table, Daily review, Progress ---------- */
+{
+  const p = await page(390, 844);
+  await boot(p);
+  await p.click('.tab[data-tab="practice"]'); await wait(200);
+  await p.click('[data-scope="first20"]');
+  await p.click('[data-mode="find"]'); await wait(300);
+  for (let i = 0; i < 10; i++) {
+    const g = await H(p, () => __chem.game());
+    if (g.over) break;
+    const z = i === 2 ? (g.target === 1 ? 2 : 1) : g.target;   /* one wrong on purpose */
+    await tapCell(p, z); await wait(i === 2 ? 1400 : 450);
+  }
+  const g = await H(p, () => __chem.game());
+  ok(g.over && g.score === 9, 'Find it: 9 / 10 (' + g.score + ')');
+  if (SHOTS) await p.screenshot({ path: SHOTS + '/7-find-end.png' });
+  await p.click('#gDone'); await wait(300);
+  await p.click('[data-mode="name"]'); await wait(300);
+  for (let i = 0; i < 10; i++) {
+    const t = await H(p, () => __chem.game());
+    if (t.over) break;
+    const name = await H(p, z => __chem.el(z).n, t.target);
+    await p.$eval('#nameIn', el => { el.value = ''; });
+    await p.type('#nameIn', i === 0 ? name.toUpperCase() : name);
+    await p.click('#nameForm button'); await wait(900);
+  }
+  ok((await H(p, () => __chem.game())).score === 10, 'Name it: 10 / 10');
+  await p.click('#gDone'); await wait(300);
+  await p.click('[data-mode="neigh"]'); await wait(300);
+  for (let i = 0; i < 5; i++) {
+    const t = await H(p, () => __chem.game());
+    if (t.over) break;
+    /* the cells to find are the lit cell's neighbours as drawn */
+    const want = await H(p, z => {
+      const c = document.querySelector(`.cell[data-z="${z}"]`), r = c.getBoundingClientRect(), out = [];
+      document.querySelectorAll('#grid .cell').forEach(o => { const q = o.getBoundingClientRect(); const dx = Math.round((q.x - r.x) / r.width * 10) / 10, dy = Math.round((q.y - r.y) / r.height * 10) / 10; if ((Math.abs(dx) > .9 && Math.abs(dx) < 1.3 && Math.abs(dy) < .2) || (Math.abs(dy) > .9 && Math.abs(dy) < 1.3 && Math.abs(dx) < .2)) out.push(+o.dataset.z); });
+      return out;
+    }, t.target);
+    for (const z of want) { await tapCell(p, z); }
+    await wait(800);
+  }
+  ok((await H(p, () => __chem.game())).score === 5, 'Neighbours: 5 / 5 (' + (await H(p, () => __chem.game())).score + ')');
+  await p.click('#gDone'); await wait(300);
+  const dueN = await H(p, () => document.querySelector('#pReview .dot').textContent);
+  ok(dueN === '1', 'Daily review: 1 due (the missed Find it)');
+  await p.click('#pReview'); await wait(300);
+  const r = await answerRun(p);
+  ok(r && r.done && r.res.length === 1 && r.res[0].ok, 'review answered');
+  await p.click('#runBack'); await wait(300);
+  ok(await H(p, () => document.querySelector('#pReview .dot').textContent) === '✓', 'nothing due after the review');
+  await p.click('.tab[data-tab="progress"]'); await wait(200);
+  const known = await H(p, () => document.querySelector('.stat div:nth-child(2) b').textContent);
+  ok(+known >= 10, 'Progress counts known elements (' + known + ')');
+  if (SHOTS) await p.screenshot({ path: SHOTS + '/8-progress.png' });
+  ok(p.errs.length === 0, 'no errors in games: ' + p.errs.join(' | '));
+  await p.ctx.close();
+}
+
+/* ---------- 4. worksheets ---------- */
+{
+  const p = await page(1280, 800);
+  await boot(p);
+  for (const id of await H(p, () => __chem.lessons())) {
+    const s = await H(p, id => __chem.sheet(id, 4242), id);
+    ok(s.head.startsWith('%PDF-1.4') && s.pages >= 2 && s.questions === 16, 'worksheet ' + id + ': ' + s.pages + ' pages');
+  }
+  const b = await H(p, () => __chem.blank());
+  ok(b.head.startsWith('%PDF') && b.size > 5000, 'blank table PDF');
+  if (SHOTS) { await p.screenshot({ path: SHOTS + '/9-laptop.png' }); }
+  ok(p.errs.length === 0, 'no errors on a laptop: ' + p.errs.join(' | '));
+  await p.ctx.close();
+}
+
+/* ---------- 5. narrow screen: 320 px, nothing wider than the screen ---------- */
+{
+  const p = await page(320, 568);
+  await boot(p);
+  for (const tab of ['table', 'learn', 'practice', 'progress']) {
+    await p.click(`.tab[data-tab="${tab}"]`); await wait(200);
+    const wide = await H(p, () => Array.from(document.querySelectorAll('.view.on *')).filter(e => !e.closest('#grid') && !e.closest('.chips') && e.getBoundingClientRect().right > innerWidth + 1).map(e => e.className || e.tagName).slice(0, 3));
+    ok(!wide.length, '320 px ' + tab + ': nothing too wide ' + wide.join(','));
+  }
+  await p.click('.tab[data-tab="learn"]'); await p.click('[data-lesson="ions"]'); await p.click('[data-go="ions"]'); await wait(200);
+  const keys = await H(p, () => Array.from(document.querySelectorAll('#qAns .choice, #keypad button')).filter(b => b.offsetParent).map(b => b.getBoundingClientRect().height));
+  ok(keys.length && keys.every(h => h >= 44), '320 px: buttons at least 44 px tall');
+  if (SHOTS) await p.screenshot({ path: SHOTS + '/10-320.png' });
+  ok(p.errs.length === 0, 'no errors at 320 px: ' + p.errs.join(' | '));
+  await p.ctx.close();
+}
+
+/* ---------- 6. offline: the worker caches every file under its own prefix and leaves other apps alone ---------- */
+{
+  const p = await page(375, 812);
+  await p.goto(BASE, { waitUntil: 'networkidle0' });
+  await H(p, () => caches.open('other-app-v3').then(c => c.put('/other.txt', new Response('x'))));
+  await p.waitForFunction(() => navigator.serviceWorker.controller || navigator.serviceWorker.ready.then(() => true), { timeout: 15000 });
+  await H(p, () => navigator.serviceWorker.ready);
+  await wait(1500);
+  const keys = await H(p, () => caches.keys());
+  ok(keys.includes('chemistry-practice-1-elements-v1'), 'cache chemistry-practice-1-elements-v1 made: ' + keys.join(','));
+  ok(keys.includes('other-app-v3'), "another app's cache is kept");
+  const n = await H(p, () => caches.open('chemistry-practice-1-elements-v1').then(c => c.keys()).then(k => k.length));
+  const sw = readFileSync(process.env.APP_DIR ? join(process.env.APP_DIR, 'sw.js') : new URL('../sw.js', import.meta.url), 'utf8'), shell = (sw.slice(sw.indexOf('const SHELL'), sw.indexOf('];')).match(/'\.\/[^']*'/g) || []).length;
+  ok(n >= shell, 'every SHELL file cached (' + n + ' of ' + shell + ')');
+  await p.setOfflineMode(true);
+  await p.reload({ waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => window.__chem && document.querySelectorAll('#grid .cell').length === 118, { timeout: 10000 }).catch(() => {});
+  ok(await H(p, () => document.querySelectorAll('#grid .cell').length) === 118, 'works offline');
+  await p.ctx.close();
+}
+
+/* ---------- 7. update: a new version waits for Update, then the old cache goes (needs a copy it can change) ---------- */
+if (COPY && COPY_DIR) {
+  const p = await page(375, 812);
+  await p.goto(COPY, { waitUntil: 'networkidle0' });
+  await H(p, () => caches.open('other-app-v3').then(c => c.put('/other.txt', new Response('x'))));
+  await H(p, () => navigator.serviceWorker.ready);
+  await p.reload({ waitUntil: 'networkidle0' });
+  await p.waitForFunction(() => navigator.serviceWorker.controller, { timeout: 10000 });
+  const swPath = join(COPY_DIR, 'sw.js'), coreSw = readFileSync(swPath, 'utf8');
+  writeFileSync(swPath, coreSw.replace("const VERSION = 'elements-v1';", "const VERSION = 'elements-v1-test';"));
+  try {
+    await H(p, () => navigator.serviceWorker.getRegistration().then(r => r.update()));
+    await p.waitForFunction(() => !document.getElementById('update').hidden, { timeout: 15000 });
+    ok(true, 'update bar shows');
+    await p.click('#updateBtn');
+    await p.waitForNavigation({ timeout: 15000 }).catch(() => {});
+    await wait(1500);
+    const keys = await H(p, () => caches.keys());
+    ok(keys.includes('chemistry-practice-1-elements-v1-test') && !keys.includes('chemistry-practice-1-elements-v1'), 'old cache gone, new one there: ' + keys.join(','));
+    ok(keys.includes('other-app-v3'), "another app's cache survives an update");
+  } finally { writeFileSync(swPath, coreSw); }
+  await p.ctx.close();
+}
+
+await browser.close();
+console.log(`${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);

@@ -1,0 +1,92 @@
+/* Checks of the data and the lessons, without a browser: node tests/engine.test.mjs */
+import { readFileSync, readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import { withSeed } from '../js/engine/core.js';
+import { BY, EL, buildOrder, ionShells, matchName, neighbours, nobleLike, setElements, subshells } from '../js/engine/elements.js';
+import { LESSONS, ZONES, checkQuestions, lessonQuestions } from '../js/engine/lessons.js';
+
+const here = dirname(fileURLToPath(import.meta.url));
+setElements(JSON.parse(readFileSync(join(here, '..', 'data', 'elements.json'), 'utf8')));
+let pass = 0, fail = 0;
+const ok = (cond, msg) => { if (cond) pass++; else { fail++; console.log('FAIL', msg); } };
+const eq = (a, b, msg) => ok(JSON.stringify(a) === JSON.stringify(b), msg + ': ' + JSON.stringify(a) + ' ≠ ' + JSON.stringify(b));
+
+/* ---------- the data ---------- */
+eq(EL.length, 118, 'element count');
+EL.forEach(e => {
+  ok(e.sh.reduce((s, x) => s + x, 0) === e.z, e.s + ' shells add up to Z');
+  ok(subshells(e).reduce((s, x) => s + x[2], 0) === e.z, e.s + ' subshells add up to Z');
+  ok(buildOrder(e).length === e.z, e.s + ' build order has Z electrons');
+  ok(e.A >= e.z, e.s + ' mass number at least Z');
+  ok(/^\/.+\/$/.test(e.ipa), e.s + ' IPA in slashes');
+  ok(e.n && e.vi && e.use, e.s + ' has names and a use line');
+  ok(e.sh.length <= 7 && e.sh.every(x => x >= 0), e.s + ' shells look sane');
+});
+const cells = new Set(EL.map(e => e.x + ',' + e.y));
+eq(cells.size, 118, 'one cell per element');
+eq(BY(26).sh, [2, 8, 14, 2], 'iron 2, 8, 14, 2');
+eq(BY(24).sh, [2, 8, 13, 1], 'chromium exception');
+eq(BY(29).sh, [2, 8, 18, 1], 'copper exception');
+eq(BY(20).sh, [2, 8, 8, 2], 'calcium 2, 8, 8, 2');
+eq(BY(19).sh, [2, 8, 8, 1], 'potassium 2, 8, 8, 1');
+eq([BY(11).g, BY(11).p, BY(11).gr], [1, 3, 'IA'], 'sodium group and period');
+eq([BY(17).g, BY(17).gr], [17, 'VIIA'], 'chlorine group');
+eq([BY(57).x, BY(57).y, BY(58).y, BY(90).y], [3, 6, 9, 10], 'La in group 3, f rows below');
+eq([BY(72).g, BY(104).g, BY(118).g], [4, 4, 18], 'groups after the f-block');
+eq(BY(29).A, 63, 'copper-63 is the common isotope');
+eq(BY(35).A, 79, 'bromine-79');
+eq(BY(17).A, 35, 'chlorine-35');
+ok(BY(118).pred && BY(103).dis, 'superheavy predicted, lawrencium disputed');
+/* names */
+eq(matchName('aluminum').z, 13, 'American spelling accepted');
+eq(matchName('Aluminium').z, 13, 'British spelling');
+eq(matchName('natri').z, 11, 'Vietnamese name');
+eq(matchName('Sắt').z, 26, 'Vietnamese with tones');
+eq(matchName('caesium').z, 55, 'caesium');
+eq(matchName('cesium').z, 55, 'cesium');
+eq(matchName('sulphur').z, 16, 'sulphur');
+ok(matchName('banana') === null, 'nonsense is not an element');
+eq(BY(13).n, 'Aluminium', 'British name shown');
+/* ions and neighbours */
+eq(ionShells(BY(11), 1), [2, 8], 'Na+');
+eq(nobleLike(ionShells(BY(11), 1)).s, 'Ne', 'Na+ like neon');
+eq(ionShells(BY(17), -1), [2, 8, 8], 'Cl-');
+eq(nobleLike(ionShells(BY(8), -2)).s, 'Ne', 'O2- like neon');
+eq(ionShells(BY(26), 2), [2, 8, 14], 'Fe2+ loses 4s first');
+eq(neighbours(BY(11)).map(e => e.z).sort((a, b) => a - b), [3, 12, 19], 'sodium neighbours');
+eq(neighbours(BY(2)).map(e => e.z).sort((a, b) => a - b), [10], 'helium neighbours');
+
+/* ---------- the lessons: 50 seeded runs of each, every question answerable ---------- */
+eq(LESSONS.length, 9, 'nine lessons');
+eq(ZONES.map(z => z.lessons.length), [3, 3, 3], 'three per zone');
+for (let seed = 1; seed <= 50; seed++) {
+  withSeed(seed, () => {
+    LESSONS.forEach(l => {
+      const qs = lessonQuestions(l.id);
+      ok(qs.length === 20, l.id + ' has 20 questions');
+      qs.forEach((q, i) => {
+        const tag = `${l.id} seed ${seed} q${i + 1} "${q.prompt}"`;
+        ok(typeof q.prompt === 'string' && q.prompt.length > 5 && !/undefined|NaN|null/.test(q.prompt), tag + ' prompt');
+        if (q.kind === 'num') ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 10000, tag + ' number answer ' + q.answer);
+        else {
+          ok(Array.isArray(q.choices) && q.choices.length >= 2 && q.choices.includes(q.answer), tag + ' choices hold the answer');
+          ok(new Set(q.choices).size === q.choices.length, tag + ' choices are different');
+          ok(q.choices.every(c => typeof c === 'string' && c && !/undefined|NaN/.test(c)), tag + ' choices are text');
+        }
+      });
+    });
+    ZONES.forEach(z => { const qs = checkQuestions(z.id); ok(qs.length === 12, z.id + ' check has 12'); });
+  });
+}
+/* ---------- the service worker: every file of the app is in SHELL, and the versions match ---------- */
+const root = join(here, '..'), sw = readFileSync(join(root, 'sw.js'), 'utf8');
+const shell = sw.slice(sw.indexOf('const SHELL'), sw.indexOf('];'));
+const walk = d => readdirSync(join(root, d), { withFileTypes: true }).flatMap(f => (f.isDirectory() ? walk(d + '/' + f.name) : [d + '/' + f.name]));
+['js', 'css', 'data', 'fonts'].flatMap(walk).filter(f => !f.endsWith('.txt')).forEach(f => ok(shell.includes(`'./${f}'`), f + ' is in SHELL'));
+const core = readFileSync(join(root, 'js/engine/core.js'), 'utf8');
+ok(core.includes(`VERSION = '${/const VERSION = '([^']+)'/.exec(sw)[1]}'`), 'VERSION in sw.js and core.js match');
+ok(/const PREFIX = 'chemistry-practice-1-';/.test(sw), 'cache prefix chemistry-practice-1-');
+ok(JSON.parse(readFileSync(join(root, 'manifest.json'), 'utf8')).id === '/CHEMISTRY-PRACTICE-1/', 'manifest id /CHEMISTRY-PRACTICE-1/');
+console.log(`${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);

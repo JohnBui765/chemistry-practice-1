@@ -1,0 +1,859 @@
+{
+ "1": {
+  "en": "Hydrogen",
+  "alt": [],
+  "ipa": "/ˈhaɪdrədʒən/",
+  "vi": "hiđro",
+  "use": "The lightest gas; joins with oxygen to make water."
+ },
+ "2": {
+  "en": "Helium",
+  "alt": [],
+  "ipa": "/ˈhiːliəm/",
+  "vi": "heli",
+  "use": "Light gas that makes party balloons float."
+ },
+ "3": {
+  "en": "Lithium",
+  "alt": [],
+  "ipa": "/ˈlɪθiəm/",
+  "vi": "liti",
+  "use": "Used in rechargeable batteries for phones and laptops."
+ },
+ "4": {
+  "en": "Beryllium",
+  "alt": [],
+  "ipa": "/bəˈrɪliəm/",
+  "vi": "beri",
+  "use": "Light, strong metal used in aircraft parts and X-ray windows."
+ },
+ "5": {
+  "en": "Boron",
+  "alt": [],
+  "ipa": "/ˈbɔːrɒn/",
+  "vi": "bo",
+  "use": "Found in borax and in heat-resistant glass for cooking."
+ },
+ "6": {
+  "en": "Carbon",
+  "alt": [],
+  "ipa": "/ˈkɑːbən/",
+  "vi": "cacbon",
+  "use": "Found in all living things; diamond and pencil graphite are carbon."
+ },
+ "7": {
+  "en": "Nitrogen",
+  "alt": [],
+  "ipa": "/ˈnaɪtrədʒən/",
+  "vi": "nitơ",
+  "use": "Makes up about 78% of the air we breathe."
+ },
+ "8": {
+  "en": "Oxygen",
+  "alt": [],
+  "ipa": "/ˈɒksɪdʒən/",
+  "vi": "oxi",
+  "use": "The gas we need to breathe; about 21% of air."
+ },
+ "9": {
+  "en": "Fluorine",
+  "alt": [],
+  "ipa": "/ˈflɔːriːn/",
+  "vi": "flo",
+  "use": "Added as fluoride to toothpaste to protect teeth."
+ },
+ "10": {
+  "en": "Neon",
+  "alt": [],
+  "ipa": "/ˈniːɒn/",
+  "vi": "neon",
+  "use": "Glows bright red-orange in neon advertising signs."
+ },
+ "11": {
+  "en": "Sodium",
+  "alt": [],
+  "ipa": "/ˈsəʊdiəm/",
+  "vi": "natri",
+  "use": "Half of table salt; also in street lights that glow orange."
+ },
+ "12": {
+  "en": "Magnesium",
+  "alt": [],
+  "ipa": "/mæɡˈniːziəm/",
+  "vi": "magie",
+  "use": "Burns with a bright white flame; used in light alloys."
+ },
+ "13": {
+  "en": "Aluminium",
+  "alt": [
+   "Aluminum"
+  ],
+  "ipa": "/ˌæljəˈmɪniəm/",
+  "vi": "nhôm",
+  "use": "Light metal for drinks cans, foil and window frames."
+ },
+ "14": {
+  "en": "Silicon",
+  "alt": [],
+  "ipa": "/ˈsɪlɪkən/",
+  "vi": "silic",
+  "use": "Found in sand; used to make computer chips and solar panels."
+ },
+ "15": {
+  "en": "Phosphorus",
+  "alt": [],
+  "ipa": "/ˈfɒsfərəs/",
+  "vi": "photpho",
+  "use": "Used on matchboxes and in farm fertilisers."
+ },
+ "16": {
+  "en": "Sulfur",
+  "alt": [
+   "Sulphur"
+  ],
+  "ipa": "/ˈsʌlfə/",
+  "vi": "lưu huỳnh",
+  "use": "Yellow solid found near volcanoes; used to make sulfuric acid."
+ },
+ "17": {
+  "en": "Chlorine",
+  "alt": [],
+  "ipa": "/ˈklɔːriːn/",
+  "vi": "clo",
+  "use": "Kills germs in swimming pools and tap water."
+ },
+ "18": {
+  "en": "Argon",
+  "alt": [],
+  "ipa": "/ˈɑːɡɒn/",
+  "vi": "agon",
+  "use": "Unreactive gas used inside light bulbs and for welding."
+ },
+ "19": {
+  "en": "Potassium",
+  "alt": [],
+  "ipa": "/pəˈtæsiəm/",
+  "vi": "kali",
+  "use": "Needed by your body; bananas contain plenty of it."
+ },
+ "20": {
+  "en": "Calcium",
+  "alt": [],
+  "ipa": "/ˈkælsiəm/",
+  "vi": "canxi",
+  "use": "Makes bones and teeth strong; found in milk and chalk."
+ },
+ "21": {
+  "en": "Scandium",
+  "alt": [],
+  "ipa": "/ˈskændiəm/",
+  "vi": "scanđi",
+  "use": "Added to aluminium for light sports gear like bike frames."
+ },
+ "22": {
+  "en": "Titanium",
+  "alt": [],
+  "ipa": "/tɪˈteɪniəm/",
+  "vi": "titan",
+  "use": "Strong, light metal for aircraft, hip joints and white paint."
+ },
+ "23": {
+  "en": "Vanadium",
+  "alt": [],
+  "ipa": "/vəˈneɪdiəm/",
+  "vi": "vanađi",
+  "use": "Added to steel to make strong tools like spanners."
+ },
+ "24": {
+  "en": "Chromium",
+  "alt": [],
+  "ipa": "/ˈkrəʊmiəm/",
+  "vi": "crom",
+  "use": "Gives the shiny 'chrome' layer on taps and car parts."
+ },
+ "25": {
+  "en": "Manganese",
+  "alt": [],
+  "ipa": "/ˈmæŋɡəniːz/",
+  "vi": "mangan",
+  "use": "Added to steel to make it harder; found in batteries."
+ },
+ "26": {
+  "en": "Iron",
+  "alt": [],
+  "ipa": "/ˈaɪən/",
+  "vi": "sắt",
+  "use": "The main metal in steel; also carries oxygen in your blood."
+ },
+ "27": {
+  "en": "Cobalt",
+  "alt": [],
+  "ipa": "/ˈkəʊbɔːlt/",
+  "vi": "coban",
+  "use": "Gives a deep blue colour to glass and pottery."
+ },
+ "28": {
+  "en": "Nickel",
+  "alt": [],
+  "ipa": "/ˈnɪkl/",
+  "vi": "niken",
+  "use": "Used in coins, stainless steel and rechargeable batteries."
+ },
+ "29": {
+  "en": "Copper",
+  "alt": [],
+  "ipa": "/ˈkɒpə/",
+  "vi": "đồng",
+  "use": "Reddish metal used in electrical wires and water pipes."
+ },
+ "30": {
+  "en": "Zinc",
+  "alt": [],
+  "ipa": "/zɪŋk/",
+  "vi": "kẽm",
+  "use": "Coats steel to stop rust; also in sun cream."
+ },
+ "31": {
+  "en": "Gallium",
+  "alt": [],
+  "ipa": "/ˈɡæliəm/",
+  "vi": "gali",
+  "use": "Metal that melts in your hand; used in LED lights."
+ },
+ "32": {
+  "en": "Germanium",
+  "alt": [],
+  "ipa": "/dʒɜːˈmeɪniəm/",
+  "vi": "gemani",
+  "use": "Used in fibre-optic cables and some early transistors."
+ },
+ "33": {
+  "en": "Arsenic",
+  "alt": [],
+  "ipa": "/ˈɑːsnɪk/",
+  "vi": "asen",
+  "use": "A famous poison; also used in some computer chips."
+ },
+ "34": {
+  "en": "Selenium",
+  "alt": [],
+  "ipa": "/səˈliːniəm/",
+  "vi": "selen",
+  "use": "Needed by the body in tiny amounts; also used in glassmaking."
+ },
+ "35": {
+  "en": "Bromine",
+  "alt": [],
+  "ipa": "/ˈbrəʊmiːn/",
+  "vi": "brom",
+  "use": "Dark red liquid; used in flame retardants and pool cleaners."
+ },
+ "36": {
+  "en": "Krypton",
+  "alt": [],
+  "ipa": "/ˈkrɪptɒn/",
+  "vi": "kripton",
+  "use": "Unreactive gas used in some bright lamps and camera flashes."
+ },
+ "37": {
+  "en": "Rubidium",
+  "alt": [],
+  "ipa": "/ruːˈbɪdiəm/",
+  "vi": "rubiđi",
+  "use": "Soft, very reactive metal used in some atomic clocks."
+ },
+ "38": {
+  "en": "Strontium",
+  "alt": [],
+  "ipa": "/ˈstrɒntiəm/",
+  "vi": "stronti",
+  "use": "Makes the bright red colour in fireworks and flares."
+ },
+ "39": {
+  "en": "Yttrium",
+  "alt": [],
+  "ipa": "/ˈɪtriəm/",
+  "vi": "ytri",
+  "use": "Used in lasers and in the red colour of old TV screens."
+ },
+ "40": {
+  "en": "Zirconium",
+  "alt": [],
+  "ipa": "/zɜːˈkəʊniəm/",
+  "vi": "zirconi",
+  "viUnsure": true,
+  "use": "Used in nuclear reactors; cubic zirconia is a cheap diamond look-alike."
+ },
+ "41": {
+  "en": "Niobium",
+  "alt": [],
+  "ipa": "/naɪˈəʊbiəm/",
+  "vi": "niobi",
+  "use": "Added to steel for gas pipelines and to MRI magnets."
+ },
+ "42": {
+  "en": "Molybdenum",
+  "alt": [],
+  "ipa": "/məˈlɪbdənəm/",
+  "vi": "molipđen",
+  "viUnsure": true,
+  "use": "Added to steel to make very strong, heat-resistant tools."
+ },
+ "43": {
+  "en": "Technetium",
+  "alt": [],
+  "ipa": "/tekˈniːʃiəm/",
+  "vi": "tecneti",
+  "use": "First man-made element; used in hospital scans of the body."
+ },
+ "44": {
+  "en": "Ruthenium",
+  "alt": [],
+  "ipa": "/ruːˈθiːniəm/",
+  "vi": "ruteni",
+  "use": "Rare metal used in hard disks and electrical contacts."
+ },
+ "45": {
+  "en": "Rhodium",
+  "alt": [],
+  "ipa": "/ˈrəʊdiəm/",
+  "vi": "rođi",
+  "use": "Rare, costly metal in car exhausts that cleans fumes."
+ },
+ "46": {
+  "en": "Palladium",
+  "alt": [],
+  "ipa": "/pəˈleɪdiəm/",
+  "vi": "palađi",
+  "use": "Used in car exhaust converters and some jewellery."
+ },
+ "47": {
+  "en": "Silver",
+  "alt": [],
+  "ipa": "/ˈsɪlvə/",
+  "vi": "bạc",
+  "use": "Shiny metal for jewellery, coins and mirrors; conducts electricity best."
+ },
+ "48": {
+  "en": "Cadmium",
+  "alt": [],
+  "ipa": "/ˈkædmiəm/",
+  "vi": "cađimi",
+  "use": "Toxic metal once used in rechargeable batteries and yellow paints."
+ },
+ "49": {
+  "en": "Indium",
+  "alt": [],
+  "ipa": "/ˈɪndiəm/",
+  "vi": "inđi",
+  "use": "Used in phone touchscreens as indium tin oxide."
+ },
+ "50": {
+  "en": "Tin",
+  "alt": [],
+  "ipa": "/tɪn/",
+  "vi": "thiếc",
+  "use": "Coats steel food cans; mixed with copper to make bronze."
+ },
+ "51": {
+  "en": "Antimony",
+  "alt": [],
+  "ipa": "/ˈæntɪməni/",
+  "vi": "antimon",
+  "use": "Added to lead in car batteries and to flame retardants."
+ },
+ "52": {
+  "en": "Tellurium",
+  "alt": [],
+  "ipa": "/təˈljʊəriəm/",
+  "vi": "telu",
+  "use": "Used in some solar panels and rewritable discs."
+ },
+ "53": {
+  "en": "Iodine",
+  "alt": [],
+  "ipa": "/ˈaɪədiːn/",
+  "vi": "iot",
+  "use": "Brown antiseptic for cuts; added to salt for a healthy thyroid."
+ },
+ "54": {
+  "en": "Xenon",
+  "alt": [],
+  "ipa": "/ˈzenɒn/",
+  "vi": "xenon",
+  "use": "Unreactive gas in bright car headlights and camera flashes."
+ },
+ "55": {
+  "en": "Caesium",
+  "alt": [
+   "Cesium"
+  ],
+  "ipa": "/ˈsiːziəm/",
+  "vi": "xesi",
+  "use": "Soft metal used in atomic clocks that define the second."
+ },
+ "56": {
+  "en": "Barium",
+  "alt": [],
+  "ipa": "/ˈbeəriəm/",
+  "vi": "bari",
+  "use": "Patients drink barium meals for X-rays; gives green fireworks."
+ },
+ "57": {
+  "en": "Lanthanum",
+  "alt": [],
+  "ipa": "/ˈlænθənəm/",
+  "vi": "lantan",
+  "use": "Used in camera lenses and hybrid car batteries."
+ },
+ "58": {
+  "en": "Cerium",
+  "alt": [],
+  "ipa": "/ˈsɪəriəm/",
+  "vi": "xeri",
+  "use": "Makes sparks in lighter flints; used to polish glass."
+ },
+ "59": {
+  "en": "Praseodymium",
+  "alt": [],
+  "ipa": "/ˌpreɪziəʊˈdɪmiəm/",
+  "vi": "prazeođim",
+  "viUnsure": true,
+  "use": "Used in strong magnets and in welders' safety goggles."
+ },
+ "60": {
+  "en": "Neodymium",
+  "alt": [],
+  "ipa": "/ˌniːəʊˈdɪmiəm/",
+  "vi": "neođim",
+  "viUnsure": true,
+  "use": "Makes very strong magnets for headphones, motors and speakers."
+ },
+ "61": {
+  "en": "Promethium",
+  "alt": [],
+  "ipa": "/prəˈmiːθiəm/",
+  "vi": "prometi",
+  "use": "Radioactive; once used in glow-in-the-dark watch dials."
+ },
+ "62": {
+  "en": "Samarium",
+  "alt": [],
+  "ipa": "/səˈmeəriəm/",
+  "vi": "samari",
+  "use": "Used in strong magnets that work at high temperatures."
+ },
+ "63": {
+  "en": "Europium",
+  "alt": [],
+  "ipa": "/jʊəˈrəʊpiəm/",
+  "vi": "europi",
+  "use": "Makes red and blue glow in screens and energy-saving lamps."
+ },
+ "64": {
+  "en": "Gadolinium",
+  "alt": [],
+  "ipa": "/ˌɡædəˈlɪniəm/",
+  "vi": "gađolini",
+  "viUnsure": true,
+  "use": "Injected into patients to make MRI scans clearer."
+ },
+ "65": {
+  "en": "Terbium",
+  "alt": [],
+  "ipa": "/ˈtɜːbiəm/",
+  "vi": "tecbi",
+  "viUnsure": true,
+  "use": "Gives green colour in screens and energy-saving lamps."
+ },
+ "66": {
+  "en": "Dysprosium",
+  "alt": [],
+  "ipa": "/dɪsˈprəʊziəm/",
+  "vi": "đysprosi",
+  "viUnsure": true,
+  "use": "Added to magnets in electric car motors to resist heat."
+ },
+ "67": {
+  "en": "Holmium",
+  "alt": [],
+  "ipa": "/ˈhəʊlmiəm/",
+  "vi": "honmi",
+  "viUnsure": true,
+  "use": "Used in medical lasers, for example to break kidney stones."
+ },
+ "68": {
+  "en": "Erbium",
+  "alt": [],
+  "ipa": "/ˈɜːbiəm/",
+  "vi": "ecbi",
+  "viUnsure": true,
+  "use": "Boosts signals in fibre-optic internet cables; gives glass pink."
+ },
+ "69": {
+  "en": "Thulium",
+  "alt": [],
+  "ipa": "/ˈθjuːliəm/",
+  "vi": "tuli",
+  "viUnsure": true,
+  "use": "Rare metal used in portable X-ray machines."
+ },
+ "70": {
+  "en": "Ytterbium",
+  "alt": [],
+  "ipa": "/ɪˈtɜːbiəm/",
+  "vi": "ytecbi",
+  "viUnsure": true,
+  "use": "Used in some of the world's most accurate atomic clocks."
+ },
+ "71": {
+  "en": "Lutetium",
+  "alt": [],
+  "ipa": "/luːˈtiːʃiəm/",
+  "ipaUnsure": true,
+  "vi": "lutexi",
+  "viUnsure": true,
+  "use": "Rare, costly metal used in some cancer treatments and PET scanners."
+ },
+ "72": {
+  "en": "Hafnium",
+  "alt": [],
+  "ipa": "/ˈhæfniəm/",
+  "vi": "hafni",
+  "use": "Absorbs neutrons, so used in nuclear reactor control rods."
+ },
+ "73": {
+  "en": "Tantalum",
+  "alt": [],
+  "ipa": "/ˈtæntələm/",
+  "vi": "tantan",
+  "use": "Used in tiny capacitors inside mobile phones and laptops."
+ },
+ "74": {
+  "en": "Tungsten",
+  "alt": [],
+  "ipa": "/ˈtʌŋstən/",
+  "vi": "vonfram",
+  "use": "Has the highest melting point of any metal; once in bulb filaments."
+ },
+ "75": {
+  "en": "Rhenium",
+  "alt": [],
+  "ipa": "/ˈriːniəm/",
+  "vi": "reni",
+  "use": "Rare metal used in jet engine parts that get very hot."
+ },
+ "76": {
+  "en": "Osmium",
+  "alt": [],
+  "ipa": "/ˈɒzmiəm/",
+  "vi": "osmi",
+  "use": "The densest natural element; used in some fountain-pen tips."
+ },
+ "77": {
+  "en": "Iridium",
+  "alt": [],
+  "ipa": "/ɪˈrɪdiəm/",
+  "vi": "iriđi",
+  "use": "Very hard metal used in spark plugs and pen tips."
+ },
+ "78": {
+  "en": "Platinum",
+  "alt": [],
+  "ipa": "/ˈplætɪnəm/",
+  "vi": "platin",
+  "use": "Precious metal for jewellery and car exhaust converters."
+ },
+ "79": {
+  "en": "Gold",
+  "alt": [],
+  "ipa": "/ɡəʊld/",
+  "vi": "vàng",
+  "use": "Precious yellow metal for jewellery, coins and electronics."
+ },
+ "80": {
+  "en": "Mercury",
+  "alt": [],
+  "ipa": "/ˈmɜːkjəri/",
+  "vi": "thủy ngân",
+  "use": "Only metal that is liquid at room temperature; old thermometers."
+ },
+ "81": {
+  "en": "Thallium",
+  "alt": [],
+  "ipa": "/ˈθæliəm/",
+  "vi": "tali",
+  "use": "Very poisonous metal, once used in rat poison."
+ },
+ "82": {
+  "en": "Lead",
+  "alt": [],
+  "ipa": "/led/",
+  "vi": "chì",
+  "use": "Heavy metal in car batteries; once in paint and petrol."
+ },
+ "83": {
+  "en": "Bismuth",
+  "alt": [],
+  "ipa": "/ˈbɪzməθ/",
+  "vi": "bitmut",
+  "use": "In pink stomach medicine; forms colourful rainbow crystals."
+ },
+ "84": {
+  "en": "Polonium",
+  "alt": [],
+  "ipa": "/pəˈləʊniəm/",
+  "vi": "poloni",
+  "use": "Rare, highly radioactive; discovered by Marie and Pierre Curie."
+ },
+ "85": {
+  "en": "Astatine",
+  "alt": [],
+  "ipa": "/ˈæstətiːn/",
+  "vi": "atatin",
+  "use": "One of the rarest natural elements; very radioactive."
+ },
+ "86": {
+  "en": "Radon",
+  "alt": [],
+  "ipa": "/ˈreɪdɒn/",
+  "vi": "rađon",
+  "use": "Radioactive gas from rocks that can collect in some homes."
+ },
+ "87": {
+  "en": "Francium",
+  "alt": [],
+  "ipa": "/ˈfrænsiəm/",
+  "vi": "franxi",
+  "use": "Extremely rare and radioactive; only tiny amounts exist in nature."
+ },
+ "88": {
+  "en": "Radium",
+  "alt": [],
+  "ipa": "/ˈreɪdiəm/",
+  "vi": "rađi",
+  "use": "Radioactive metal once used in glow-in-the-dark watch paint."
+ },
+ "89": {
+  "en": "Actinium",
+  "alt": [],
+  "ipa": "/ækˈtɪniəm/",
+  "vi": "actini",
+  "use": "Radioactive metal; tested in some new cancer treatments."
+ },
+ "90": {
+  "en": "Thorium",
+  "alt": [],
+  "ipa": "/ˈθɔːriəm/",
+  "vi": "thori",
+  "use": "Radioactive metal; once in gas lamp mantles, possible nuclear fuel."
+ },
+ "91": {
+  "en": "Protactinium",
+  "alt": [],
+  "ipa": "/ˌprəʊtækˈtɪniəm/",
+  "vi": "protactini",
+  "use": "Rare radioactive metal with almost no everyday uses."
+ },
+ "92": {
+  "en": "Uranium",
+  "alt": [],
+  "ipa": "/juˈreɪniəm/",
+  "vi": "urani",
+  "use": "Heavy radioactive metal used as fuel in nuclear power stations."
+ },
+ "93": {
+  "en": "Neptunium",
+  "alt": [],
+  "ipa": "/nepˈtjuːniəm/",
+  "vi": "neptuni",
+  "use": "Radioactive metal made in nuclear reactors from uranium."
+ },
+ "94": {
+  "en": "Plutonium",
+  "alt": [],
+  "ipa": "/pluːˈtəʊniəm/",
+  "vi": "plutoni",
+  "use": "Made in nuclear reactors; powers some space probes far from the Sun."
+ },
+ "95": {
+  "en": "Americium",
+  "alt": [],
+  "ipa": "/ˌæməˈrɪsiəm/",
+  "vi": "americi",
+  "use": "Tiny amounts are inside many household smoke alarms."
+ },
+ "96": {
+  "en": "Curium",
+  "alt": [],
+  "ipa": "/ˈkjʊəriəm/",
+  "vi": "curi",
+  "use": "Made in reactors; named after Marie and Pierre Curie."
+ },
+ "97": {
+  "en": "Berkelium",
+  "alt": [],
+  "ipa": "/bɜːˈkiːliəm/",
+  "ipaUnsure": true,
+  "vi": "beckeli",
+  "viUnsure": true,
+  "use": "Made only in a few labs; named after Berkeley, California."
+ },
+ "98": {
+  "en": "Californium",
+  "alt": [],
+  "ipa": "/ˌkælɪˈfɔːniəm/",
+  "vi": "californi",
+  "use": "Made in reactors; used to start nuclear reactors and find oil."
+ },
+ "99": {
+  "en": "Einsteinium",
+  "alt": [],
+  "ipa": "/aɪnˈstaɪniəm/",
+  "vi": "ensteni",
+  "viUnsure": true,
+  "use": "First found in the dust of a 1952 hydrogen-bomb test."
+ },
+ "100": {
+  "en": "Fermium",
+  "alt": [],
+  "ipa": "/ˈfɜːmiəm/",
+  "vi": "fecmi",
+  "viUnsure": true,
+  "use": "Also found in 1952 bomb-test dust; named after Enrico Fermi."
+ },
+ "101": {
+  "en": "Mendelevium",
+  "alt": [],
+  "ipa": "/ˌmendəˈliːviəm/",
+  "vi": "menđelevi",
+  "viUnsure": true,
+  "use": "Named after Dmitri Mendeleev, father of the periodic table."
+ },
+ "102": {
+  "en": "Nobelium",
+  "alt": [],
+  "ipa": "/nəʊˈbiːliəm/",
+  "vi": "nobeli",
+  "use": "Made in labs only; named after Alfred Nobel of the prizes."
+ },
+ "103": {
+  "en": "Lawrencium",
+  "alt": [],
+  "ipa": "/lɒˈrensiəm/",
+  "vi": "lorenxi",
+  "viUnsure": true,
+  "use": "Made only in labs; named after Ernest Lawrence, cyclotron inventor."
+ },
+ "104": {
+  "en": "Rutherfordium",
+  "alt": [],
+  "ipa": "/ˌrʌðəˈfɔːdiəm/",
+  "vi": "rutherfordi",
+  "use": "Made only in labs, a few atoms at a time."
+ },
+ "105": {
+  "en": "Dubnium",
+  "alt": [],
+  "ipa": "/ˈdʌbniəm/",
+  "vi": "đubni",
+  "viUnsure": true,
+  "use": "Named after Dubna, a Russian science town; lab-made only."
+ },
+ "106": {
+  "en": "Seaborgium",
+  "alt": [],
+  "ipa": "/siːˈbɔːɡiəm/",
+  "vi": "seaborgi",
+  "use": "Named after Glenn Seaborg while he was still alive."
+ },
+ "107": {
+  "en": "Bohrium",
+  "alt": [],
+  "ipa": "/ˈbɔːriəm/",
+  "vi": "bohri",
+  "use": "Named after Niels Bohr; only a few atoms ever made."
+ },
+ "108": {
+  "en": "Hassium",
+  "alt": [],
+  "ipa": "/ˈhæsiəm/",
+  "vi": "hassi",
+  "use": "Made in Germany, a few atoms at a time; named after Hesse."
+ },
+ "109": {
+  "en": "Meitnerium",
+  "alt": [],
+  "ipa": "/maɪtˈnɪəriəm/",
+  "vi": "meitneri",
+  "use": "Named after physicist Lise Meitner; made only in labs."
+ },
+ "110": {
+  "en": "Darmstadtium",
+  "alt": [],
+  "ipa": "/dɑːmˈʃtætiəm/",
+  "ipaUnsure": true,
+  "vi": "darmstadti",
+  "use": "Made in Darmstadt, Germany; only a handful of atoms exist."
+ },
+ "111": {
+  "en": "Roentgenium",
+  "alt": [],
+  "ipa": "/rɒntˈɡeniəm/",
+  "ipaUnsure": true,
+  "vi": "roentgeni",
+  "use": "Named after Wilhelm Röntgen, who discovered X-rays; lab-made."
+ },
+ "112": {
+  "en": "Copernicium",
+  "alt": [],
+  "ipa": "/ˌkəʊpəˈnɪsiəm/",
+  "vi": "copernixi",
+  "viUnsure": true,
+  "use": "Named after Copernicus; made by smashing zinc into lead."
+ },
+ "113": {
+  "en": "Nihonium",
+  "alt": [],
+  "ipa": "/nɪˈhəʊniəm/",
+  "vi": "nihoni",
+  "use": "First element discovered in Asia; named after Japan (Nihon)."
+ },
+ "114": {
+  "en": "Flerovium",
+  "alt": [],
+  "ipa": "/fləˈrəʊviəm/",
+  "vi": "flerovi",
+  "use": "Named after a Russian lab; only a few atoms ever made."
+ },
+ "115": {
+  "en": "Moscovium",
+  "alt": [],
+  "ipa": "/mɒsˈkəʊviəm/",
+  "vi": "moscovi",
+  "use": "Named after the Moscow region; made only in labs."
+ },
+ "116": {
+  "en": "Livermorium",
+  "alt": [],
+  "ipa": "/ˌlɪvəˈmɔːriəm/",
+  "vi": "livermori",
+  "use": "Named after Livermore lab in California; very short-lived."
+ },
+ "117": {
+  "en": "Tennessine",
+  "alt": [],
+  "ipa": "/ˈtenəsiːn/",
+  "vi": "tennessin",
+  "viUnsure": true,
+  "use": "Named after Tennessee, USA; one of the newest elements."
+ },
+ "118": {
+  "en": "Oganesson",
+  "alt": [],
+  "ipa": "/ˌɒɡəˈnesɒn/",
+  "ipaUnsure": true,
+  "vi": "oganesson",
+  "use": "Heaviest element known; only a handful of atoms ever made."
+ }
+}
