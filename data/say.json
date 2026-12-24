@@ -537,6 +537,104 @@
      "the Vietnamese oxi and French oxygène"
     ]
    ]
+  },
+  {
+   "id": "bonds",
+   "name": "Subshells, ions and bonds",
+   "items": [
+    {
+     "show": "1s² 2s² 2p⁶",
+     "say": "one s two, two s two, two p six",
+     "ipa": "/ˌwʌn es ˈtuː ˌtuː es ˈtuː ˌtuː piː ˈsɪks/",
+     "vi": "cấu hình electron của neon (Ne)",
+     "note": "Pause briefly between subshells. Each raised number counts the electrons in that subshell."
+    },
+    {
+     "show": "[Ar] 4s¹",
+     "say": "argon core, four s one",
+     "ipa": "/ˌɑːɡɒn ˈkɔː ˌfɔːr es ˈwʌn/",
+     "vi": "cấu hình electron viết gọn của potassium (kali)",
+     "note": "The brackets mean 'the same electrons as argon'. You can also say 'argon, four s one'."
+    },
+    {
+     "show": "3d",
+     "say": "three d",
+     "ipa": "/ˌθriː ˈdiː/",
+     "vi": "phân lớp 3d",
+     "note": "3d¹⁰ is 'three d ten'."
+    },
+    {
+     "show": "Fe²⁺",
+     "say": "F E two plus",
+     "ipa": "/ˌef iː tuː ˈplʌs/",
+     "vi": "ion sắt(II)",
+     "note": "Or say 'iron two plus', or 'an iron(II) ion', said 'an iron two ion'."
+    },
+    {
+     "show": "Fe³⁺",
+     "say": "F E three plus",
+     "ipa": "/ˌef iː θriː ˈplʌs/",
+     "vi": "ion sắt(III)",
+     "note": "Or say 'iron three plus'. In a compound's name it is just 'iron three', with no 'plus'."
+    },
+    {
+     "show": "iron(III) chloride",
+     "say": "iron three chloride",
+     "ipa": "/ˌaɪən ˌθriː ˈklɔːraɪd/",
+     "vi": "sắt(III) chloride, FeCl₃",
+     "note": "Read the Roman numeral as an ordinary number: III is 'three'."
+    },
+    {
+     "show": "HCO₃⁻",
+     "say": "aitch C O three minus",
+     "ipa": "/ˌeɪtʃ siː əʊ θriː ˈmaɪnəs/",
+     "vi": "ion hydrogencarbonate (bicarbonate)",
+     "note": "Or say 'a hydrogencarbonate ion'."
+    },
+    {
+     "show": "NH₄⁺",
+     "say": "N aitch four plus",
+     "ipa": "/ˌen eɪtʃ fɔː ˈplʌs/",
+     "vi": "ion ammonium",
+     "note": "Or say 'an ammonium ion'. It is a positive ion that contains no metal."
+    },
+    {
+     "show": "C=O",
+     "say": "C double bond O",
+     "ipa": "/ˌsiː ˌdʌbl bɒnd ˈəʊ/",
+     "vi": "liên kết đôi giữa C và O",
+     "note": "Carbon dioxide has two of these: O=C=O."
+    },
+    {
+     "show": "N≡N",
+     "say": "N triple bond N",
+     "ipa": "/ˌen ˌtrɪpl bɒnd ˈen/",
+     "vi": "liên kết ba trong phân tử nitrogen",
+     "note": "This very strong bond is why nitrogen gas is so unreactive."
+    }
+   ],
+   "fixes": [
+    [
+     "✗ iron(III) \"iron I I I\" or \"iron three plus chloride\"",
+     "✓ \"iron three chloride\": the numeral is a number, and a name has no 'plus'",
+     "reading Roman numerals as letters"
+    ],
+    [
+     "✗ [Ar] \"bracket A R bracket\"",
+     "✓ \"argon core\", or just \"argon\"",
+     "reading the brackets and letters one by one"
+    ],
+    [
+     "✗ C=O \"C equals O\"",
+     "✓ \"C double bond O\"",
+     "reading the bond lines like = in maths"
+    ],
+    [
+     "✗ covalent \"CO-va-lent\", stressed on the first syllable",
+     "✓ co-VAY-lent /kəʊˈveɪlənt/",
+     "the Vietnamese cộng hoá trị gives no clue to the stress"
+    ]
+   ]
   }
  ]
 }

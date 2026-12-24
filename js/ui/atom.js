@@ -3,6 +3,7 @@
    configuration (data/elements.json), never from a 2, 8, 8, 18 rule. */
 import { BY, CAT, EL, buildOrder, capOf, cfgPretty, ionName, ionShells, nobleLike, subshells, sup } from '../engine/elements.js';
 import { esc, reduced } from './ui.js';
+import { bondPic } from './bondpics.js';
 
 const C = 150, OUT = 140;
 const t0 = performance.now();
@@ -142,7 +143,7 @@ export function picHTML(p) {
     case 'pair2': return p.zs.map(z => { const o = BY(z); return atomSVG(o.sh, { z: o.z, a: o.A, spin: p.spin }); }).join('');
     case 'spot': return spotSVG([p.z]);
     case 'spots': return spotSVG(p.zs);
-    default: return '';
+    default: return bondPic(p);
   }
 }
 export function tileHTML(e) { return `<div class="tile c-${e.cat}"><span class="z">${e.z}</span>${esc(e.s)}</div>`; }

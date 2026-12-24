@@ -1,5 +1,5 @@
 /* Version, seeded random numbers, saved data and state. No DOM here. */
-export const VERSION = 'elements-v2';   /* keep in step with VERSION in sw.js (the tests check) */
+export const VERSION = 'elements-v3';   /* keep in step with VERSION in sw.js (the tests check) */
 export const KEY = 'chem.';             /* every saved key starts with this */
 
 /* ---------- randomness: one seedable source; ?seed=N replays a session ---------- */

@@ -5,7 +5,7 @@ import { srsUpdate } from '../engine/srs.js';
 import { picHTML } from './atom.js';
 import { startRun } from './run.js';
 import { $, esc, onTab, openPage } from './ui.js';
-import { openUses } from './uses.js';
+import { openBody, openUses } from './uses.js';
 import { lessonWordsHTML, loadWords, openSayAloud, openWords, wireSpeak, wordsReady } from './words.js';
 import { makeSheet } from './worksheets.js';
 
@@ -16,7 +16,7 @@ function row(l) {
     `<span class="grow"><span class="t">${esc(l.name)}</span><br><span class="s">${r ? 'Best ' + r.best + ' / 20' : esc(l.idea)}</span></span><span class="chev">›</span></button>`;
 }
 export function paintLearn() {
-  let h = '<p class="small">Three zones to start: the atom, its shells and the table. Each lesson has an idea, a picture and 20 questions in four stages. 18 right means learned.</p>';
+  let h = '<p class="small">Six zones: the atom, its shells, the table, then subshells, ionic bonding and covalent bonding. Each lesson has an idea, a picture and 20 questions in four stages. 18 right means learned.</p>';
   ZONES.forEach((z, i) => {
     const ls = z.lessons.map(id => LESSON[id]), n = ls.filter(l => learned(l.id)).length, chk = S.lessons['check:' + z.id];
     h += `<div class="zone"><h2>${i + 1}. ${esc(z.name)} <span class="small">${esc(z.vi)}</span></h2><div class="card">` + ls.map(row).join('') +
@@ -26,9 +26,10 @@ export function paintLearn() {
   h += '<h2>Words and uses</h2><div class="card">' +
     '<button type="button" class="item" data-open="words"><span class="dot">Aa</span><span class="grow"><span class="t">Words</span><br><span class="s">Chemistry words with IPA and Vietnamese, by lesson</span></span><span class="chev">›</span></button>' +
     '<button type="button" class="item" data-open="say"><span class="dot">▶</span><span class="grow"><span class="t">Saying chemistry aloud</span><br><span class="s">How to read symbols, formulae, ions and equations</span></span><span class="chev">›</span></button>' +
-    '<button type="button" class="item" data-open="uses"><span class="dot">⚙</span><span class="grow"><span class="t">Uses</span><br><span class="s">Six elements in everyday life, with process diagrams to describe</span></span><span class="chev">›</span></button></div>';
+    '<button type="button" class="item" data-open="uses"><span class="dot">⚙</span><span class="grow"><span class="t">Uses</span><br><span class="s">Six elements in everyday life, with process diagrams to describe</span></span><span class="chev">›</span></button>' +
+    '<button type="button" class="item" data-open="body"><span class="dot">♥</span><span class="grow"><span class="t">In the body</span><br><span class="s">Iron carries oxygen; zinc helps carry carbon dioxide</span></span><span class="chev">›</span></button></div>';
   h += '<h2>Printable tables</h2><div class="btnrow"><button type="button" class="btn" data-blank="first20">First 20 to fill in</button><button type="button" class="btn" data-blank="all">Blank table</button></div>';
-  h += '<p class="small" style="margin-top:24px">Coming next: subshells and the filling order, ionic and covalent bonding, formulae, equations and the mole.</p>';
+  h += '<p class="small" style="margin-top:24px">Coming next: formulae, equations and the mole; then inorganic chemistry (hoá học vô cơ) and organic chemistry (hoá học hữu cơ).</p>';
   $('#learnBody').innerHTML = h;
 }
 
@@ -79,7 +80,7 @@ export function init() {
     const l = e.target.closest('[data-lesson]'); if (l) openLesson(l.dataset.lesson);
     const c = e.target.closest('[data-check]'); if (c) runCheck(c.dataset.check);
     const b = e.target.closest('[data-blank]'); if (b) makeSheet('table', b.dataset.blank);
-    const o = e.target.closest('[data-open]'); if (o) ({ words: openWords, say: openSayAloud, uses: openUses })[o.dataset.open]();
+    const o = e.target.closest('[data-open]'); if (o) ({ words: openWords, say: openSayAloud, uses: openUses, body: openBody })[o.dataset.open]();
   });
   wireSpeak($('#lessonBody'));
   $('#lessonBody').addEventListener('click', e => {

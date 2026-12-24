@@ -328,3 +328,12 @@ mark.pv { background: #fff0b3; color: inherit; border-radius: 3px; padding: 0 2p
 @media (prefers-reduced-motion: reduce) { .diagram * { transition: none; } }
 .went .t { font-weight: 600; }
 .went .s { font-size: 13px; color: var(--muted); }
+
+/* ---------- elements-v3: zone 4–6 pictures and In the body ---------- */
+.pic-orb { margin: 4px auto; }
+.orb .core { height: 26px; display: flex; align-items: center; font-weight: 700; font-size: 14px; padding: 0 4px; }
+.pic svg.ordersvg, .qpic svg.ordersvg { width: 220px; height: auto; }
+.pic svg.dcsvg, .qpic svg.dcsvg { width: auto; max-width: 100%; height: 150px; }
+.pic svg.trsvg, .qpic svg.trsvg { width: 100%; max-width: 480px; height: auto; }
+.pic svg.latsvg, .qpic svg.latsvg { width: 160px; height: 160px; }
+.body-note { margin: 8px 0; }

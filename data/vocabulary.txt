@@ -266,3 +266,148 @@
 10. unreacted (adj) /ˌʌnriˈæktɪd/: not yet changed by a reaction; unreacted gases are sent back round | chưa phản ứng
 11. yield (n) /jiːld/: the amount of product made, compared with the most that is possible | hiệu suất phản ứng
 12. urea (n) /juˈriːə/: a white solid fertiliser made from ammonia and carbon dioxide | urea, phân urê
+
+# subshells · Subshells and the filling order · Phân lớp và thứ tự điền electron
+@ sublevels
+1. s subshell (n phr) /ˈes ˌsʌbʃel/: the subshell with one orbital, so it holds up to 2 electrons | phân lớp s
+2. p subshell (n phr) /ˈpiː ˌsʌbʃel/: the subshell with three orbitals, so it holds up to 6 electrons | phân lớp p
+3. d subshell (n phr) /ˈdiː ˌsʌbʃel/: the subshell with five orbitals, so it holds up to 10 electrons | phân lớp d
+4. f subshell (n phr) /ˈef ˌsʌbʃel/: the subshell with seven orbitals, so it holds up to 14 electrons | phân lớp f
+5. capacity (n) /kəˈpæsəti/: the largest number of electrons that a shell, subshell or orbital can hold | số electron tối đa
+6. shell number (n phr) /ˈʃel ˌnʌmbə/: the number n of a shell, counting out from the nucleus; shell n holds up to 2n² electrons | số thứ tự lớp electron
+> So the first four shells hold up to 2, 8, 18 and 32 electrons.
+7. sublevel (n) /ˈsʌbˌlevl/: another word for a subshell, common in American books | phân mức năng lượng, phân lớp
+@ order
+8. filling order (n phr) /ˈfɪlɪŋ ˌɔːdə/: the order in which subshells take electrons, from the lowest energy to the highest | thứ tự điền electron
+9. Aufbau principle (n phr) /ˈaʊfbaʊ ˌprɪnsəpl/: the rule that each electron goes into the lowest-energy subshell that still has space | nguyên lí vững bền, nguyên lí Aufbau
+> Aufbau is German for building up, and the au sounds like ow in cow.
+10. lower in energy (phr) /ˌləʊər ɪn ˈenədʒi/: having less energy, so filled earlier; 4s is lower in energy than 3d | có mức năng lượng thấp hơn
+> When a transition metal forms an ion, its 4s electrons are lost before its 3d electrons.
+11. overlap (v) /ˌəʊvəˈlæp/: to cover part of the same range; the energies of shells 3 and 4 overlap, so 4s fills before 3d | chồng lấn, đan xen nhau
+> As a noun, overlap is stressed on the first syllable.
+12. fill up (phr v) /ˌfɪl ˈʌp/: to become full; the 4s subshell fills up before electrons enter 3d | được điền đầy, bão hoà
+13. noble-gas core (n phr) /ˌnəʊbl ɡæs ˈkɔː/: the inner electrons that match a noble gas, written as its symbol in square brackets, such as [Ne] | lõi khí hiếm, phần cấu hình giống khí hiếm [?]
+14. shorthand configuration (n phr) /ˈʃɔːthænd kənˌfɪɡəˈreɪʃn/: an electron configuration that starts with a noble-gas core, such as [Ne] 3s¹ for sodium | cấu hình electron viết gọn [?]
+@ boxes
+15. orbital box diagram (n phr) /ˌɔːbɪtl ˈbɒks ˌdaɪəɡræm/: a diagram that shows each orbital as a box and each electron as an up or down arrow | sơ đồ ô orbital, cấu hình electron theo ô orbital
+16. Pauli exclusion principle (n phr) /ˌpaʊli ɪkˈskluːʒn ˌprɪnsəpl/: the rule that one orbital holds at most two electrons, and they must have opposite spins | nguyên lí loại trừ Pauli, nguyên lí Pauli
+17. opposite spin (n phr) /ˌɒpəzɪt ˈspɪn/: the spin of the second electron in an orbital, drawn as an arrow pointing the other way | spin ngược chiều
+18. unpaired electron (n phr) /ˌʌnpeəd ɪˈlektrɒn/: an electron that is alone in an orbital | electron độc thân
+19. paired (adj) /peəd/: sharing an orbital with another electron of opposite spin, drawn as ↑↓ | đã ghép đôi, ghép cặp
+20. half-filled (adj) /ˌhɑːf ˈfɪld/: having exactly one electron in every orbital of a subshell, such as 3d⁵ | bán bão hoà
+21. exception (n) /ɪkˈsepʃn/: an atom whose configuration does not follow the usual filling order, such as chromium, [Ar] 3d⁵ 4s¹ | trường hợp ngoại lệ
+> Copper is the other common exception: [Ar] 3d¹⁰ 4s¹.
+
+# ionic · Ions and ionic bonding · Ion và liên kết ion
+@ ioncharge
+1. group number (n phr) /ˈɡruːp ˌnʌmbə/: the number of a column in the periodic table, which tells you the usual charge of a main-group ion | số thứ tự nhóm
+2. oxidation state (n phr) /ˌɒksɪˈdeɪʃn ˌsteɪt/: a number that shows how many electrons an atom has lost or gained, or would have in an ionic picture; iron in Fe³⁺ is +3 | số oxi hoá
+> Also called oxidation number. Write an oxidation state as +3, but the charge on an ion as 3+.
+3. variable oxidation state (n phr) /ˌveəriəbl ˌɒksɪˈdeɪʃn ˌsteɪt/: the ability of an element, usually a transition metal, to form ions with different charges | có nhiều số oxi hoá
+4. iron(II) (n) /ˌaɪən ˈtuː/: iron in the +2 state, as the Fe²⁺ ion, as in iron(II) sulfate | sắt(II)
+> Say iron two; never read the numeral as the letters I I.
+5. iron(III) (n) /ˌaɪən ˈθriː/: iron in the +3 state, as the Fe³⁺ ion, as in rust and iron(III) oxide | sắt(III)
+6. Roman numeral (n phr) /ˌrəʊmən ˈnjuːmərəl/: a number written with letters such as I, II and III, used in a name to show the charge of a metal ion | chữ số La Mã
+@ formulae
+7. ionic formula (n phr) /aɪˌɒnɪk ˈfɔːmjələ/: a formula that shows the ratio of ions in an ionic compound, such as MgCl₂ | công thức hợp chất ion
+> The plural is formulae in most British chemistry books, and formulas in American ones.
+8. polyatomic ion (n phr) /ˌpɒliəˌtɒmɪk ˈaɪən/: an ion made of a group of atoms joined together, such as SO₄²⁻ | ion đa nguyên tử
+> British books also call it a compound ion.
+9. hydroxide (n) /haɪˈdrɒksaɪd/: the ion OH⁻, found in alkalis such as sodium hydroxide | hydroxide, ion hydroxide
+10. nitrate (n) /ˈnaɪtreɪt/: the ion NO₃⁻, found in many fertilisers | nitrate, ion nitrate
+11. sulfate (n) /ˈsʌlfeɪt/: the ion SO₄²⁻, as in copper(II) sulfate | sulfate, ion sulfate
+> The older British spelling is sulphate.
+12. carbonate (n) /ˈkɑːbəneɪt/: the ion CO₃²⁻, as in calcium carbonate | carbonate, ion carbonate
+13. ammonium (n) /əˈməʊniəm/: the ion NH₄⁺, a positive ion that contains no metal | ammonium, ion ammonium
+> Do not confuse ammonium, NH₄⁺, with ammonia, NH₃.
+14. balance the charges (v phr) /ˌbæləns ðə ˈtʃɑːdʒɪz/: to choose the numbers of ions so that the positive and negative charges add up to zero | cân bằng điện tích
+15. subscript (n) /ˈsʌbskrɪpt/: a small number written low after a symbol, showing how many of that atom or ion there are | chỉ số (số viết nhỏ phía dưới)
+> Put brackets round a polyatomic ion before its subscript, as in Ca(OH)₂.
+16. formula unit (n phr) /ˈfɔːmjələ ˌjuːnɪt/: the smallest group of ions that shows the ratio in an ionic compound, such as one Na⁺ and one Cl⁻ in NaCl | đơn vị công thức [?]
+@ lattice
+17. ionic bond (n phr) /aɪˌɒnɪk ˈbɒnd/: the strong electrostatic attraction between oppositely charged ions | liên kết ion
+18. electrostatic attraction (n phr) /ɪˌlektrəʊˌstætɪk əˈtrækʃn/: the pull between a positive charge and a negative charge | lực hút tĩnh điện
+19. oppositely charged (adj phr) /ˌɒpəzɪtli ˈtʃɑːdʒd/: having charges of different signs, one positive and one negative | mang điện tích trái dấu
+20. giant ionic lattice (n phr) /ˌdʒaɪənt aɪˌɒnɪk ˈlætɪs/: a regular three-dimensional arrangement of a huge number of positive and negative ions | mạng tinh thể ion
+21. aqueous solution (n phr) /ˌeɪkwiəs səˈluːʃn/: a solution in which the solvent is water, shown in equations as (aq) | dung dịch (trong nước)
+22. conduct electricity (v phr) /kənˌdʌkt ɪˌlekˈtrɪsəti/: to let an electric current pass through; ionic compounds conduct only when molten or dissolved, because then the ions can move | dẫn điện
+> As a noun, conduct is stressed on the first syllable and means behaviour.
+23. soluble (adj) /ˈsɒljəbl/: able to dissolve in a liquid, usually water | tan được, tan trong nước
+24. insoluble (adj) /ɪnˈsɒljəbl/: not able to dissolve in a liquid, usually water | không tan
+
+# covalent · Covalent bonding · Liên kết cộng hoá trị
+@ sharing
+1. covalent bond (n phr) /kəʊˌveɪlənt ˈbɒnd/: a bond formed when two atoms share a pair of electrons | liên kết cộng hoá trị
+> Stress the second syllable of covalent: co-VAY-lent.
+2. share sth (v) /ʃeə/: to have or use sth together with others; in a covalent bond, two atoms share electrons | góp chung, dùng chung
+3. shared pair (n phr) /ˌʃeəd ˈpeə/: a pair of electrons held between two atoms and belonging to both | cặp electron dùng chung
+4. single bond (n phr) /ˌsɪŋɡl ˈbɒnd/: one shared pair of electrons, drawn as one line, as in H–H | liên kết đơn
+5. double bond (n phr) /ˌdʌbl ˈbɒnd/: two shared pairs of electrons, drawn as two lines, as in O=O | liên kết đôi
+6. triple bond (n phr) /ˌtrɪpl ˈbɒnd/: three shared pairs of electrons, drawn as three lines, as in N≡N | liên kết ba
+7. molecule (n) /ˈmɒlɪkjuːl/: a group of two or more atoms held together by covalent bonds | phân tử
+8. diatomic (adj) /ˌdaɪəˈtɒmɪk/: made of two atoms; hydrogen, oxygen, nitrogen and chlorine form diatomic molecules | gồm hai nguyên tử (phân tử hai nguyên tử)
+@ molecules
+9. bonding pair (n phr) /ˈbɒndɪŋ ˌpeə/: a pair of outer electrons that forms a covalent bond | cặp electron liên kết
+10. lone pair (n phr) /ˌləʊn ˈpeə/: a pair of outer electrons that is not used in bonding | cặp electron không liên kết, cặp electron tự do
+> Ammonia, NH₃, has one lone pair on its nitrogen atom; water has two on its oxygen atom.
+11. central atom (n phr) /ˌsentrəl ˈætəm/: the atom in the middle of a molecule, to which the other atoms are bonded | nguyên tử trung tâm
+12. molecular formula (n phr) /məˌlekjələ ˈfɔːmjələ/: a formula that shows the number of atoms of each element in one molecule, such as CH₄ | công thức phân tử
+13. structural formula (n phr) /ˌstrʌktʃərəl ˈfɔːmjələ/: a drawing of a molecule that shows each covalent bond as a line | công thức cấu tạo
+> Cambridge IGCSE calls a drawing with every bond shown a displayed formula.
+14. methane (n) /ˈmiːθeɪn/: CH₄, the main gas in natural gas; its carbon atom forms four single bonds and has no lone pairs | methane
+> British English says MEE-thane; American English often says METH-ane.
+@ structures
+15. simple molecular (adj phr) /ˌsɪmpl məˈlekjələ/: made of small separate molecules; such substances have low melting and boiling points | có cấu tạo phân tử, mạng tinh thể phân tử
+16. intermolecular forces (n phr) /ˌɪntəməˌlekjələ ˈfɔːsɪz/: weak attractions between separate molecules | lực tương tác giữa các phân tử, tương tác liên phân tử
+> They are much weaker than the covalent bonds inside each molecule, so little energy is needed to separate the molecules.
+17. giant covalent structure (n phr) /ˌdʒaɪənt kəʊˌveɪlənt ˈstrʌktʃə/: a huge network of atoms all joined by covalent bonds | mạng tinh thể nguyên tử, cấu trúc cộng hoá trị khổng lồ
+18. diamond (n) /ˈdaɪəmənd/: a form of carbon in which every atom is bonded to four others, which makes it very hard | kim cương
+19. graphite (n) /ˈɡræfaɪt/: a form of carbon in flat layers of hexagons, where each atom is bonded to three others | than chì, graphite
+20. silicon dioxide (n phr) /ˌsɪlɪkən daɪˈɒksaɪd/: SiO₂, a giant covalent substance that is the main part of sand | silicon dioxide, silica
+21. layer (n) /ˈleɪə/: a flat sheet lying on or under another; the layers in graphite slide over each other easily | lớp
+22. delocalised electron (n phr) /diːˌləʊkəlaɪzd ɪˈlektrɒn/: an electron that is free to move through a structure instead of staying between two atoms | electron tự do, electron không định chỗ [?]
+> American books spell it delocalized. These electrons let graphite and metals conduct electricity.
+23. allotrope (n) /ˈælətrəʊp/: one of two or more forms of the same element in the same state, such as diamond and graphite | dạng thù hình
+24. metallic bond (n phr) /məˌtælɪk ˈbɒnd/: the attraction between positive metal ions and the delocalised electrons around them | liên kết kim loại
+
+# ironbody · Iron in the body · Sắt trong cơ thể
+1. haemoglobin (n) /ˌhiːməˈɡləʊbɪn/: the red protein in red blood cells that contains iron and carries oxygen | hemoglobin, huyết sắc tố
+> American books spell it hemoglobin.
+2. red blood cell (n phr) /ˌred ˈblʌd ˌsel/: a blood cell that carries oxygen from the lungs to the rest of the body | hồng cầu
+> The scientific name is erythrocyte.
+3. myoglobin (n) /ˌmaɪəˈɡləʊbɪn/: a protein that contains iron and holds oxygen inside muscle cells | myoglobin
+4. haem iron (n phr) /ˈhiːm ˌaɪən/: iron held inside a haem group, found in meat, fish and seafood, and absorbed fairly easily | sắt heme
+> American books spell it heme.
+5. non-haem iron (n phr) /ˌnɒn ˈhiːm ˌaɪən/: iron that is not in a haem group, found in plants such as beans and green vegetables, and in fortified foods | sắt không heme
+6. absorb sth (v) /əbˈzɔːb/: to take a substance in; iron is absorbed into the blood through the wall of the gut | hấp thụ
+7. absorption (n) /əbˈzɔːpʃn/: the process of taking a substance into the body or into a cell | sự hấp thụ
+> Notice the spelling change: absorb, but absorption.
+8. small intestine (n phr) /ˌsmɔːl ɪnˈtestɪn/: the long, narrow tube after the stomach, where most food is absorbed | ruột non
+9. transferrin (n) /trænsˈferɪn/: a protein in the blood that carries iron, as Fe³⁺, around the body | transferrin
+10. bone marrow (n phr) /ˈbəʊn ˌmærəʊ/: the soft tissue inside bones where new blood cells are made | tuỷ xương
+11. ferritin (n) /ˈferɪtɪn/: a protein that stores iron, mainly in the liver, spleen and bone marrow | ferritin
+12. store sth (v) /stɔː/: to keep sth so that it can be used later; the body stores spare iron in ferritin | dự trữ
+13. reducing agent (n phr) /rɪˈdjuːsɪŋ ˌeɪdʒənt/: a substance that gives electrons to another; vitamin C acts as a reducing agent and turns Fe³⁺ into Fe²⁺ | chất khử
+> Reduction can mean gaining electrons as well as losing oxygen.
+14. anaemia (n) /əˈniːmiə/: a condition in which the blood has fewer red blood cells or less haemoglobin than normal, so it carries less oxygen | thiếu máu
+> American books spell it anemia.
+15. oxygen-carrying (adj) /ˈɒksɪdʒən ˌkæriɪŋ/: able to carry oxygen; haemoglobin is the oxygen-carrying protein in blood | vận chuyển oxygen, mang oxygen
+
+# zincbody · Zinc in the body · Kẽm trong cơ thể
+1. enzyme (n) /ˈenzaɪm/: a protein that speeds up a chemical reaction in a living thing | enzyme
+2. catalyse sth (v) /ˈkætəlaɪz/: to make a reaction happen faster without being used up | xúc tác
+> American books spell it catalyze.
+3. active site (n phr) /ˌæktɪv ˈsaɪt/: the part of an enzyme where the reacting molecules are held and the reaction happens | trung tâm hoạt động (của enzyme)
+4. carbonic anhydrase (n phr) /kɑːˌbɒnɪk ænˈhaɪdreɪz/: an enzyme with a zinc ion at its active site, which speeds up the reaction of carbon dioxide with water | enzyme carbonic anhydrase
+5. hydrogencarbonate (n) /ˌhaɪdrədʒən ˈkɑːbəneɪt/: the ion HCO₃⁻, the main form in which carbon dioxide is carried in the blood | hydrogencarbonate, ion hydrogencarbonate (bicarbonate)
+> The older name is bicarbonate; baking soda is sodium hydrogencarbonate.
+6. carbon dioxide (n phr) /ˌkɑːbən daɪˈɒksaɪd/: CO₂, a gas made in cells by respiration and breathed out | carbon dioxide, khí CO₂
+7. plasma (n) /ˈplæzmə/: the pale yellow liquid part of blood, in which the blood cells float | huyết tương
+8. exhale (v) /eksˈheɪl/: to breathe out | thở ra
+9. phytate (n) /ˈfaɪteɪt/: a substance in grains, beans, seeds and nuts that binds to zinc and iron in the gut | phytate (muối của acid phytic) [?]
+10. bind to sth (phr v) /ˈbaɪnd tə/: to join tightly to sth; phytate binds to zinc and forms a solid that cannot be absorbed | liên kết với, gắn với
+> The past forms are bound and bound.
+11. trace element (n phr) /ˈtreɪs ˌelɪmənt/: an element that living things need in only very small amounts, such as zinc or iron | nguyên tố vi lượng
+12. essential (adj) /ɪˈsenʃl/: needed by the body, which cannot make it, so it must come from food | thiết yếu
+13. galvanised (adj) /ˈɡælvənaɪzd/: coated with a thin layer of zinc to stop the iron or steel underneath from rusting | mạ kẽm
+> American books spell it galvanized.

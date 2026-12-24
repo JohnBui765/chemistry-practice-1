@@ -1,8 +1,29 @@
 # Elements — notes
 
-Current release: **elements-v2** (`VERSION` in `sw.js` and `js/engine/core.js`; cache `chemistry-practice-1-elements-v2`).
+Current release: **elements-v3** (`VERSION` in `sw.js` and `js/engine/core.js`; cache `chemistry-practice-1-elements-v3`).
 Planned next (not yet approved): zone 4 (subshells and the filling order), zones 5–6 (ionic and covalent bonding, dot-and-cross), Rebuild on the table;
 then formulae, equations and the mole with a formula reader.
+
+## elements-v3: subshells, ionic bonding, covalent bonding, In the body
+Why: the owner approved the next stage (`chemistry-app-assessment/next-stage-assessment.md`): bonding before the organic and inorganic tracks,
+and pages on elements with clear roles in the body, iron and zinc first ("Build release 3").
+**Acceptance list**
+- [x] Zone 4, Subshells and the filling order: s, p, d and f subshells; the filling order (4s before 3d, the diagonal chart,
+      noble-gas core); orbital boxes, Pauli, Hund, unpaired electrons, Cr and Cu exceptions. Configurations come from the data.
+- [x] Zone 5, Ions and ionic bonding: charges from the group and Roman numerals; ionic formulae from 12 cations and 11 anions
+      (compound ions with brackets; pairs that are not simple ionic solids left out); electron transfer, the lattice and its properties.
+- [x] Zone 6, Covalent bonding: shared pairs and bond counts; dot-and-cross molecules (H₂, Cl₂, HCl, O₂, N₂, H₂O, NH₃, CH₄, CO₂);
+      simple molecular, giant covalent, giant ionic and giant metallic structures.
+- [x] New pictures drawn from the data: orbital boxes, the filling-order chart, dot-and-cross (centre atom dots, others crosses),
+      electron transfer in brackets with charges, the sodium chloride lattice.
+- [x] Every new prompt names what it asks about, so a worksheet question reads right without its picture.
+- [x] In the body (Learn): iron (food → stomach → Fe³⁺ to Fe²⁺ → absorption → transferrin → bone marrow → oxygen → recycling, with
+      the loop drawn back) and zinc (carbonic anhydrase carries CO₂ as hydrogencarbonate to the lungs). Each says it explains the
+      chemistry and is not medical advice; no doses. Sources: NIH ODS, OpenStax, LibreTexts. Element cards for Fe and Zn link there.
+- [x] 97 new words in 5 sections (subshells 21, ionic 24, covalent 24, ironbody 15, zincbody 13); Saying aloud adds "Subshells, ions and bonds".
+- [x] `VERSION` elements-v3; `js/engine/lessons-r3.js`, `js/ui/bondpics.js`, `data/body.json` in `SHELL`.
+- [x] Tests: engine 57,634 checks (50 seeded runs of all 18 lessons, the body pages say no doses); browser 142 checks (adds the six
+      new lesson pictures, three new lessons run and saved, In the body, the iron card, every new lesson at 320 px).
 
 ## elements-v2: Words, Saying chemistry aloud and Uses
 Why: the owner asked for vocabulary sections learned from Drill, in their own entry format, and for everyday uses of a handful of

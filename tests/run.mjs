@@ -115,7 +115,7 @@ async function answerRun(p, wrongAt) {
   const p = await page(375, 812);
   await boot(p);
   await p.click('.tab[data-tab="learn"]'); await wait(200);
-  ok(await H(p, () => document.querySelectorAll('[data-lesson]').length) === 9, 'Learn lists 9 lessons');
+  ok(await H(p, () => document.querySelectorAll('[data-lesson]').length) === 18, 'Learn lists 18 lessons');
   if (SHOTS) await p.screenshot({ path: SHOTS + '/4-learn.png' });
   await p.click('[data-lesson="shells"]'); await wait(200);
   if (SHOTS) await p.screenshot({ path: SHOTS + '/5-lesson.png' });
@@ -233,11 +233,11 @@ async function answerRun(p, wrongAt) {
   const p = await page(375, 812);
   await boot(p);
   const secs = await H(p, () => __chem.words());
-  ok(secs.length === 10 && secs.reduce((a, s) => a + s[1], 0) === 213, 'words load: 10 sections, 213 entries');
+  ok(secs.length === 15 && secs.reduce((a, s) => a + s[1], 0) === 310, 'words load: 15 sections, 310 entries');
   ok((await H(p, () => __chem.search('dong vi'))).includes('word:atom:' + (await H(p, () => __chem.search('isotope')))[0].split(':')[2]), 'search "dong vi" finds isotope');
   await p.click('.tab[data-tab="learn"]'); await wait(200);
   await p.click('[data-open="words"]'); await wait(300);
-  ok(await H(p, () => !document.getElementById('pg').hidden && document.querySelectorAll('#pgBody [data-sec]').length === 10), 'Words lists 10 sections');
+  ok(await H(p, () => !document.getElementById('pg').hidden && document.querySelectorAll('#pgBody [data-sec]').length === 15), 'Words lists 15 sections');
   await p.type('#wq', 'dong vi'); await wait(200);
   ok(/isotope \(n\)/.test(await p.$eval('#whits', e => e.textContent)), 'typing "dong vi" shows isotope');
   await p.$eval('#wq', e => { e.value = ''; e.dispatchEvent(new Event('input')); });
@@ -344,6 +344,62 @@ async function answerRun(p, wrongAt) {
   const wide2 = await H(q, () => Array.from(document.querySelectorAll('#pgBody *')).filter(e => e.getBoundingClientRect().right > innerWidth + 1).length);
   ok(!wide2, '320 px words section fits');
   ok(q.errs.length === 0, 'no errors at 320 px pages: ' + q.errs.join(' | '));
+  await q.ctx.close();
+}
+
+/* ---------- 6d. zones 4–6 and In the body (elements-v3) ---------- */
+{
+  const p = await page(375, 812);
+  await boot(p);
+  await p.click('.tab[data-tab="learn"]'); await wait(200);
+  for (const [id, sel] of [['boxes', '.pic .boxes'], ['order', '.pic svg.ordersvg'], ['lattice', '.pic svg.latsvg'], ['molecules', '.pic svg.dcsvg'], ['formulae', '.pic svg.trsvg']]) {
+    await p.evaluate(id => document.querySelector(`[data-lesson="${id}"]`).click(), id); await wait(250);
+    ok(await H(p, sel => !!document.querySelector('#lessonBody ' + sel), sel), id + ' lesson shows its picture');
+    const wide = await H(p, () => Array.from(document.querySelectorAll('#lessonBody *')).filter(e => e.getBoundingClientRect().right > innerWidth + 1).length);
+    ok(!wide, id + ' lesson fits 375 px');
+    await p.click('#lesson [data-close="lesson"]'); await wait(150);
+  }
+  for (const id of ['boxes', 'formulae', 'molecules']) {
+    await p.evaluate(id => document.querySelector(`[data-lesson="${id}"]`).click(), id); await wait(250);
+    await p.click(`[data-go="${id}"]`); await wait(250);
+    const end = await answerRun(p, [6]);
+    ok(end && end.done && end.res.filter(r => r.ok).length === 19, id + ': 19 of 20 and learned');
+    await p.click('#runBack'); await wait(250);
+    await p.click('#lesson [data-close="lesson"]'); await wait(150);
+  }
+  const saved = JSON.parse(await H(p, () => __chem.saved('chem.lessons')) || '{}');
+  ok(saved.boxes && saved.boxes.mastered && saved.formulae && saved.molecules, 'new lessons saved as learned');
+  await p.click('[data-open="body"]'); await wait(300);
+  ok(await H(p, () => document.querySelectorAll('#pgBody [data-use]').length) === 2, 'In the body: 2 pages');
+  await p.click('[data-use="ironbody"]'); await wait(300);
+  ok(/not medical advice/i.test(await p.$eval('#pgBody .body-note', e => e.textContent)), 'iron page says it is not medical advice');
+  ok(await H(p, () => document.querySelectorAll('#pgBody .diagram .dstage').length === 8 && /class="darr back"/.test(document.querySelector('#pgBody .diagram').outerHTML)), 'iron diagram: 8 stages and the recycling loop');
+  await p.click('#dNext'); await wait(200);
+  ok(/Stage 1 of 8/.test(await p.$eval('#dcap', e => e.textContent)), 'iron Next step');
+  if (SHOTS) { await p.$eval('#dwrap', e => e.scrollIntoView()); await wait(200); await p.screenshot({ path: SHOTS + '/16-iron-body.png' }); }
+  const wideB = await H(p, () => Array.from(document.querySelectorAll('#pgBody *')).filter(e => e.getBoundingClientRect().right > innerWidth + 1).length);
+  ok(!wideB, 'iron page fits 375 px');
+  await H(p, () => { __chem.closeViews(); __chem.openUse('zincbody'); }); await wait(300);
+  ok(/HCO₃⁻/.test(await p.$eval('#pgBody', e => e.textContent)), 'zinc page shows the carbonic anhydrase equation');
+  await H(p, () => __chem.closeViews());
+  await p.click('.tab[data-tab="table"]'); await wait(200);
+  await tapCell(p, 26);
+  ok(await H(p, () => !!document.querySelector('#cFacts [data-usepage="ironbody"]') && !!document.querySelector('#cFacts [data-usepage="iron"]')), 'iron card: steel and In your body');
+  await p.click('#cFacts [data-usepage="ironbody"]'); await wait(400);
+  ok(await H(p, () => /haemoglobin/i.test(document.getElementById('pgBody').textContent)), 'In your body opens the iron page');
+  await H(p, () => __chem.closeViews());
+  ok(p.errs.length === 0, 'no errors in zones 4–6 and In the body: ' + p.errs.join(' | '));
+  await p.ctx.close();
+  const q = await page(320, 568);
+  await boot(q);
+  await q.click('.tab[data-tab="learn"]'); await wait(200);
+  for (const id of ['sublevels', 'order', 'boxes', 'ioncharge', 'formulae', 'lattice', 'sharing', 'molecules', 'structures']) {
+    await q.evaluate(id => document.querySelector(`[data-lesson="${id}"]`).click(), id); await wait(200);
+    const wide = await H(q, () => Array.from(document.querySelectorAll('#lessonBody *')).filter(e => e.getBoundingClientRect().right > innerWidth + 1).map(e => e.className.baseVal || e.className || e.tagName).slice(0, 3));
+    ok(!wide.length, '320 px ' + id + ' lesson fits ' + wide.join(','));
+    await q.click('#lesson [data-close="lesson"]'); await wait(120);
+  }
+  ok(q.errs.length === 0, 'no errors at 320 px lessons: ' + q.errs.join(' | '));
   await q.ctx.close();
 }
 

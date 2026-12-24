@@ -59,8 +59,9 @@ eq(neighbours(BY(11)).map(e => e.z).sort((a, b) => a - b), [3, 12, 19], 'sodium 
 eq(neighbours(BY(2)).map(e => e.z).sort((a, b) => a - b), [10], 'helium neighbours');
 
 /* ---------- the lessons: 50 seeded runs of each, every question answerable ---------- */
-eq(LESSONS.length, 9, 'nine lessons');
-eq(ZONES.map(z => z.lessons.length), [3, 3, 3], 'three per zone');
+eq(LESSONS.length, 18, 'eighteen lessons');
+eq(ZONES.map(z => z.lessons.length), [3, 3, 3, 3, 3, 3], 'three per zone');
+eq(ZONES.map(z => z.id), ['atom', 'shells', 'table', 'subshells', 'ionic', 'covalent'], 'six zones in order');
 for (let seed = 1; seed <= 50; seed++) {
   withSeed(seed, () => {
     LESSONS.forEach(l => {
@@ -68,12 +69,12 @@ for (let seed = 1; seed <= 50; seed++) {
       ok(qs.length === 20, l.id + ' has 20 questions');
       qs.forEach((q, i) => {
         const tag = `${l.id} seed ${seed} q${i + 1} "${q.prompt}"`;
-        ok(typeof q.prompt === 'string' && q.prompt.length > 5 && !/undefined|NaN|null/.test(q.prompt), tag + ' prompt');
+        ok(typeof q.prompt === 'string' && q.prompt.length > 5 && !/undefined|\bNaN\b|null/.test(q.prompt), tag + ' prompt');
         if (q.kind === 'num') ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 10000, tag + ' number answer ' + q.answer);
         else {
           ok(Array.isArray(q.choices) && q.choices.length >= 2 && q.choices.includes(q.answer), tag + ' choices hold the answer');
           ok(new Set(q.choices).size === q.choices.length, tag + ' choices are different');
-          ok(q.choices.every(c => typeof c === 'string' && c && !/undefined|NaN/.test(c)), tag + ' choices are text');
+          ok(q.choices.every(c => typeof c === 'string' && c && !/undefined|\bNaN\b/.test(c)), tag + ' choices are text');
         }
       });
     });
@@ -84,8 +85,8 @@ for (let seed = 1; seed <= 50; seed++) {
 const vocab = readFileSync(join(here, '..', 'data', 'vocabulary.txt'), 'utf8');
 const wr = setWords(vocab);
 eq(wr.problems, [], 'every vocabulary line parses');
-eq(SECTIONS.map(s => s.words.length).reduce((a, b) => a + b, 0), 213, 'word count');
-eq(SECTIONS.map(s => s.id), ['atom', 'shells', 'table', 'process', 'water', 'aluminium', 'salt', 'iron', 'cement', 'fertiliser'], 'sections in order');
+eq(SECTIONS.map(s => s.words.length).reduce((a, b) => a + b, 0), 310, 'word count');
+eq(SECTIONS.map(s => s.id), ['atom', 'shells', 'table', 'process', 'water', 'aluminium', 'salt', 'iron', 'cement', 'fertiliser', 'subshells', 'ionic', 'covalent', 'ironbody', 'zincbody'], 'sections in order');
 SECTIONS.forEach(s => {
   ok(s.name && s.vi, s.id + ' has English and Vietnamese names');
   s.words.forEach((w, i) => {
@@ -119,6 +120,19 @@ uses.pages.forEach(p => {
   ok(words >= 150 && words <= 200, p.id + ' model answer ' + words + ' words');
   ok(!!SECTIONS.find(s => s.id === p.vocab), p.id + ' has a word section');
   ok(p.sources.length >= 1 && p.sources.every(s => /^https:\/\//.test(s.url)), p.id + ' sources');
+});
+/* ---------- In the body (elements-v3): iron and zinc, educational, never advice ---------- */
+const body = JSON.parse(readFileSync(join(here, '..', 'data', 'body.json'), 'utf8'));
+eq(body.pages.map(p => p.id), ['ironbody', 'zincbody'], 'body pages');
+body.pages.forEach(p => {
+  ok(/not medical advice/i.test(p.note), p.id + ' says it is not medical advice');
+  const all = JSON.stringify(p);
+  ok(!/\b\d+(\.\d+)?\s?(mg|µg|mcg|milligram|microgram)s?\b/i.test(all) && !/\b(take|should take|supplement dose|daily dose)\b/i.test(all.replace(/taken|takes/gi, '')), p.id + ' gives no doses or advice');
+  ok(p.diagram.stages.length >= 6 && p.diagram.stages.every(s => s.label && s.icon && s.caption), p.id + ' diagram');
+  p.diagram.stages.forEach(s => { if (s.back != null) ok(s.back >= 0 && s.back < p.diagram.stages.length, p.id + ' loop back'); });
+  const w = p.model.trim().split(/\s+/).length; ok(w >= 150 && w <= 200, p.id + ' model ' + w + ' words');
+  ok(!!SECTIONS.find(s => s.id === p.vocab), p.id + ' word section');
+  ok(p.sources.length >= 2 && p.sources.every(s => /^https:\/\//.test(s.url)), p.id + ' sources');
 });
 /* ---------- the service worker: every file of the app is in SHELL, and the versions match ---------- */
 const root = join(here, '..'), sw = readFileSync(join(root, 'sw.js'), 'utf8');

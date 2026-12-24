@@ -6,7 +6,7 @@ import { clearMarks } from './table.js';
 import { $, esc, fmtNum } from './ui.js';
 import { canSpeak, speak } from './voice.js';
 import { wordFor } from '../engine/words.js';
-import { USE_ELS, openUse, pageFor } from './uses.js';
+import { BODY_ELS, USE_ELS, bodyFor, openUse, pageFor } from './uses.js';
 import { loadWords, openWord, wordsReady } from './words.js';
 
 let open = null, openedAt = 0;   /* the tap that opens the card also sends a click a moment later: the scrim ignores it */
@@ -46,7 +46,7 @@ function notes(e) {
 }
 
 export function openCard(e) {
-  if (!wordsReady() && USE_ELS.includes(e.z)) loadWords().then(() => { if (open === e) openCard(e); }, () => {});
+  if (!wordsReady() && (USE_ELS.includes(e.z) || BODY_ELS.includes(e.z))) loadWords().then(() => { if (open === e) openCard(e); }, () => {});
   open = e; openedAt = performance.now();
   $('#cTile').className = 'tile c-' + e.cat;
   $('#cTile').innerHTML = `<span class="z">${e.z}</span>${esc(e.s)}`;
@@ -55,9 +55,10 @@ export function openCard(e) {
   $('#cVi').textContent = 'Tên cũ: ' + e.vi;
   $('#cSay').hidden = !canSpeak();
   showAtom(e);
-  const up = pageFor(e.z);
+  const up = pageFor(e.z), bp = bodyFor(e.z);
   $('#cFacts').innerHTML = `<p class="use">${esc(e.use)}</p>` +
     (up ? `<div class="btnrow"><button type="button" class="btn" data-usepage="${up.id}">Where you meet it: ${esc(up.title.toLowerCase())}</button></div>` : '') +
+    (bp ? `<div class="btnrow"><button type="button" class="btn" data-usepage="${bp.id}">In your body: ${esc(bp.title.replace(/^[^:]+:\s*/, ''))}</button></div>` : '') +
     `<div class="small">Electron configuration</div><div class="cfg" style="text-align:left">${esc(cfgPretty(e.cfg))}</div>` +
     facts(e) + notes(e) +
     `<p class="credit">Data: ${esc(META.source || 'PubChem')}. Names in IPA (British) and the older Vietnamese names were written for this app${e.ipaQ || e.viQ ? '; this one is still to be checked' : ''}.</p>`;

@@ -1,0 +1,209 @@
+{
+ "pages": [
+  {
+   "id": "ironbody",
+   "z": 26,
+   "els": [
+    26
+   ],
+   "title": "Iron: carrying oxygen in your blood",
+   "element": "Iron",
+   "hook": "How the same element that rusts on a bridge carries oxygen to every part of your body.",
+   "note": "This page explains the chemistry. It is not medical advice.",
+   "observe": [
+    {
+     "see": "Blood is bright red, and a drop from a cut finger leaves a red stain.",
+     "why": "Red blood cells are packed with haemoglobin, a protein whose haem groups each hold an iron ion; the colour comes from these groups, and it is brighter when oxygen is attached."
+    },
+    {
+     "see": "Beef is dark red, while chicken breast is pale.",
+     "why": "Red meat has more myoglobin, an iron-containing protein that holds oxygen inside muscle cells."
+    },
+    {
+     "see": "Doctors often look for pale skin and tiredness, and may ask for a blood test to check iron.",
+     "why": "With too little iron, the body makes less haemoglobin, so less oxygen reaches the tissues. These signs have many causes, so only a doctor and a blood test can say what is wrong."
+    }
+   ],
+   "uses": [
+    "Carrying oxygen from the lungs to the tissues, as part of haemoglobin",
+    "Holding oxygen inside muscle cells, as part of myoglobin",
+    "Storing spare iron in ferritin, mainly in the liver, spleen and bone marrow",
+    "Helping cells grow and work normally, and helping to make some hormones"
+   ],
+   "equation": {
+    "text": "Fe³⁺ + e⁻ → Fe²⁺",
+    "say": "F E three plus plus E minus gives F E two plus"
+   },
+   "diagram": {
+    "title": "How iron from food becomes part of red blood cells",
+    "loop": false,
+    "stages": [
+     {
+      "label": "Iron in food",
+      "icon": "plate",
+      "caption": "First, iron is taken in with food: haem iron from meat and fish, and non-haem iron from plants such as beans and green vegetables.",
+      "in": "haem and non-haem iron"
+     },
+     {
+      "label": "Stomach",
+      "icon": "stomach",
+      "caption": "Next, the food is mixed with acid in the stomach, and the iron is released from it.",
+      "in": "+ stomach acid"
+     },
+     {
+      "label": "Reduction",
+      "icon": "drop",
+      "caption": "After that, non-haem iron is reduced from Fe³⁺ to Fe²⁺, a change that is helped by vitamin C.",
+      "in": "+ vitamin C",
+      "cond": "Fe³⁺ → Fe²⁺"
+     },
+     {
+      "label": "Absorption",
+      "icon": "gut",
+      "caption": "The iron is then absorbed through the wall of the small intestine, and some of it is kept in the gut cells as ferritin.",
+      "out": "some iron stored as ferritin"
+     },
+     {
+      "label": "Transport in the blood",
+      "icon": "vessel",
+      "caption": "Next, the iron is changed back to Fe³⁺ and carried round the body in the blood by a protein called transferrin.",
+      "cond": "carried as Fe³⁺"
+     },
+     {
+      "label": "Bone marrow",
+      "icon": "bone",
+      "caption": "In the bone marrow, the iron is built into haemoglobin, and new red blood cells are made.",
+      "out": "new red blood cells"
+     },
+     {
+      "label": "Carrying oxygen",
+      "icon": "rbc",
+      "caption": "Then oxygen is picked up by haemoglobin in the lungs and released in the muscles and other tissues.",
+      "in": "+ oxygen in the lungs",
+      "out": "oxygen to the muscles"
+     },
+     {
+      "label": "Recycling",
+      "icon": "recycle",
+      "caption": "Finally, after about 120 days, old red blood cells are broken down, and their iron is recycled and carried back to the bone marrow.",
+      "back": 4
+     }
+    ]
+   },
+   "task": "The diagram below shows how iron from food is absorbed by the body and used to make red blood cells, which carry oxygen. Summarise the information by selecting and reporting the main features. Write at least 150 words.",
+   "model": "The diagram illustrates how iron from food is taken into the body and used to make red blood cells, which carry oxygen.\n\nOverall, there are eight stages, beginning with the iron in food and ending with the breakdown of old red blood cells, whose iron is recycled.\n\nFirst, iron is eaten in two forms: haem iron, from meat and fish, and non-haem iron, from plants. Next, the food is mixed with acid in the stomach, and the iron is released. After that, non-haem iron is reduced from Fe³⁺ to Fe²⁺, helped by vitamin C. The iron is then absorbed through the wall of the small intestine, and a small amount is stored as ferritin.\n\nOnce it has entered the blood, the iron is carried round the body by a protein called transferrin. In the bone marrow, it is built into haemoglobin, and new red blood cells are produced. These cells pick up oxygen in the lungs and release it in the muscles. Finally, after about 120 days, old cells are broken down, and their iron is returned to the bone marrow for reuse.",
+   "vocab": "ironbody",
+   "sources": [
+    {
+     "name": "NIH Office of Dietary Supplements — Iron: Fact Sheet for Health Professionals",
+     "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/"
+    },
+    {
+     "name": "OpenStax Anatomy and Physiology — 18.3 Erythrocytes",
+     "url": "https://openstax.org/books/anatomy-and-physiology/pages/18-3-erythrocytes"
+    }
+   ]
+  },
+  {
+   "id": "zincbody",
+   "z": 30,
+   "els": [
+    30
+   ],
+   "title": "Zinc: the enzyme metal",
+   "element": "Zinc",
+   "hook": "How a zinc ion inside one of the fastest enzymes known helps your blood carry carbon dioxide to your lungs.",
+   "note": "This page explains the chemistry. It is not medical advice.",
+   "observe": [
+    {
+     "see": "A galvanised bucket or roof sheet has a dull grey coating, sometimes with a pattern like frost.",
+     "why": "The steel is coated with zinc. Zinc is more reactive than iron, so it corrodes first and protects the steel underneath from rusting."
+    },
+    {
+     "see": "In a school lab, breathing out through a straw into limewater turns it cloudy.",
+     "why": "Your breath contains carbon dioxide, and much of it reached your lungs as hydrogencarbonate ions, made with the help of a zinc enzyme."
+    },
+    {
+     "see": "Nutrition tables list zinc in seafood such as oysters, and in meat, seeds, nuts and beans.",
+     "why": "Zinc is an essential trace element. Less of the zinc in seeds, nuts and beans is absorbed, because phytate in these foods binds to it in the gut."
+    }
+   ],
+   "uses": [
+    "Sitting at the active site of hundreds of enzymes, including carbonic anhydrase",
+    "Supporting the immune system and the healing of wounds",
+    "Helping cells make proteins and DNA, and helping the body grow",
+    "Helping the senses of taste and smell work normally"
+   ],
+   "equation": {
+    "text": "CO₂ + H₂O ⇌ H⁺ + HCO₃⁻",
+    "say": "C O two plus aitch two oh is in equilibrium with aitch plus plus aitch C O three minus"
+   },
+   "diagram": {
+    "title": "How zinc helps the blood carry carbon dioxide to the lungs",
+    "loop": false,
+    "stages": [
+     {
+      "label": "Absorption from food",
+      "icon": "gut",
+      "caption": "First, zinc from food is absorbed in the small intestine, but some of it is bound by phytate and passes out of the body.",
+      "in": "zinc in food",
+      "out": "zinc bound to phytate"
+     },
+     {
+      "label": "Zinc in red blood cells",
+      "icon": "rbc",
+      "caption": "Next, the zinc is carried in the blood and built into carbonic anhydrase, an enzyme inside red blood cells."
+     },
+     {
+      "label": "Respiration",
+      "icon": "muscle",
+      "caption": "After that, carbon dioxide is produced by respiration in muscle cells, and it diffuses into the red blood cells.",
+      "in": "carbon dioxide from respiration"
+     },
+     {
+      "label": "Carbonic anhydrase",
+      "icon": "enzyme",
+      "caption": "Inside the red cells, carbon dioxide reacts with water to form H⁺ and HCO₃⁻ ions, and this reaction is speeded up by the enzyme.",
+      "in": "+ water",
+      "cond": "Zn²⁺ at the active site"
+     },
+     {
+      "label": "Transport in the plasma",
+      "icon": "vessel",
+      "caption": "Then most of the hydrogencarbonate ions pass out into the plasma and are carried to the lungs.",
+      "out": "hydrogencarbonate in the plasma"
+     },
+     {
+      "label": "Reaction reversed",
+      "icon": "lungs",
+      "caption": "In the lungs, the reaction is reversed by the same enzyme, so carbon dioxide and water are formed again.",
+      "cond": "HCO₃⁻ + H⁺ → CO₂ + H₂O"
+     },
+     {
+      "label": "Breathing out",
+      "icon": "air",
+      "caption": "Finally, the carbon dioxide diffuses into the air spaces of the lungs and is breathed out.",
+      "out": "carbon dioxide"
+     }
+    ]
+   },
+   "task": "The diagram below shows how zinc, taken in from food, helps the blood to carry carbon dioxide from the muscles to the lungs. Summarise the information by selecting and reporting the main features. Write at least 150 words.",
+   "model": "The diagram shows how zinc from food helps the blood to carry carbon dioxide from the muscles to the lungs, where it is removed from the body.\n\nOverall, the process has seven stages, starting with the absorption of zinc in the gut and ending with carbon dioxide being breathed out.\n\nFirst, zinc from food is absorbed in the small intestine, although some of it is bound by phytate and passes out of the body. Next, the zinc is carried in the blood and built into carbonic anhydrase, an enzyme found in red blood cells. After that, carbon dioxide is produced by respiration in the muscles, and it diffuses into the red cells. There, it reacts with water to form hydrogen ions and hydrogencarbonate ions, and this reaction is speeded up by the zinc ion at the active site of the enzyme.\n\nMost of the hydrogencarbonate is then carried to the lungs in the plasma. In the lungs, the reaction is reversed by the same enzyme, so that carbon dioxide is formed again. Finally, this gas is breathed out.",
+   "vocab": "zincbody",
+   "sources": [
+    {
+     "name": "NIH Office of Dietary Supplements — Zinc: Fact Sheet for Health Professionals",
+     "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/"
+    },
+    {
+     "name": "OpenStax Biology 2e — 39.4 Transport of Gases in Human Bodily Fluids",
+     "url": "https://openstax.org/books/biology/pages/39-4-transport-of-gases-in-human-bodily-fluids"
+    },
+    {
+     "name": "Chemistry LibreTexts (Bertini et al., Bioinorganic Chemistry) — 2.1 About Carbonic Anhydrase",
+     "url": "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Book3A_Bioinorganic_Chemistry_(Bertini_et_al.)/02:_The_Reaction_Pathways_of_Zinc_Enzymes_and_Related_Biological_Catalysts/2.01:_About_Carbonic_Anhydrase"
+    }
+   ]
+  }
+ ]
+}

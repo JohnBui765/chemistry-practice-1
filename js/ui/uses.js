@@ -5,10 +5,14 @@ import { S, save } from '../engine/core.js';
 import { sectionOf } from '../engine/words.js';
 import { esc, pushView, toast } from './ui.js';
 import { canSpeak, speak } from './voice.js';
-import { USES, entriesHTML, practiseSection, whenWords, wireSpeak } from './words.js';
+import { BODY, USES, entriesHTML, practiseSection, whenWords, wireSpeak } from './words.js';
 
 export const USE_ELS = [17, 13, 11, 26, 20, 7, 53];
 export const pageFor = z => (USES ? USES.pages.find(p => p.els.includes(z)) : null);
+export const BODY_ELS = [26, 30];
+export const bodyFor = z => (BODY ? BODY.pages.find(p => p.els.includes(z)) : null);
+/* a Uses page or an In the body page, by id */
+const pageById = id => (USES && USES.pages.find(p => p.id === id)) || (BODY && BODY.pages.find(p => p.id === id)) || null;
 
 /* ---------- icons: a few strokes each, in a 32-unit box ---------- */
 const I = {
@@ -43,7 +47,18 @@ const I = {
   cool: 'M16 3v26M5 9l22 14M27 9 5 23M12 5l4 3 4-3M12 27l4-3 4 3',
   building: 'M7 28V6h18v22M4 28h24M11 10h3M18 10h3M11 15h3M18 15h3M11 20h3M18 20h3',
   reactor: 'M10 4h12v4H10zM8 8h16v20H8zM12 14h8M12 19h8M12 24h8',
-  recycle: 'M9 12 14 5l4 6M21 6l3 7-7 1M24 19l-4 7-5-5M11 26H6l3-7'
+  recycle: 'M9 12 14 5l4 6M21 6l3 7-7 1M24 19l-4 7-5-5M11 26H6l3-7',
+  /* In the body (elements-v3) */
+  plate: 'M16 9a8 8 0 1 0 0.01 0M16 4a13 13 0 1 0 0.01 0M3 6v8M6 6v8M3 10h3',
+  stomach: 'M12 4v6c0 3-6 4-6 11a7 7 0 0 0 14 0c0-3 3-4 6-4M20 17c2 0 4-1 4-4',
+  gut: 'M6 8h20a3 3 0 0 1 0 6H8a3 3 0 0 0 0 6h18a3 3 0 0 1 0 6H6',
+  vessel: 'M3 11h26M3 21h26M8 16a2 2 0 1 0 0.01 0M16 16a2 2 0 1 0 0.01 0M24 16a2 2 0 1 0 0.01 0',
+  bone: 'M9 9a3 3 0 1 1 4-1l7 7a3 3 0 1 1 1 4 3 3 0 1 1-4 1l-7-7a3 3 0 1 1-1-4z',
+  rbc: 'M16 7c7 0 12 4 12 9s-5 9-12 9S4 21 4 16s5-9 12-9zM12 16c0-2 2-3 4-3s4 1 4 3-2 3-4 3-4-1-4-3z',
+  lungs: 'M16 4v11M16 12l-4 3M16 12l4 3M11 9c-4 2-7 8-7 14 0 3 4 4 7 2l1-14M21 9c4 2 7 8 7 14 0 3-4 4-7 2l-1-14',
+  muscle: 'M5 22c2-8 6-12 11-12 4 0 6 3 5 6l7 2M5 22c5 2 12 2 18-1M14 10l-2-5h-3',
+  store: 'M5 12h22v14H5zM9 12V7h14v5M5 18h22',
+  enzyme: 'M5 16a11 11 0 1 0 22 0 11 11 0 1 0-22 0M21 9l-5 7 5 7M13 16a2 2 0 1 0 0.01 0'
 };
 const icon = (k, x, y, s) => `<g transform="translate(${x} ${y}) scale(${s / 32})"><path d="${I[k] || 'M16 6a10 10 0 1 0 0.01 0'}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>`;
 /* break a label into lines of about n characters */
@@ -82,7 +97,8 @@ export function diagramSVG(d, cols, lit) {
       extra.slice(0, 5).map(([c, l], k) => `<text x="${x + W / 2}" y="${y + 62 + lab.length * 15 + k * 13}" text-anchor="middle" class="${c}">${esc(l)}</text>`).join('') + '</g>';
   });
   /* a stage that feeds back (the Haber process sends unreacted gas back to the reactor) */
-  const back = d.stages.findIndex(s => s.icon === 'recycle'), to = d.stages.findIndex(s => s.icon === 'reactor');
+  let back = d.stages.findIndex(s => s.back != null), to = back > -1 ? d.stages[back].back : -1;
+  if (back < 0) { back = d.stages.findIndex(s => s.icon === 'recycle'); to = d.stages.findIndex(s => s.icon === 'reactor'); }
   if (back > -1 && to > -1 && to < back) {
     const [x1, y1] = pos(back), [x2, y2] = pos(to);
     arrows += `<path d="M${x1 + W / 2} ${y1} C ${x1 + W / 2} ${y1 - GY}, ${x2 + W / 2} ${y2 + H + GY}, ${x2 + W / 2} ${y2 + H + 6}" class="darr back" marker-end="url(#dh)"/>`;
@@ -100,16 +116,25 @@ export function openUses() {
   });
 }
 
-/* ---------- one Uses page ---------- */
+/* ---------- the In the body shelf: elements with clear, well-established roles ---------- */
+export function openBody() {
+  whenWords(() => {
+    const h = `<h1 style="margin-top:12px">In the body</h1><p class="small">How a few elements work inside the human body, each with a process diagram to describe. These pages explain the chemistry. They are not medical advice.</p><div class="card">` +
+      BODY.pages.map((p, i) => `<button type="button" class="item" data-use="${p.id}"><span class="dot">${i + 1}</span><span class="grow"><span class="t">${esc(p.title)}</span><br><span class="s">${esc(p.element)} · ${p.diagram.stages.length} stages${S.drafts[p.id] ? ' · draft saved' : ''}</span></span><span class="chev">›</span></button>`).join('') + '</div>';
+    pushView('In the body', h, body => body.addEventListener('click', e => { const u = e.target.closest('[data-use]'); if (u) openUse(u.dataset.use); }));
+  });
+}
+
+/* ---------- one Uses page (or In the body page) ---------- */
 export function openUse(id) {
   whenWords(() => {
-    const p = USES.pages.find(x => x.id === id); if (!p) return;
+    const p = pageById(id); if (!p) return;
     const sec = sectionOf(p.vocab);
     let lit = null;
     const say = canSpeak() ? `<button type="button" class="btn quiet" data-say="1">▶ Hear it</button>` : '';
-    const h = `<h1 style="margin-top:12px">${esc(p.title)}</h1><p class="lede">${esc(p.hook)}</p>` +
+    const h = `<h1 style="margin-top:12px">${esc(p.title)}</h1>${p.note ? `<div class="note body-note">${esc(p.note)}</div>` : ''}<p class="lede">${esc(p.hook)}</p>` +
       `<h2>What you can see at home</h2><div class="card">${p.observe.map(o => `<div class="item obs"><span class="grow"><span class="t">${esc(o.see)}</span><br><span class="s">${esc(o.why)}</span></span></div>`).join('')}</div>` +
-      `<h2>Uses of ${esc(p.element.toLowerCase())}</h2><ul class="points">${p.uses.map(u => `<li>${esc(u)}</li>`).join('')}</ul>` +
+      `<h2>${p.note ? 'What ' + esc(p.element.toLowerCase()) + ' does in the body' : 'Uses of ' + esc(p.element.toLowerCase())}</h2><ul class="points">${p.uses.map(u => `<li>${esc(u)}</li>`).join('')}</ul>` +
       `<h2>The equation</h2><div class="eqn"><p class="eq">${esc(p.equation.text)}</p><p class="small">“${esc(p.equation.say)}”</p>${say}</div>` +
       `<h2>${esc(p.diagram.title)}</h2><div class="dwrap" id="dwrap">${diagramSVG(p.diagram, colsNow(), null)}</div>` +
       `<p class="dcap" id="dcap" aria-live="polite">Tap Next step to go through the process one stage at a time.</p>` +
@@ -159,7 +184,7 @@ const CHECKS = [
 export const countWords = t => (String(t).trim().match(/[A-Za-zÀ-ỹ0-9][A-Za-zÀ-ỹ0-9'’-]*/g) || []).length;
 let timer = 0;
 export function openWrite(id) {
-  const p = USES.pages.find(x => x.id === id), d = S.drafts[id] || { text: '', ticks: {} };
+  const p = pageById(id), d = S.drafts[id] || { text: '', ticks: {} };
   const h = `<h1 style="margin-top:12px">Write about it</h1><p class="lede">${esc(p.task)}</p>` +
     `<div class="dwrap">${diagramSVG(p.diagram, colsNow(), null)}</div>` +
     `<div class="wbar"><span id="wCount" class="tab-num">0 words</span><span class="grow"></span><span id="wClock" class="tab-num">20:00</span><button type="button" class="btn quiet" id="wTime">Start 20 minutes</button></div>` +
