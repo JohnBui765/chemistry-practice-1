@@ -2,14 +2,18 @@
    "All 118" shows the whole table; "First 20" shows hydrogen to calcium large, the part the first lessons use.
    Tapping a cell opens its card, unless the cell is too small to hit safely: then the table zooms in there first. */
 import { CATS, EL } from '../engine/elements.js';
-import { $, $$, esc, reduced } from './ui.js';
+import { $, $$, esc, reduced, toast } from './ui.js';
+import { EUSE, loadWords } from './words.js';
 
 const U = { all: 40, 20: 64 }, GAP = 3, PAD = 16;
 let span = 'all', family = null, view = { x: 0, y: 0, k: 1 }, size = { w: 0, h: 0 };
+let byUse = false;             /* elements-v6: colour each cell by the template of its most common use */
 let handler = null;            /* practice mode: a function(element) that takes over taps */
 let onOpen = null;             /* the card opener (card.js) */
 export const setOpener = fn => { onOpen = fn; };
 export const tableSpan = () => span;
+export const tableByUse = () => byUse;
+const tOf = z => (EUSE ? EUSE.el[z - 1].t : '');
 
 /* where a cell goes, in grid units */
 function place(e) {
@@ -35,7 +39,7 @@ export function render() {
   }
   EL.filter(shown).forEach(e => {
     const p = place(e);
-    h += `<button type="button" class="cell c-${e.cat}${big ? ' big' : ''}" data-z="${e.z}" style="left:${left + (p.x - 1) * (u + GAP)}px;top:${top + (p.y - 1) * (u + GAP)}px;width:${u}px;height:${u}px"` +
+    h += `<button type="button" class="cell ${byUse && EUSE ? 'u-' + tOf(e.z) : 'c-' + e.cat}${big ? ' big' : ''}" data-z="${e.z}" style="left:${left + (p.x - 1) * (u + GAP)}px;top:${top + (p.y - 1) * (u + GAP)}px;width:${u}px;height:${u}px"` +
       ` aria-label="${esc(e.n)}, ${e.z}"><span class="z">${e.z}</span><span class="sy">${esc(e.s)}</span><span class="nm">${esc(e.n)}</span></button>`;
   });
   g.innerHTML = h;
@@ -50,15 +54,21 @@ export function setSpan(s) {
 
 /* ---------- family chips ---------- */
 function chips() {
-  $('#chips').innerHTML = `<button type="button" class="chip" data-fam="" aria-pressed="true">All</button>` +
-    CATS.map(([id, en]) => `<button type="button" class="chip" data-fam="${id}" aria-pressed="false"><i class="c-${id}"></i>${esc(en)}</button>`).join('');
+  const toggle = `<button type="button" class="chip usechip" data-byuse="${byUse ? 0 : 1}" aria-pressed="${byUse}">${byUse ? 'Colour by family' : 'Colour by use'}</button>`;
+  $('#chips').innerHTML = toggle + `<button type="button" class="chip" data-fam="" aria-pressed="true">All</button>` +
+    (byUse && EUSE ? Object.entries(EUSE.meta.templates).map(([id, en]) => `<button type="button" class="chip" data-fam="${id}" aria-pressed="false"><i class="u-${id}"></i>${esc(en)}</button>`).join('')
+      : CATS.map(([id, en]) => `<button type="button" class="chip" data-fam="${id}" aria-pressed="false"><i class="c-${id}"></i>${esc(en)}</button>`).join(''));
+}
+export function setByUse(on) {
+  const go = () => { byUse = !!on; family = null; chips(); render(); };
+  if (on && !EUSE) { toast('Loading the uses…'); loadWords().then(go, () => toast('The uses couldn’t load. Open Elements once while online.')); } else go();
 }
 export function setFamily(f) {
   family = f || null;
   $$('#chips .chip').forEach(c => c.setAttribute('aria-pressed', String((c.dataset.fam || null) === family)));
   applyFamily();
 }
-function applyFamily() { $$('#grid .cell').forEach(c => { const e = EL[c.dataset.z - 1]; c.classList.toggle('dim', !!family && e.cat !== family); }); }
+function applyFamily() { $$('#grid .cell').forEach(c => { const e = EL[c.dataset.z - 1]; c.classList.toggle('dim', !!family && (byUse ? tOf(e.z) : e.cat) !== family); }); }
 export const cellOf = z => document.querySelector(`#grid .cell[data-z="${z}"]`);
 export function mark(z, cls, on) { const c = cellOf(z); if (c) c.classList.toggle(cls, on !== false); }
 export function clearMarks() { $$('#grid .cell').forEach(c => c.classList.remove('pick', 'hl', 'ok', 'bad', 'found')); }
@@ -172,7 +182,7 @@ function snapLeft() {
 
 export function init() {
   chips();
-  $('#chips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) setFamily(c.dataset.fam); });
+  $('#chips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (!c) return; if (c.dataset.byuse != null) setByUse(c.dataset.byuse === '1'); else setFamily(c.dataset.fam); });
   $$('[data-span]').forEach(b => b.addEventListener('click', () => setSpan(b.dataset.span)));
   $('#zIn').addEventListener('click', () => { const b = stageBox(); zoomAt(view.k * 1.6, b.w / 2, b.h / 2, true); });
   $('#zOut').addEventListener('click', () => { const b = stageBox(); zoomAt(view.k / 1.6, b.w / 2, b.h / 2, true); });

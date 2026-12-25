@@ -239,11 +239,11 @@ async function answerRun(p, wrongAt) {
   const p = await page(375, 812);
   await boot(p);
   const secs = await H(p, () => __chem.words());
-  ok(secs.length === 26 && secs.reduce((a, s) => a + s[1], 0) === 482, 'words load: 26 sections, 482 entries');
+  ok(secs.length === 31 && secs.reduce((a, s) => a + s[1], 0) === 580, 'words load: 31 sections, 580 entries');
   ok((await H(p, () => __chem.search('dong vi'))).includes('word:atom:' + (await H(p, () => __chem.search('isotope')))[0].split(':')[2]), 'search "dong vi" finds isotope');
   await p.click('.tab[data-tab="learn"]'); await wait(200);
   await p.click('[data-open="words"]'); await wait(300);
-  ok(await H(p, () => !document.getElementById('pg').hidden && document.querySelectorAll('#pgBody [data-sec]').length === 26), 'Words lists 26 sections');
+  ok(await H(p, () => !document.getElementById('pg').hidden && document.querySelectorAll('#pgBody [data-sec]').length === 31), 'Words lists 31 sections');
   await p.type('#wq', 'dong vi'); await wait(200);
   ok(/isotope \(n\)/.test(await p.$eval('#whits', e => e.textContent)), 'typing "dong vi" shows isotope');
   await p.$eval('#wq', e => { e.value = ''; e.dispatchEvent(new Event('input')); });
@@ -492,7 +492,7 @@ async function answerRun(p, wrongAt) {
 {
   const p = await page(375, 812);
   await boot(p);
-  ok((await H(p, () => __chem.scenes())).length === 9, 'nine scenes');
+  ok((await H(p, () => __chem.scenes())).length === 14, 'fourteen scenes');
   /* each body page has its scene; drive it to a state and read it back */
   const drive = { ironbody: [{ p: 100, co: 0 }, s => s.o2 === 4], zincbody: [{ enzyme: true, converted: 2 }, s => s.converted === 2], nakb: [{ pumps: 2, fire: 1 }, s => s.naOut === 6 && s.kIn === 4 && s.fired === 1],
     calcium: [{ t: 0.55 }, s => s.contracted === true], iodine: [{ sites: [1, 1, 1, 0] }, s => s.name === 'T3' && s.count === 3], fluoride: [{ fluoride: true, attacks: 2 }, s => s.fluoride && s.attacks === 2] };
@@ -572,6 +572,89 @@ async function answerRun(p, wrongAt) {
   await q.ctx.close();
 }
 
+/* ---------- 6g. every element at work (elements-v6): the use panel on every card, five live templates, the table by use ---------- */
+{
+  const p = await page(375, 812);
+  await boot(p);
+  await H(p, () => __chem.words()); await wait(300);
+  /* every card has the panel with sources */
+  const bad = await H(p, () => { const out = []; for (let z = 1; z <= 118; z++) { __chem.openCard(z); const q = document.querySelector('#cFacts .upanel'); if (!q || !q.querySelector('.usrc a') || !q.querySelector('.ubig').textContent.trim()) out.push(z); } return out; });
+  ok(bad.length === 0, 'all 118 cards show the Most common use panel with sources ' + bad.join(','));
+  const card = z => H(p, z => { __chem.openCard(z); const q = document.querySelector('#cFacts .upanel'); return { big: q.querySelector('.ubig').textContent, lab: q.querySelector('.ulab').textContent, share: !!q.querySelector('.ushare'), one: /One source/.test(q.textContent), dis: /Sources disagree/.test(q.textContent), un: /Not ranked/.test(q.textContent), act: !!q.querySelector('[data-action]'), txt: q.textContent }; }, z);
+  const ar = await card(18); ok(/shielding gas for welding/.test(ar.big), 'argon leads with welding');
+  const co = await card(27); ok(/battery/i.test(co.big) && /Also: .*blue/.test(co.txt), 'cobalt leads with batteries, keeps the old line as Also');
+  const fe = await card(26); ok(/steel/i.test(fe.big) && fe.share && fe.act, 'iron: steel, share bar, In action');
+  ok(await H(p, () => !!document.querySelector('#cFacts [data-usepage="ironbody"]')), 'iron card still links In your body');
+  const ne = await card(10); ok(/chips/.test(ne.big) && ne.dis, 'neon: chip lasers, sources disagree');
+  const y = await card(39); ok(y.un && /not rank/.test(y.big), 'yttrium not ranked');
+  const rn = await card(86); ok(rn.lab === 'A hazard, not a use' && /Why it matters/.test(rn.txt), 'radon: a hazard, not a use');
+  const og = await card(118); ok(/^None outside research/.test(og.big) && /half-life of about 0.7 milliseconds/.test(og.txt) && og.act, 'oganesson: research only, half-life, a scene');
+  const be = await card(4); ok(be.one, 'beryllium marked one source');
+  const nd = await card(60); ok(nd.share && !nd.act && /2008/.test(nd.txt), 'neodymium: 2008 share, scene to come');
+  if (SHOTS) { await H(p, () => { __chem.openCard(26); document.querySelector('#cFacts .upanel').scrollIntoView(); }); await wait(300); await p.screenshot({ path: SHOTS + '/r6-card-iron.png' }); }
+  if (SHOTS) { await H(p, () => { __chem.openCard(10); document.querySelector('#cFacts .upanel').scrollIntoView(); }); await wait(300); await p.screenshot({ path: SHOTS + '/r6-card-neon.png' }); }
+  await H(p, () => document.getElementById('cClose').click()); await wait(200);
+  /* the five live templates, each driven to a state */
+  const drive = [
+    [7, 'flow', { lit: 2 }, s => s.lit === 2 && s.stages >= 3],
+    [26, 'alloy', { pct: 1, push: 1 }, s => s.foreign >= 1 && s.pinned],
+    [26, 'alloy', { pct: 0, push: 1 }, s => s.slid],
+    [82, 'battery', { mode: 'use', t: 0.5 }, s => s.lit && s.level === 0.5],
+    [3, 'battery', { mode: 'charge', t: 1 }, s => s.level === 1 && !s.lit],
+    [78, 'catalyst', { catalyst: true, converted: 2 }, s => s.converted === 2],
+    [118, 'made', { formed: 1, halves: 2 }, s => s.formed && s.left === 4],
+    [86, 'made', { formed: 1 }, s => s.formed],
+  ];
+  for (const [z, name, set, test] of drive) {
+    await H(p, z => { __chem.closeViews(); __chem.openInAction(z); }, z); await wait(400);
+    ok(await H(p, n => !!document.querySelector(`#pgBody .scene[data-scene="${n}"][data-on] svg`), name), z + ' ' + name + ' scene drawn');
+    const st = await H(p, s => __chem.sceneSet(s, '#pgBody .scene'), set);
+    ok(st && test(st), z + ' ' + name + ' state ' + JSON.stringify(st));
+    if (SHOTS && [7, 82, 78, 118].includes(z)) { await p.$eval('#pgBody .scene', e => e.scrollIntoView({ block: 'center' })); await wait(300); await p.screenshot({ path: SHOTS + `/r6-${name}-${z}.png` }); }
+  }
+  /* the alloy push from the buttons: with 1% carbon the layers stay pinned */
+  await H(p, () => { __chem.closeViews(); __chem.openInAction(26); }); await wait(300);
+  await H(p, () => { const r = document.querySelector('#pgBody .sc-pct'); r.value = 1; r.dispatchEvent(new Event('input')); });
+  await p.click('#pgBody .sc-push'); await wait(900);
+  ok((await H(p, () => __chem.sceneState('#pgBody .scene'))).pinned === true, 'alloy: push with carbon added, layers pinned');
+  if (SHOTS) { await p.$eval('#pgBody .scene', e => e.scrollIntoView({ block: 'center' })); await wait(200); await p.screenshot({ path: SHOTS + '/r6-alloy-26.png' }); }
+  /* every live element opens a working scene */
+  const dead = await H(p, async () => { const out = []; const els = []; for (let z = 1; z <= 118; z++) { const u = __chem.elemUse(z); if (u && 'ACDIM'.includes(u.t)) els.push(z); }
+    for (const z of els) { __chem.closeViews(); __chem.openInAction(z); await new Promise(r => setTimeout(r, 60)); const s = __chem.sceneState('#pgBody .scene'); if (!s || s.missing || s.z !== z) out.push(z); } return [els.length, out]; });
+  ok(dead[0] === 70 && dead[1].length === 0, '70 live elements each open their scene ' + dead[1].join(','));
+  /* the shelf and the table by use */
+  await H(p, () => __chem.closeViews()); await p.click('.tab[data-tab="learn"]'); await wait(200);
+  await p.click('[data-open="atwork"]'); await wait(300);
+  ok(await H(p, () => document.querySelectorAll('#pgBody [data-action]').length) === 70, 'At work shelf lists 70 elements');
+  if (SHOTS) { await p.screenshot({ path: SHOTS + '/r6-shelf.png' }); }
+  await p.click('#pgBody [data-byuse]'); await wait(500);
+  ok(await H(p, () => __chem.byUseOn() && document.querySelectorAll('#grid .cell.u-M').length === 26 && document.querySelectorAll('#grid .cell.u-I').length === 20), 'table coloured by use');
+  await H(p, () => document.querySelector('#chips [data-fam="M"]').click()); await wait(200);
+  ok(await H(p, () => document.querySelectorAll('#grid .cell:not(.dim)').length) === 26, 'Made, not mined chip picks 26');
+  if (SHOTS) { await p.screenshot({ path: SHOTS + '/r6-table-by-use.png' }); }
+  await H(p, () => document.querySelector('#chips [data-byuse="0"]').click()); await wait(200);
+  ok(await H(p, () => !__chem.byUseOn() && document.querySelectorAll('#grid .cell.c-noble').length > 0), 'back to colour by family');
+  ok(p.errs.length === 0, 'no errors in Every element at work: ' + p.errs.join(' | '));
+  await p.ctx.close();
+  /* 320 px and Reduce Motion */
+  const q = await page(320, 640, { reducedMotion: true });
+  await boot(q);
+  await H(q, () => __chem.words()); await wait(300);
+  for (const z of [7, 26, 82, 78, 118, 86]) {
+    await H(q, z => { __chem.closeViews(); __chem.openInAction(z); }, z); await wait(300);
+    const wide = await H(q, () => Array.from(document.querySelectorAll('#pgBody .scene *')).filter(e => e.getBoundingClientRect().right > innerWidth + 1).map(e => (e.className && e.className.baseVal) || e.textContent.slice(0, 30) || e.tagName).slice(0, 3));
+    ok(!wide.length, '320 px scene for ' + z + ' fits ' + wide.join(','));
+    const small = await H(q, () => Array.from(document.querySelectorAll('#pgBody .scene button')).filter(b => b.offsetParent && b.getBoundingClientRect().height < 44).length);
+    ok(small === 0, '320 px scene for ' + z + ': buttons 44 px');
+  }
+  const wideCard = await H(q, () => { __chem.closeViews(); const out = []; for (const z of [1, 10, 26, 47, 79, 86, 118]) { __chem.openCard(z); document.querySelectorAll('#cFacts .upanel *').forEach(e => { if (e.getBoundingClientRect().right > innerWidth + 1) out.push(z); }); } return [...new Set(out)]; });
+  ok(!wideCard.length, '320 px: use panels fit ' + wideCard.join(','));
+  await H(q, () => { document.getElementById('cClose').click(); __chem.openInAction(7); }); await wait(300);
+  await q.click('#pgBody .sc-play'); await wait(150);
+  ok((await H(q, () => __chem.sceneState('#pgBody .scene'))).lit === 1, 'Reduce Motion: Play goes one stage on');
+  ok(q.errs.length === 0, 'no errors at 320 px uses: ' + q.errs.join(' | '));
+  await q.ctx.close();
+}
 /* ---------- 6. offline: the worker caches every file under its own prefix and leaves other apps alone ---------- */
 {
   const p = await page(375, 812);

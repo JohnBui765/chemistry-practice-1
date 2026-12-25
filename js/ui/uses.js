@@ -73,7 +73,22 @@ const I = {
   kettle: 'M7 13h16l2 13H5zM10 13a6 6 0 0 1 12 0M25 16l4-3M13 6h6',
   soap: 'M5 14h22v10a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3zM10 10a2 2 0 1 0 0.01 0M17 7a3 3 0 1 0 0.01 0M23 10a1.5 1.5 0 1 0 0.01 0',
   tube: 'M12 3h8M13 3v20a3 3 0 0 0 6 0V3M13 15h6',
-  person: 'M16 9a4 4 0 1 0 0.01 0M8 28c0-7 4-11 8-11s8 4 8 11'
+  person: 'M16 9a4 4 0 1 0 0.01 0M8 28c0-7 4-11 8-11s8 4 8 11',
+  factory: 'M3 28V14l7 4v-4l7 4v-4l7 4V6h5v22zM3 28h26M8 23h3M15 23h3',
+  tank: 'M7 8h18v18H7zM7 8a9 3 0 0 0 18 0M7 26a9 3 0 0 0 18 0',
+  pipe: 'M3 12h18a6 6 0 0 1 6 6v10M3 20h14a2 2 0 0 1 2 2v6',
+  car: 'M4 21v-5l3-6h16l4 6v5zM4 21h24M9 24a2 2 0 1 0 0.01 0M23 24a2 2 0 1 0 0.01 0M8 15h16',
+  glass: 'M9 4h14l-2 22H11zM10 12h12',
+  bottle: 'M13 3h6v5l3 4v16H10V12l3-4zM10 18h12',
+  rock: 'M4 24l4-10 7-5 8 3 5 9-3 5H7z',
+  tooth: 'M9 5c-4 0-5 4-4 8l2 13c1 3 4 3 5 0l2-7 2 7c1 3 4 3 5 0l2-13c1-4 0-8-4-8-2 0-3 1-4 1s-2-1-4-1z',
+  pill: 'M6 20 18 8a5 5 0 0 1 7 7L13 27a5 5 0 0 1-7-7zM12 14l7 7',
+  battery: 'M6 9h18v16H6zM11 5h8v4M11 15h8M15 11v8M11 21h8',
+  chip: 'M9 9h14v14H9zM12 4v5M16 4v5M20 4v5M12 23v5M16 23v5M20 23v5M4 12h5M4 16h5M4 20h5M23 12h5M23 16h5M23 20h5',
+  wire: 'M3 22c5 0 5-12 10-12s5 12 10 12 5-6 6-6',
+  lamp: 'M16 4a8 8 0 0 0-5 14v4h10v-4a8 8 0 0 0-5-14zM12 26h8',
+  shield: 'M16 4l11 4v7c0 7-5 11-11 13C10 26 5 22 5 15V8z',
+  ship: 'M4 20h24l-4 7H8zM8 20v-6h14v6M14 14V7h4v7'
 };
 const icon = (k, x, y, s) => `<g transform="translate(${x} ${y}) scale(${s / 32})"><path d="${I[k] || 'M16 6a10 10 0 1 0 0.01 0'}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>`;
 /* break a label into lines of about n characters */
@@ -135,7 +150,7 @@ export function diagramSVG(d, cols, lit) {
     const [a, b, c, e] = legs[lit];
     arrows += [0, 1, 2].map(k => reduced()
       ? `<circle cx="${a + (c - a) * (k + 1) / 4}" cy="${b + (e - b) * (k + 1) / 4}" r="4" class="dtok"/>`
-      : `<circle r="4" class="dtok"><animateMotion dur="1.5s" begin="${(k * 0.5).toFixed(1)}s" repeatCount="indefinite" path="M${a} ${b}L${c} ${e}"/></circle>`).join('');
+      : `<circle r="4" class="dtok"><animateMotion dur="1.5s" begin="-${(k * 0.5).toFixed(1)}s" repeatCount="indefinite" path="M${a} ${b}L${c} ${e}"/></circle>`).join('');
   }
   const m = back > -1 ? 28 : 6;
   return `<svg class="diagram" viewBox="${-m} -6 ${vw + 2 * m} ${vh + 12}" role="img" aria-label="${esc(d.title)}"><defs><marker id="dh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="dhead"/></marker></defs>${arrows}${boxes}</svg>`;

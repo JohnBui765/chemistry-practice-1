@@ -10,13 +10,13 @@ import { $, esc, pushView, toast } from './ui.js';
 import { canSpeak, speak } from './voice.js';
 
 /* ---------- the data files, fetched the first time they are needed and kept offline by the service worker ---------- */
-export let SAY = null, USES = null, BODY = null, MEET = null;
+export let SAY = null, USES = null, BODY = null, MEET = null, EUSE = null;
 let loading = null;
 export function loadWords() {
   if (!loading) {
     const get = (u, t) => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return t ? r.text() : r.json(); });
-    loading = Promise.all([get('data/vocabulary.txt', 1), get('data/say.json'), get('data/uses.json'), get('data/body.json'), get('data/meet.json')])
-      .then(([v, s, u, b, m]) => { setWords(v); SAY = s; USES = u; BODY = b; MEET = m; })
+    loading = Promise.all([get('data/vocabulary.txt', 1), get('data/say.json'), get('data/uses.json'), get('data/body.json'), get('data/meet.json'), get('data/element-uses.json')])
+      .then(([v, s, u, b, m, eu]) => { setWords(v); SAY = s; USES = u; BODY = b; MEET = m; EUSE = eu; })
       .catch(e => { loading = null; throw e; });
   }
   return loading;
@@ -40,7 +40,7 @@ export const entriesHTML = ws => `<div class="card wcard">${ws.map(w => entryHTM
 function wireSpeak(body) {
   body.addEventListener('click', e => { const b = e.target.closest('[data-speak]'); if (b) speak(b.dataset.speak); });
 }
-const GROUPS = [['Lessons', ['atom', 'shells', 'table', 'subshells', 'ionic', 'covalent', 'equations', 'moles', 'bodyzone']], ['Describing a process', ['process']], ['Uses in everyday life', ['water', 'aluminium', 'salt', 'iron', 'cement', 'fertiliser']], ['In the body', ['ironbody', 'zincbody', 'nakb', 'calcium', 'iodine', 'fluoride']], ['Where they meet', ['photo', 'nitrogen', 'soap', 'cooker']]];
+const GROUPS = [['Lessons', ['atom', 'shells', 'table', 'subshells', 'ionic', 'covalent', 'equations', 'moles', 'bodyzone']], ['Describing a process', ['process']], ['Uses in everyday life', ['water', 'aluminium', 'salt', 'iron', 'cement', 'fertiliser']], ['In the body', ['ironbody', 'zincbody', 'nakb', 'calcium', 'iodine', 'fluoride']], ['Where they meet', ['photo', 'nitrogen', 'soap', 'cooker']], ['Every element at work', ['uflow', 'ualloy', 'ubattery', 'ucatalyst', 'umade']]];
 
 /* ---------- the Words screen: search, then the sections ---------- */
 export function openWords() {

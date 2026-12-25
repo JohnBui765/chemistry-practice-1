@@ -379,7 +379,10 @@ SC.bodyels = el => {
   return { state: () => ({ mode: S.mode, top: S.top }), set: o => { if (o.mode) { S.mode = o.mode; draw(); } } };
 };
 
-export const SCENES = Object.keys(SC);
+export const sceneNames = () => Object.keys(SC);
+/* release 6 and later add their scenes here, with the same helpers */
+export const register = (name, fn) => { SC[name] = fn; };
+export { timeline, shell, frameSVG, lerp, seg, ease };
 export function init() {
   const mo = new MutationObserver(() => mountAll(document));
   mo.observe(document.body, { childList: true, subtree: true });

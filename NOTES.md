@@ -1,8 +1,28 @@
 # Elements — notes
 
-Current release: **elements-v5** (`VERSION` in `sw.js` and `js/engine/core.js`; cache `chemistry-practice-1-elements-v5`).
-Planned next (not yet approved): release 6 (live equation balancer, filling ladder, build a molecule, aluminium cell, Mg and ATP, proteins,
-lead, arsenic and mercury), then the inorganic and organic tracks.
+Current release: **elements-v6** (`VERSION` in `sw.js` and `js/engine/core.js`; cache `chemistry-practice-1-elements-v6`).
+Planned next (not yet approved): release 7, the other seven use templates (magnet, light and colour, circuits and chips, radiation at work,
+coating and corrosion, gases at work, heavy and hard) for the remaining 48 elements, a "Which element?" game and hands-on review;
+then the equation balancer, filling ladder and build a molecule.
+
+## elements-v6: every element at work
+Why: the owner asked for the most common use of every element with a moving demonstration
+(`chemistry-app-assessment/element-uses-assessment.md`, "Build release 6").
+**Acceptance list**
+- [x] `data/element-uses.json`: one row for each of the 118 elements with its most common use today, the substance actually used, a share bar
+      where a source gives one (scope, year and source named), the next biggest use, its sources, and marks for one source (37), sources
+      disagree (10), not ranked (yttrium) and hazards (toxic and radioactive elements; radon shown as a hazard, not a use).
+- [x] Every element card opens with a "Most common use" panel; the release 1 line stays under it as "Also" where it named a minor use or a fact.
+- [x] Five live templates, 70 elements: factory flow (20, a short process diagram stage by stage), alloy mixer (15, add atoms and push the
+      layers), battery (4, use it or charge it), catalyst surface (5, with or without the metal), made not mined (26, how it is made and a
+      half-life clock). Reduce Motion steps. Each scene's numbers come from the data file.
+- [x] Research-only elements say "None outside research", with what scientists use them for, how much exists and the half-life.
+- [x] Learn > Every element at work lists the 70; the table can be coloured by use, with a chip for each template.
+- [x] 98 new words in 5 sections (uflow 28, ualloy 20, ubattery 15, ucatalyst 15, umade 20), 580 in all.
+- [x] Moving tokens on process arrows start at once (no dot parked in the corner before its animation begins).
+- [x] `VERSION` elements-v6; `data/element-uses.json`, `js/ui/elemuses.js` and `js/ui/scenes-r6.js` in `SHELL`.
+- [x] Tests: engine 82,957 checks (every row, every share bar at most 100%, every flow and catalyst equation balances, research-only set);
+      browser checks for all 118 panels, all 70 scenes opening, each template driven to a state, the table by use, Reduce Motion and 320 px.
 
 ## elements-v5: the body in action
 Why: the owner asked for real demonstrations in place of still pictures, with a heavy focus on elements in the human body

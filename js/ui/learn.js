@@ -6,6 +6,7 @@ import { picHTML } from './atom.js';
 import { startRun } from './run.js';
 import { $, esc, onTab, openPage } from './ui.js';
 import { openBody, openMeet, openUses } from './uses.js';
+import { openAtWork } from './elemuses.js';
 import { lessonWordsHTML, loadWords, openSayAloud, openWords, wireSpeak, wordsReady } from './words.js';
 import { makeSheet } from './worksheets.js';
 
@@ -28,7 +29,8 @@ export function paintLearn() {
     '<button type="button" class="item" data-open="say"><span class="dot">▶</span><span class="grow"><span class="t">Saying chemistry aloud</span><br><span class="s">How to read symbols, formulae, ions and equations</span></span><span class="chev">›</span></button>' +
     '<button type="button" class="item" data-open="uses"><span class="dot">⚙</span><span class="grow"><span class="t">Uses</span><br><span class="s">Six elements in everyday life, with process diagrams to describe</span></span><span class="chev">›</span></button>' +
     '<button type="button" class="item" data-open="body"><span class="dot">♥</span><span class="grow"><span class="t">In the body</span><br><span class="s">Iron, zinc, sodium and potassium, calcium, iodine and fluoride, in live scenes</span></span><span class="chev">›</span></button>' +
-    '<button type="button" class="item" data-open="meet"><span class="dot">⇄</span><span class="grow"><span class="t">Where they meet</span><br><span class="s">Inorganic and organic chemistry in one everyday process</span></span><span class="chev">›</span></button></div>';
+    '<button type="button" class="item" data-open="meet"><span class="dot">⇄</span><span class="grow"><span class="t">Where they meet</span><br><span class="s">Inorganic and organic chemistry in one everyday process</span></span><span class="chev">›</span></button>' +
+    '<button type="button" class="item" data-open="atwork"><span class="dot">★</span><span class="grow"><span class="t">Every element at work</span><br><span class="s">The most common use of all 118 elements, 70 of them in live scenes</span></span><span class="chev">›</span></button></div>';
   h += '<h2>Printable tables</h2><div class="btnrow"><button type="button" class="btn" data-blank="first20">First 20 to fill in</button><button type="button" class="btn" data-blank="all">Blank table</button></div>';
   h += '<p class="small" style="margin-top:24px">Coming next: inorganic chemistry (hoá học vô cơ) and organic chemistry (hoá học hữu cơ).</p>';
   $('#learnBody').innerHTML = h;
@@ -81,7 +83,7 @@ export function init() {
     const l = e.target.closest('[data-lesson]'); if (l) openLesson(l.dataset.lesson);
     const c = e.target.closest('[data-check]'); if (c) runCheck(c.dataset.check);
     const b = e.target.closest('[data-blank]'); if (b) makeSheet('table', b.dataset.blank);
-    const o = e.target.closest('[data-open]'); if (o) ({ words: openWords, say: openSayAloud, uses: openUses, body: openBody, meet: openMeet })[o.dataset.open]();
+    const o = e.target.closest('[data-open]'); if (o) ({ words: openWords, say: openSayAloud, uses: openUses, body: openBody, meet: openMeet, atwork: openAtWork })[o.dataset.open]();
   });
   wireSpeak($('#lessonBody'));
   $('#lessonBody').addEventListener('click', e => {

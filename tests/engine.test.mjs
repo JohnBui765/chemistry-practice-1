@@ -104,8 +104,8 @@ ok(meets([{ key: 'o2', eq: 4 }, { key: 'p', min: 95 }], { o2: 4, p: 100 }) && !m
 const vocab = readFileSync(join(here, '..', 'data', 'vocabulary.txt'), 'utf8');
 const wr = setWords(vocab);
 eq(wr.problems, [], 'every vocabulary line parses');
-eq(SECTIONS.map(s => s.words.length).reduce((a, b) => a + b, 0), 482, 'word count');
-eq(SECTIONS.map(s => s.id), ['atom', 'shells', 'table', 'process', 'water', 'aluminium', 'salt', 'iron', 'cement', 'fertiliser', 'subshells', 'ionic', 'covalent', 'ironbody', 'zincbody', 'equations', 'moles', 'photo', 'nitrogen', 'soap', 'cooker', 'bodyzone', 'nakb', 'calcium', 'iodine', 'fluoride'], 'sections in order');
+eq(SECTIONS.map(s => s.words.length).reduce((a, b) => a + b, 0), 580, 'word count');
+eq(SECTIONS.map(s => s.id), ['atom', 'shells', 'table', 'process', 'water', 'aluminium', 'salt', 'iron', 'cement', 'fertiliser', 'subshells', 'ionic', 'covalent', 'ironbody', 'zincbody', 'equations', 'moles', 'photo', 'nitrogen', 'soap', 'cooker', 'bodyzone', 'nakb', 'calcium', 'iodine', 'fluoride', 'uflow', 'ualloy', 'ubattery', 'ucatalyst', 'umade'], 'sections in order');
 SECTIONS.forEach(s => {
   ok(s.name && s.vi, s.id + ' has English and Vietnamese names');
   s.words.forEach((w, i) => {
@@ -174,6 +174,41 @@ meet.pages.forEach(p => {
   ok(!!SECTIONS.find(s => s.id === p.vocab) && p.sources.length >= 2 && p.sources.every(s => /^https:\/\//.test(s.url)), p.id + ' words and sources');
   [p.equation].concat(p.equations || []).forEach(q => ok(q.text && q.say, p.id + ' equation read aloud'));
 });
+/* ---------- every element at work (elements-v6): the most common use of all 118 ---------- */
+const EU = JSON.parse(readFileSync(join(here, '..', 'data', 'element-uses.json'), 'utf8'));
+eq(EU.el.map(u => u.z), EL.map(e => e.z), 'a use row for every element, in order');
+eq(EU.el.map(u => u.s), EL.map(e => e.s), 'symbols match the table');
+const TPL = Object.keys(EU.meta.templates);
+const sorted = o => Object.fromEntries(Object.entries(o).sort());
+const sideOf = t => sorted(sideAtoms(t.trim().split(/\s\+\s/).map(x => { const m = /^(\d*)\s*(.+)$/.exec(x.trim()); return [m[1] ? +m[1] : 1, m[2].trim()]; })));
+eq(TPL.length, 12, 'twelve templates');
+eq(EU.meta.live, ['A', 'C', 'D', 'I', 'M'], 'five live templates');
+const live = EU.el.filter(u => EU.meta.live.includes(u.t));
+eq(live.length, 70, '70 elements in live scenes');
+eq(EU.el.filter(u => u.t === 'M').map(u => u.z), [61, 85, 86, 87, 91, 97].concat(Array.from({ length: 20 }, (_, i) => 99 + i)), 'research-only elements');
+const ICON = readFileSync(join(here, '..', 'js', 'ui', 'uses.js'), 'utf8');
+EU.el.forEach(u => {
+  const tag = u.s + ' use';
+  ok(TPL.includes(u.t) && typeof u.use === 'string' && u.use.length > 3 && /^[A-Z]/.test(u.use) && !/undefined|null/.test(u.use), tag + ' line');
+  ok(['MAIN', 'MINOR', 'NONE'].includes(u.card), tag + ' card mark');
+  ok(u.sources.length >= 1 && u.sources.every(s => /^https:\/\//.test(s.url) && s.name), tag + ' sources');
+  ok(typeof u.one === 'boolean', tag + ' one-source mark');
+  if (u.t === 'M') ok(/^None outside research/.test(u.use) && u.made && u.made.half_life && u.made.half_life.text && u.made.isotope && ['beam', 'reactor', 'decay'].includes(u.made.how), tag + ' research-only, with a half-life');
+  else ok(!/^None outside research/.test(u.use), tag + ' a real use');
+  if (u.share) {
+    const sum = u.share.parts.reduce((a, p) => a + p[1], 0);
+    ok(u.share.parts.length >= 1 && sum <= 100 && u.share.parts.every(p => p[0] && p[1] > 0) && u.share.scope && u.share.src, tag + ' share bar adds to at most 100%');
+  }
+  if (u.t === 'I') ok(u.flow && u.flow.stages.length >= 3 && u.flow.stages.length <= 5 && u.flow.stages.every(s => s.label && s.caption && new RegExp('\\n  ' + s.icon + ': ').test(ICON)), tag + ' flow with 3–5 stages and known icons');
+  if (u.t === 'I' && u.flow.equation) { const [l, r] = u.flow.equation.text.split(/→|⇌/); if (!/\(|aq|soil/.test(u.flow.equation.text)) eq(sideOf(l), sideOf(r), tag + ' flow equation balances'); }
+  if (u.t === 'A') ok(u.alloy && u.alloy.host && u.alloy.added && u.alloy.alloy_name && u.alloy.product, tag + ' alloy data');
+  if (u.t === 'D') ok(u.battery && u.battery.volts > 0 && u.battery.ion && u.battery.anode && u.battery.cathode, tag + ' battery data');
+  if (u.t === 'C') { ok(u.catalyst && u.catalyst.reactants.length && u.catalyst.products.length, tag + ' catalyst data'); const [l, r] = u.catalyst.reaction.split('→'); eq(sideOf(l), sideOf(r), tag + ' catalyst equation balances'); }
+  ok(!/\b\d+(\.\d+)?\s?(mg|µg|mcg)\b/i.test(JSON.stringify(u.hazard || '')), tag + ' hazard gives no doses');
+});
+eq(EU.el.filter(u => u.card === 'MAIN').length, 49, '49 card lines named the main use before');
+ok(EU.el.find(u => u.s === 'Y').unranked && EU.el.find(u => u.s === 'Rn').hazard, 'yttrium unranked; radon a hazard');
+ok(['Ne', 'Ge', 'Se', 'Zr', 'Ru', 'Sm', 'Lu', 'Hg', 'Yb'].every(s => EU.el.find(u => u.s === s).dispute), 'disputed uses marked');
 /* ---------- the service worker: every file of the app is in SHELL, and the versions match ---------- */
 const root = join(here, '..'), sw = readFileSync(join(root, 'sw.js'), 'utf8');
 const shell = sw.slice(sw.indexOf('const SHELL'), sw.indexOf('];'));

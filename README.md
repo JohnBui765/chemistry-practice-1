@@ -14,7 +14,10 @@ elements. Made for the iPhone; it also runs on a laptop.
   Shell counts come from the real configuration, and the card says where the planetary picture stops being true.
 - **Learn:** nine zones (inside the atom, electron shells, the periodic table, subshells, ionic bonding, covalent bonding, formulae and equations, the mole, the chemistry of the body), 27 lessons, each with an idea, a picture and
   20 questions in four stages (key move, fill the step, whole question, speed round), and a zone check. A4 worksheets with answers.
-- **Words:** 482 chemistry words in 26 sections, each line as *1. atom (n) /ˈætəm/: … | nguyên tử*, with a speaker, notes, search in
+- **Every element at work:** each element card shows its most common use today, with the share and the source, and marks where only
+  one source says so or sources disagree. 70 elements have a live scene: a factory flow, an alloy mixer, a battery, a catalyst, or how a
+  research-only element is made and how fast it decays. The table can be coloured by use.
+- **Words:** 580 chemistry words in 31 sections, each line as *1. atom (n) /ˈætəm/: … | nguyên tử*, with a speaker, notes, search in
   English or Vietnamese (accents optional), Copy the list, and practice that comes back in Daily review. **Saying chemistry aloud**
   shows how symbols, formulae, ions and equations are read.
 - **Uses:** six pages (tap water, aluminium cans, sea salt, steel, cement, fertiliser), each with what you can see at home, the

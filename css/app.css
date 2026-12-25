@@ -383,3 +383,24 @@ svg.scsvg, .pic svg.scsvg, .qpic svg.scsvg { width: 100%; height: auto; max-heig
 .diagram .dtok { fill: var(--tint); }
 #sceneCheck.ok { background: var(--okf); color: #135a32; } #sceneCheck.bad { background: var(--badf); color: #7a1f1a; }
 @media (prefers-reduced-motion: reduce) { .sc-rain { animation: none; } }
+
+/* ---------- elements-v6: every element at work ---------- */
+:root { --peach: #f6cfae; }
+.upanel { text-align: left; background: var(--surface); border: .5px solid var(--hair); border-radius: 16px; padding: 12px; margin: 8px 0; }
+.ulab { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.ubig { font-weight: 700; font-size: 17px; margin: 4px 0 6px; }
+.ushare { display: flex; height: 22px; border-radius: 6px; overflow: hidden; background: var(--fill); margin: 6px 0 2px; }
+.usp { display: flex; align-items: center; padding-left: 6px; font-size: 11px; white-space: nowrap; overflow: hidden; background: oklch(0.88 0.06 250); min-width: 0; }
+.usp.u2 { background: oklch(0.88 0.06 200); border-left: 1px solid var(--surface); }
+.usp.uo { background: var(--fill); color: var(--muted); }
+.ulist { margin: 2px 0 0; }
+.upills { margin: 6px 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.upill { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; background: oklch(0.9 0.06 70); color: var(--ink); }
+.upill.quiet { background: var(--fill); color: var(--muted); }
+.usrc a { color: var(--tint); }
+.chip.usechip { font-weight: 700; }
+/* the twelve use templates: soft tints of equal lightness, the research-only ones grey */
+.u-A { background: oklch(0.9 0.05 250); } .u-B { background: oklch(0.9 0.05 215); } .u-C { background: oklch(0.9 0.05 160); }
+.u-D { background: oklch(0.9 0.05 125); } .u-E { background: oklch(0.9 0.05 95); } .u-F { background: oklch(0.9 0.05 305); }
+.u-G { background: oklch(0.9 0.05 60); } .u-H { background: oklch(0.9 0.05 190); } .u-I { background: oklch(0.9 0.05 30); }
+.u-J { background: oklch(0.9 0.05 275); } .u-K { background: oklch(0.9 0.05 0); } .u-M { background: oklch(0.93 0 0); }

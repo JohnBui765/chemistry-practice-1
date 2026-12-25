@@ -1,0 +1,5333 @@
+{
+"meta": {
+"about": "The most common use of each element today, by amount used or share of end use, from USGS Mineral Commodity Summaries 2025 and 2026, RSC, PubChem and the sources named on each row. US shares are US end uses only. Rare-earth shares by element are 2008 figures, the latest USGS split by element.",
+"templates": {
+"A": "Alloy mixer",
+"B": "Coating and corrosion",
+"C": "Catalyst surface",
+"D": "Battery",
+"E": "Circuits and chips",
+"F": "Magnet",
+"G": "Light and colour",
+"H": "Gases at work",
+"I": "Factory flow",
+"J": "Heavy and hard",
+"K": "Radiation at work",
+"M": "Made, not mined"
+},
+"live": [
+"A",
+"C",
+"D",
+"I",
+"M"
+]
+},
+"el": [
+{
+"z": 1,
+"s": "H",
+"t": "I",
+"use": "Oil refining (taking sulfur out of fuels), then making ammonia",
+"form": "H₂ gas",
+"next": "making ammonia for fertiliser",
+"see": "petrol and diesel from a refinery",
+"card": "NONE",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/1/Hydrogen"
+},
+{
+"name": "US EIA",
+"url": "https://www.eia.gov/todayinenergy/detail.php?id=61763"
+},
+{
+"name": "IEA",
+"url": "https://www.iea.org/reports/global-hydrogen-review-2024/hydrogen-demand"
+}
+],
+"share": {
+"scope": "US",
+"parts": [
+[
+"oil refining",
+68
+],
+[
+"ammonia",
+21
+]
+],
+"src": "EIA"
+},
+"flow": {
+"z": 1,
+"title": "Hydrogen: cleaning fuel and making ammonia",
+"stages": [
+{
+"label": "Natural gas",
+"icon": "pipe",
+"caption": "Methane from natural gas is mixed with a large excess of steam."
+},
+{
+"label": "Steam reformer",
+"icon": "factory",
+"caption": "The mixture is heated over a nickel catalyst, and hydrogen is formed."
+},
+{
+"label": "Shift reaction",
+"icon": "tank",
+"caption": "Carbon monoxide is reacted with more steam, so that extra hydrogen is made."
+},
+{
+"label": "Oil refinery",
+"icon": "flame",
+"caption": "Sulfur compounds are removed from petrol and diesel with the hydrogen."
+},
+{
+"label": "Cleaner fuel",
+"icon": "car",
+"caption": "The cleaner fuel is burned in cars, and the rest of the hydrogen makes ammonia."
+}
+],
+"equation": {
+"text": "CH₄ + H₂O → CO + 3H₂",
+"say": "C aitch four plus aitch two oh gives C O plus three aitch two"
+},
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/1/Hydrogen"
+},
+{
+"name": "Essential Chemical Industry",
+"url": "https://essentialchemicalindustry.org/chemicals/hydrogen.html"
+}
+]
+}
+},
+{
+"z": 2,
+"s": "He",
+"t": "H",
+"use": "Lab gases, MRI scanner magnets and chip making: no single use dominates",
+"form": "He gas, liquid He",
+"next": "lifting gas: balloons and airships",
+"see": "party balloons; hospital MRI scanners",
+"card": "MINOR",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/2/Helium"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-helium.pdf"
+}
+],
+"share": {
+"scope": "US, 2024",
+"parts": [
+[
+"lab and analysis",
+22
+],
+[
+"lifting (balloons, airships)",
+18
+],
+[
+"MRI scanners",
+17
+]
+],
+"src": "USGS"
+}
+},
+{
+"z": 3,
+"s": "Li",
+"t": "D",
+"use": "Rechargeable lithium-ion batteries",
+"form": "Li-ion cathode (Li compounds)",
+"next": "ceramics and glass",
+"see": "phone, laptop and e-bike batteries",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/3/Lithium"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-lithium.pdf"
+}
+],
+"share": {
+"scope": "World",
+"parts": [
+[
+"batteries",
+87
+]
+],
+"src": "USGS"
+},
+"battery": {
+"z": 3,
+"cell": "lithium-ion cell",
+"anode": "graphite (carbon)",
+"cathode": "lithium cobalt oxide (LiCoO₂) or NMC",
+"electrolyte": "lithium salt (e.g. LiPF₆) in organic carbonate solvents",
+"volts": 3.7,
+"ion": "Li⁺",
+"where": "phones, laptops and e-bikes",
+"element_role": "lithium ions shuttle between the electrodes, carrying the charge",
+"sources": [
+{
+"name": "Argonne National Laboratory: Science 101 – Batteries",
+"url": "https://www.anl.gov/science-101/batteries"
+},
+{
+"name": "ORNL/TM-2020/1729: Operation, manufacturing and supply chain of lithium-ion batteries",
+"url": "https://info.ornl.gov/sites/publications/Files/Pub146947.pdf"
+},
+{
+"name": "US DOE: Technology Strategy Assessment – Lithium-ion (2023)",
+"url": "https://www.energy.gov/sites/default/files/2023-07/Technology%20Strategy%20Assessment%20-%20Lithium-ion.pdf"
+},
+{
+"name": "RSC periodic table: Lithium",
+"url": "https://periodic-table.rsc.org/element/3/Lithium"
+}
+]
+}
+},
+{
+"z": 4,
+"s": "Be",
+"t": "A",
+"use": "Copper–beryllium alloy parts: springs, connectors, industrial components",
+"form": "Cu–Be alloy, Be metal",
+"next": "aerospace and defence parts",
+"see": "electrical connectors in cars and phones",
+"card": "MINOR",
+"one": true,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/4/Beryllium"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-beryllium.pdf"
+}
+],
+"share": {
+"scope": "US, 2024, by value",
+"parts": [
+[
+"industrial parts",
+20
+],
+[
+"aerospace and defence",
+19
+]
+],
+"src": "USGS"
+},
+"hazard": "Its dust is toxic, so it is handled with strict controls.",
+"alloy": {
+"z": 4,
+"host": "copper",
+"added": "beryllium",
+"pct": {
+"min": 0.15,
+"max": 2,
+"text": "0.15–2% beryllium"
+},
+"gain": [
+"strength",
+"hardness"
+],
+"why": "beryllium makes copper stronger and harder but still conductive",
+"product": "electrical connectors and springs",
+"alloy_name": "beryllium copper",
+"sources": [
+{
+"name": "USGS Fact Sheet 2016–3081: Beryllium",
+"url": "https://pubs.usgs.gov/fs/2016/3081/fs20163081.pdf"
+},
+{
+"name": "USGS Minerals Yearbook 2019: Beryllium",
+"url": "https://pubs.usgs.gov/myb/vol1/2019/myb1-2019-beryllium.pdf"
+},
+{
+"name": "RSC periodic table: Beryllium",
+"url": "https://periodic-table.rsc.org/element/4/Beryllium"
+}
+]
+}
+},
+{
+"z": 5,
+"s": "B",
+"t": "I",
+"use": "Glass: fibreglass insulation and heat-resistant borosilicate glass",
+"form": "borax, boric oxide",
+"next": "ceramics and tile glazes",
+"see": "Pyrex-type ovenware; glass wool insulation",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/5/Boron"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-boron.pdf"
+}
+],
+"flow": {
+"z": 5,
+"title": "Boron: heat-resistant glass",
+"stages": [
+{
+"label": "Borate ore",
+"icon": "mine",
+"caption": "Borate minerals such as kernite and tincal are dug from open pits."
+},
+{
+"label": "Refining plant",
+"icon": "factory",
+"caption": "The ore is refined into boric acid and sodium borate."
+},
+{
+"label": "Glass furnace",
+"icon": "flame",
+"caption": "Boric oxide is melted with sand, and borosilicate glass is formed."
+},
+{
+"label": "Ovenware",
+"icon": "glass",
+"caption": "The glass is shaped into dishes that do not crack when they are heated."
+}
+],
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/5/Boron"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-boron.pdf"
+}
+]
+}
+},
+{
+"z": 6,
+"s": "C",
+"t": "I",
+"use": "Burned as fuel: coal, oil and gas",
+"form": "hydrocarbons, coal, coke",
+"next": "coke for making iron and steel",
+"see": "petrol, LPG cooking gas, charcoal",
+"card": "NONE",
+"one": true,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/6/Carbon"
+}
+],
+"flow": {
+"z": 6,
+"title": "Carbon: burned as fuel",
+"stages": [
+{
+"label": "Fossil fuels",
+"icon": "mine",
+"caption": "Coal, crude oil and natural gas are taken from under the ground."
+},
+{
+"label": "Refinery",
+"icon": "factory",
+"caption": "Crude oil is separated into fuels such as petrol and cooking gas."
+},
+{
+"label": "Burning",
+"icon": "flame",
+"caption": "The hydrocarbon fuel is burned in air, and heat is released."
+},
+{
+"label": "Energy used",
+"icon": "house",
+"caption": "The heat is used to cook food, drive cars and make electricity."
+}
+],
+"equation": {
+"text": "CH₄ + 2O₂ → CO₂ + 2H₂O",
+"say": "C aitch four plus two O two gives C O two plus two aitch two oh"
+},
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/6/Carbon"
+}
+]
+}
+},
+{
+"z": 7,
+"s": "N",
+"t": "I",
+"use": "Making ammonia for fertiliser",
+"form": "NH₃",
+"next": "nitrogen gas to keep food fresh",
+"see": "urea fertiliser for rice fields",
+"card": "NONE",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/7/Nitrogen"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-nitrogen.pdf"
+}
+],
+"share": {
+"scope": "US, 2024: ammonia",
+"parts": [
+[
+"fertiliser",
+88
+]
+],
+"src": "USGS"
+},
+"flow": {
+"z": 7,
+"title": "Nitrogen: from air to fertiliser",
+"stages": [
+{
+"label": "Air and gas",
+"icon": "air",
+"caption": "Nitrogen is taken from the air, and hydrogen is made from natural gas."
+},
+{
+"label": "Converter",
+"icon": "factory",
+"caption": "The gases are passed over an iron catalyst at high pressure."
+},
+{
+"label": "Liquid ammonia",
+"icon": "tank",
+"caption": "The ammonia that forms is stored and transported as a liquid."
+},
+{
+"label": "Urea plant",
+"icon": "factory",
+"caption": "Most of the ammonia is turned into fertilisers such as urea."
+},
+{
+"label": "Rice fields",
+"icon": "field",
+"caption": "The fertiliser is spread on fields, so that crops grow well."
+}
+],
+"equation": {
+"text": "N₂ + 3H₂ ⇌ 2NH₃",
+"say": "N two plus three aitch two is in equilibrium with two N aitch three"
+},
+"sources": [
+{
+"name": "Essential Chemical Industry",
+"url": "https://essentialchemicalindustry.org/chemicals/ammonia.html"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-nitrogen.pdf"
+}
+]
+}
+},
+{
+"z": 8,
+"s": "O",
+"t": "I",
+"use": "Steelmaking: blowing oxygen through molten iron",
+"form": "O₂ gas",
+"next": "making chemicals (e.g. ethylene oxide)",
+"see": "hospital oxygen; welding torches",
+"card": "NONE",
+"one": true,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/8/Oxygen"
+}
+],
+"flow": {
+"z": 8,
+"title": "Oxygen: making steel",
+"stages": [
+{
+"label": "Clean air",
+"icon": "air",
+"caption": "Air is filtered, and its water vapour and carbon dioxide are removed."
+},
+{
+"label": "Liquid air",
+"icon": "tank",
+"caption": "The air is cooled until it turns into a liquid."
+},
+{
+"label": "Distillation column",
+"icon": "factory",
+"caption": "The liquid air is fractionally distilled, and oxygen is separated from nitrogen."
+},
+{
+"label": "Oxygen blow",
+"icon": "flame",
+"caption": "Oxygen is blown onto molten iron, and the carbon forms carbon monoxide."
+},
+{
+"label": "Steel",
+"icon": "car",
+"caption": "The purer iron becomes steel, which is used for cars and buildings."
+}
+],
+"equation": {
+"text": "2C + O₂ → 2CO",
+"say": "two C plus O two gives two C O"
+},
+"sources": [
+{
+"name": "Essential Chemical Industry",
+"url": "https://essentialchemicalindustry.org/chemicals/oxygen.html"
+},
+{
+"name": "Chemguide",
+"url": "https://chemguide.co.uk/inorganic/extraction/iron.html"
+}
+]
+}
+},
+{
+"z": 9,
+"s": "F",
+"t": "I",
+"use": "Making hydrofluoric acid for fluorochemicals: refrigerants, plastics",
+"form": "HF from fluorspar (CaF₂)",
+"next": "flux in steelmaking; aluminium processing",
+"see": "air-conditioner refrigerant; non-stick pans",
+"card": "MINOR",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/9/Fluorine"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-fluorspar.pdf"
+}
+],
+"flow": {
+"z": 9,
+"title": "Fluorine: refrigerants and non-stick coatings",
+"stages": [
+{
+"label": "Fluorspar",
+"icon": "mine",
+"caption": "Fluorspar, which is calcium fluoride, is mined and purified to acid grade."
+},
+{
+"label": "Rotary kiln",
+"icon": "flame",
+"caption": "The fluorspar is heated with sulfuric acid in a turning kiln."
+},
+{
+"label": "Hydrogen fluoride",
+"icon": "tank",
+"caption": "Hydrogen fluoride gas is given off, condensed and then distilled."
+},
+{
+"label": "Fluorochemicals",
+"icon": "factory",
+"caption": "The hydrogen fluoride is used to make refrigerants and fluorine plastics."
+},
+{
+"label": "Home products",
+"icon": "house",
+"caption": "These are found in air conditioners and non-stick pans."
+}
+],
+"equation": {
+"text": "CaF₂ + H₂SO₄ → CaSO₄ + 2HF",
+"say": "C A F two plus aitch two S O four gives C A S O four plus two aitch F"
+},
+"sources": [
+{
+"name": "US EPA",
+"url": "https://www.epa.gov/sites/default/files/2020-09/documents/8.7_hydrofluoric_acid.pdf"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/9/Fluorine"
+}
+]
+}
+},
+{
+"z": 10,
+"s": "Ne",
+"t": "G",
+"use": "Lasers for making computer chips",
+"form": "Ne gas in excimer lasers",
+"next": "advertising signs",
+"see": "phone and computer chips",
+"card": "MINOR",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/10/Neon"
+},
+{
+"name": "Linde",
+"url": "https://www.linde-gas.com/products-and-services/gases/neon"
+},
+{
+"name": "USITC",
+"url": "https://www.usitc.gov/publications/332/executive_briefings/ebot_decarlo_goodman_ukraine_neon_and_semiconductors.pdf"
+}
+],
+"dispute": "Sources disagree: RSC still says signs; Linde and USITC say chip lasers",
+"share": {
+"scope": "World: neon used in lasers",
+"parts": [
+[
+"chip-making",
+90
+]
+],
+"src": "USITC"
+}
+},
+{
+"z": 11,
+"s": "Na",
+"t": "I",
+"use": "Salt (sodium chloride) for chemicals and road de-icing",
+"form": "NaCl, Na₂CO₃",
+"next": "soda ash for glass",
+"see": "table salt; fish sauce; glass bottles",
+"card": "MINOR",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/11/Sodium"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-salt.pdf"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-soda-ash.pdf"
+}
+],
+"share": {
+"scope": "US, 2024: salt",
+"parts": [
+[
+"road de-icing",
+41
+],
+[
+"chemicals",
+39
+]
+],
+"src": "USGS"
+},
+"flow": {
+"z": 11,
+"title": "Sodium: salt for the chemical industry",
+"stages": [
+{
+"label": "Salt brine",
+"icon": "sea",
+"caption": "Salt is dissolved in water to make a concentrated brine."
+},
+{
+"label": "Solvay tower",
+"icon": "factory",
+"caption": "Ammonia and carbon dioxide are passed through the brine, and sodium hydrogencarbonate forms."
+},
+{
+"label": "Heating",
+"icon": "flame",
+"caption": "The sodium hydrogencarbonate is heated, and sodium carbonate is produced."
+},
+{
+"label": "Glass furnace",
+"icon": "flame",
+"caption": "Sodium carbonate is melted with sand, so that the sand melts more easily."
+},
+{
+"label": "Glass bottles",
+"icon": "bottle",
+"caption": "The molten glass is shaped into bottles and windows."
+}
+],
+"equation": {
+"text": "2NaCl + CaCO₃ → Na₂CO₃ + CaCl₂",
+"say": "two N A C L plus C A C O three gives N A two C O three plus C A C L two"
+},
+"sources": [
+{
+"name": "Essential Chemical Industry",
+"url": "https://essentialchemicalindustry.org/chemicals/sodium-carbonate.html"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-salt.pdf"
+}
+]
+}
+},
+{
+"z": 12,
+"s": "Mg",
+"t": "A",
+"use": "Light alloys: car castings and aluminium alloys",
+"form": "Mg alloy; MgO for refractories",
+"next": "furnace bricks (MgO refractories)",
+"see": "light laptop and camera bodies",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/12/Magnesium"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-magnesium-metal.pdf"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-magnesium-compounds.pdf"
+}
+],
+"share": {
+"scope": "US: magnesium metal",
+"parts": [
+[
+"castings",
+65
+],
+[
+"aluminium alloys",
+22
+]
+],
+"src": "USGS"
+},
+"alloy": {
+"z": 12,
+"host": "magnesium",
+"added": "aluminium",
+"pct": {
+"min": null,
+"max": null,
+"text": "a few per cent aluminium, with traces of zinc and manganese"
+},
+"gain": [
+"lightness",
+"strength"
+],
+"why": "light metal made stronger, easier to shape and weld",
+"product": "laptop and camera bodies",
+"alloy_name": "magnesium alloy",
+"note": "RSC gives no exact range",
+"sources": [
+{
+"name": "RSC periodic table: Magnesium",
+"url": "https://periodic-table.rsc.org/element/12/Magnesium"
+}
+]
+}
+},
+{
+"z": 13,
+"s": "Al",
+"t": "A",
+"use": "Transport: car, lorry and aircraft parts",
+"form": "Al alloys",
+"next": "packaging: drinks cans and foil",
+"see": "drinks cans; motorbike parts",
+"card": "MINOR",
+"one": true,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/13/Aluminium"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-aluminum.pdf"
+}
+],
+"share": {
+"scope": "US, 2024",
+"parts": [
+[
+"transport",
+36
+],
+[
+"packaging",
+23
+]
+],
+"src": "USGS"
+},
+"alloy": {
+"z": 13,
+"host": "aluminium",
+"added": "copper, manganese, magnesium or silicon",
+"pct": {
+"min": null,
+"max": null,
+"text": null
+},
+"gain": [
+"lightness",
+"strength"
+],
+"why": "small additions make light aluminium much stronger",
+"product": "aircraft, car and lorry parts",
+"alloy_name": "aluminium alloys",
+"note": "no sourced percentage",
+"sources": [
+{
+"name": "RSC periodic table: Aluminium",
+"url": "https://periodic-table.rsc.org/element/13/Aluminium"
+},
+{
+"name": "USGS Mineral Commodity Summaries 2025: Aluminum",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-aluminum.pdf"
+}
+]
+}
+},
+{
+"z": 14,
+"s": "Si",
+"t": "A",
+"use": "Alloys: ferrosilicon for steel and silicon in aluminium",
+"form": "ferrosilicon, Si metal",
+"next": "silicones; chips and solar-grade silicon",
+"see": "solar panels; bathroom sealant",
+"card": "MINOR",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/14/Silicon"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-silicon.pdf"
+}
+],
+"alloy": {
+"z": 14,
+"host": "aluminium",
+"added": "silicon",
+"pct": {
+"min": null,
+"max": null,
+"text": null
+},
+"gain": null,
+"why": null,
+"product": "car engine blocks and cylinder heads",
+"alloy_name": "aluminium–silicon alloy",
+"note": "RSC names products but no percentage or property",
+"sources": [
+{
+"name": "RSC periodic table: Silicon",
+"url": "https://periodic-table.rsc.org/element/14/Silicon"
+}
+]
+}
+},
+{
+"z": 15,
+"s": "P",
+"t": "I",
+"use": "Fertilisers",
+"form": "phosphoric acid → ammonium phosphates",
+"next": "animal feed; glyphosate herbicide",
+"see": "NPK and DAP fertiliser bags",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/15/Phosphorus"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-phosphate.pdf"
+}
+],
+"share": {
+"scope": "US, 2024: phosphate rock",
+"parts": [
+[
+"fertiliser and feed",
+95
+]
+],
+"src": "USGS"
+},
+"flow": {
+"z": 15,
+"title": "Phosphorus: fertiliser for crops",
+"stages": [
+{
+"label": "Phosphate rock",
+"icon": "mine",
+"caption": "Phosphate rock is mined and crushed into a powder."
+},
+{
+"label": "Acid reactors",
+"icon": "tank",
+"caption": "The rock is reacted with sulfuric acid in stirred tanks."
+},
+{
+"label": "Filtering",
+"icon": "factory",
+"caption": "Gypsum is filtered off, and phosphoric acid is left."
+},
+{
+"label": "Ammonia added",
+"icon": "factory",
+"caption": "The acid is mixed with ammonia, and ammonium phosphate granules are made."
+},
+{
+"label": "Crop fields",
+"icon": "field",
+"caption": "The fertiliser is spread on fields, where it is taken up by roots."
+}
+],
+"equation": {
+"text": "H₃PO₄ + 2NH₃ → (NH₄)₂HPO₄",
+"say": "aitch three P O four plus two N aitch three gives N aitch four in brackets two, aitch P O four"
+},
+"sources": [
+{
+"name": "Essential Chemical Industry",
+"url": "https://essentialchemicalindustry.org/chemicals/phosphoric-acid.html"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/15/Phosphorus"
+}
+]
+}
+},
+{
+"z": 16,
+"s": "S",
+"t": "I",
+"use": "Making sulfuric acid",
+"form": "H₂SO₄",
+"next": "phosphate fertilisers (via the acid)",
+"see": "car battery acid",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/16/Sulfur"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-sulfur.pdf"
+}
+],
+"share": {
+"scope": "US, 2024",
+"parts": [
+[
+"sulfuric acid",
+90
+]
+],
+"src": "USGS"
+},
+"flow": {
+"z": 16,
+"title": "Sulfur: making sulfuric acid",
+"stages": [
+{
+"label": "Recovered sulfur",
+"icon": "pipe",
+"caption": "Sulfur is removed from natural gas and oil when they are purified."
+},
+{
+"label": "Sulfur burner",
+"icon": "flame",
+"caption": "Molten sulfur is burned in dry air, and sulfur dioxide is formed."
+},
+{
+"label": "Converter",
+"icon": "factory",
+"caption": "Sulfur dioxide and oxygen are passed over a vanadium oxide catalyst."
+},
+{
+"label": "Absorption tower",
+"icon": "tank",
+"caption": "The sulfur trioxide is absorbed into concentrated sulfuric acid."
+},
+{
+"label": "Fertiliser",
+"icon": "field",
+"caption": "Most of the acid is used to make phosphate fertilisers."
+}
+],
+"equation": {
+"text": "2SO₂ + O₂ ⇌ 2SO₃",
+"say": "two S O two plus O two is in equilibrium with two S O three"
+},
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/16/Sulfur"
+},
+{
+"name": "Essential Chemical Industry",
+"url": "https://essentialchemicalindustry.org/chemicals/sulfuric-acid.html"
+}
+]
+}
+},
+{
+"z": 17,
+"s": "Cl",
+"t": "I",
+"use": "Making PVC plastic and other chemicals",
+"form": "Cl₂ gas",
+"next": "disinfecting drinking and pool water",
+"see": "PVC water pipes; tap water",
+"card": "MINOR",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/17/Chlorine"
+},
+{
+"name": "Euro Chlor",
+"url": "https://www.eurochlor.org/wp-content/uploads/2020/07/20200907-v2-EUROCHLOR_CHLOR-ALKALI-IndustryReview2018-2019_Edited.pdf"
+}
+],
+"dispute": "Shares disagree: RSC says ~20% to PVC; Euro Chlor figures approximate",
+"share": {
+"scope": "Europe, 2018",
+"parts": [
+[
+"PVC",
+31
+],
+[
+"other plastics (isocyanates, oxygenates)",
+34
+]
+],
+"src": "Euro Chlor"
+},
+"flow": {
+"z": 17,
+"title": "Chlorine: making PVC plastic",
+"stages": [
+{
+"label": "Salt brine",
+"icon": "sea",
+"caption": "Concentrated brine is pumped up from underground rock salt."
+},
+{
+"label": "Membrane cell",
+"icon": "factory",
+"caption": "The brine is electrolysed, and chlorine is formed at the anode."
+},
+{
+"label": "By-products",
+"icon": "tank",
+"caption": "Hydrogen and sodium hydroxide are also produced and collected."
+},
+{
+"label": "PVC plant",
+"icon": "factory",
+"caption": "The chlorine is used to make PVC, its largest use."
+},
+{
+"label": "Water pipes",
+"icon": "pipe",
+"caption": "PVC is shaped into water pipes and window frames."
+}
+],
+"equation": {
+"text": "2NaCl + 2H₂O → Cl₂ + H₂ + 2NaOH",
+"say": "two N A C L plus two aitch two oh gives C L two plus aitch two plus two N A O aitch"
+},
+"sources": [
+{
+"name": "Essential Chemical Industry",
+"url": "https://essentialchemicalindustry.org/chemicals/chlorine.html"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/17/Chlorine"
+}
+]
+}
+},
+{
+"z": 18,
+"s": "Ar",
+"t": "H",
+"use": "Metal industry: steelmaking and shielding gas for welding",
+"form": "Ar gas",
+"next": "electronics manufacturing",
+"see": "welding at construction sites",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/18/Argon"
+},
+{
+"name": "gasworld",
+"url": "https://www.gasworld.com/argon-ar-the-shielding-gas-of-choice/2412.article"
+},
+{
+"name": "Air Liquide",
+"url": "https://eg.airliquide.com/Key-Uses-of-Argon-Gas"
+}
+]
+},
+{
+"z": 19,
+"s": "K",
+"t": "I",
+"use": "Fertiliser (potash)",
+"form": "KCl",
+"next": "chemicals: soaps, glass, medicine",
+"see": "NPK fertiliser for crops",
+"card": "NONE",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/19/Potassium"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-potash.pdf"
+}
+],
+"share": {
+"scope": "US: potash",
+"parts": [
+[
+"fertiliser",
+85
+]
+],
+"src": "USGS"
+},
+"flow": {
+"z": 19,
+"title": "Potassium: potash fertiliser",
+"stages": [
+{
+"label": "Potash mine",
+"icon": "mine",
+"caption": "Potassium chloride ores are mined from deposits left by old seas."
+},
+{
+"label": "Processing plant",
+"icon": "factory",
+"caption": "The ore is processed into muriate of potash, which is mostly potassium chloride."
+},
+{
+"label": "Fertiliser blend",
+"icon": "store",
+"caption": "The potash is mixed into fertilisers such as NPK."
+},
+{
+"label": "Crop fields",
+"icon": "field",
+"caption": "The fertiliser is spread on farmland to replace potassium lost at each harvest."
+},
+{
+"label": "Plant roots",
+"icon": "leaf",
+"caption": "Potassium ions dissolve in soil water and are taken up by roots."
+}
+],
+"equation": {
+"text": "KCl(s) → K⁺(aq) + Cl⁻(aq)",
+"say": "K C L, solid, gives K plus, aqueous, plus C L minus, aqueous"
+},
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/19/Potassium"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-potash.pdf"
+}
+]
+}
+},
+{
+"z": 20,
+"s": "Ca",
+"t": "I",
+"use": "Limestone for cement, concrete and road building",
+"form": "CaCO₃; lime (CaO)",
+"next": "lime for steelmaking",
+"see": "cement and concrete buildings",
+"card": "NONE",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/20/Calcium"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-stone-crushed.pdf"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-lime.pdf"
+}
+],
+"flow": {
+"z": 20,
+"title": "Calcium: limestone for cement",
+"stages": [
+{
+"label": "Quarry",
+"icon": "mine",
+"caption": "Limestone and clay are dug from a quarry and crushed."
+},
+{
+"label": "Raw meal",
+"icon": "factory",
+"caption": "The crushed rock is ground into a fine powder called raw meal."
+},
+{
+"label": "Cement kiln",
+"icon": "flame",
+"caption": "The powder is heated in a kiln, carbon dioxide is given off and clinker forms."
+},
+{
+"label": "Clinker grinding",
+"icon": "factory",
+"caption": "The clinker is ground and mixed with gypsum to make cement."
+},
+{
+"label": "Concrete buildings",
+"icon": "house",
+"caption": "The cement is mixed with sand, stones and water to make concrete."
+}
+],
+"equation": {
+"text": "CaCO₃ → CaO + CO₂",
+"say": "C A C O three, when heated, gives C A O plus C O two"
+},
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/20/Calcium"
+},
+{
+"name": "Thermo Fisher Scientific",
+"url": "https://www.thermofisher.com/blog/mining/the-cement-manufacturing-process/"
+}
+]
+}
+},
+{
+"z": 21,
+"s": "Sc",
+"t": "A",
+"use": "Aluminium–scandium alloys and solid oxide fuel cells",
+"form": "Al–Sc alloy, Sc₂O₃",
+"next": "high-intensity lamps",
+"see": "high-end bike frames",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/21/Scandium"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-scandium.pdf"
+}
+],
+"alloy": {
+"z": 21,
+"host": "aluminium",
+"added": "scandium",
+"pct": {
+"min": null,
+"max": null,
+"text": null
+},
+"gain": [
+"lightness",
+"strength"
+],
+"why": "scandium keeps aluminium light but makes it stronger",
+"product": "high-end bicycle frames and baseball bats",
+"alloy_name": "aluminium–scandium alloy",
+"note": "USGS quotes a 2% Sc master alloy, not the final alloy; no range found",
+"sources": [
+{
+"name": "RSC periodic table: Scandium",
+"url": "https://periodic-table.rsc.org/element/21/Scandium"
+}
+]
+}
+},
+{
+"z": 22,
+"s": "Ti",
+"t": "G",
+"use": "White pigment in paint, plastics and paper",
+"form": "TiO₂",
+"next": "titanium metal for aircraft",
+"see": "white wall paint; sun cream",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/22/Titanium"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-titanium-minerals.pdf"
+}
+],
+"share": {
+"scope": "US, 2024: titanium ores",
+"parts": [
+[
+"white pigment (TiO₂)",
+95
+]
+],
+"src": "USGS"
+}
+},
+{
+"z": 23,
+"s": "V",
+"t": "A",
+"use": "Strengthening steel",
+"form": "ferrovanadium",
+"next": "catalysts for sulfuric acid",
+"see": "steel rebar; spanners",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/23/Vanadium"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-vanadium.pdf"
+}
+],
+"share": {
+"scope": "US, 2024",
+"parts": [
+[
+"steel and other metals",
+90
+]
+],
+"src": "USGS"
+},
+"alloy": {
+"z": 23,
+"host": "iron (steel)",
+"added": "vanadium",
+"pct": {
+"min": null,
+"max": 1,
+"text": "less than 1% vanadium"
+},
+"gain": [
+"strength"
+],
+"why": "vanadium makes steel tough and shock-resistant",
+"product": "spanners, axles and crankshafts",
+"alloy_name": "vanadium steel",
+"sources": [
+{
+"name": "RSC periodic table: Vanadium",
+"url": "https://periodic-table.rsc.org/element/23/Vanadium"
+}
+]
+}
+},
+{
+"z": 24,
+"s": "Cr",
+"t": "A",
+"use": "Stainless steel",
+"form": "ferrochromium",
+"next": "superalloys; chrome plating",
+"see": "stainless steel pots and sinks",
+"card": "MINOR",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/24/Chromium"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-chromium.pdf"
+}
+],
+"alloy": {
+"z": 24,
+"host": "iron (steel)",
+"added": "chromium",
+"pct": {
+"min": 10.5,
+"max": null,
+"text": "at least 10.5% chromium"
+},
+"gain": [
+"corrosion"
+],
+"why": "chromium forms a thin, clear oxide layer that stops rust",
+"product": "cutlery and kitchen sinks",
+"alloy_name": "stainless steel",
+"note": "RSC chromium podcast says at least 11%",
+"sources": [
+{
+"name": "RSC periodic table: Iron",
+"url": "https://periodic-table.rsc.org/element/26/Iron"
+},
+{
+"name": "RSC periodic table: Chromium",
+"url": "https://periodic-table.rsc.org/element/24/Chromium"
+},
+{
+"name": "Nickel Institute: Stainless steel",
+"url": "https://nickelinstitute.org/en/nickel-applications/stainless-steel/"
+}
+]
+}
+},
+{
+"z": 25,
+"s": "Mn",
+"t": "A",
+"use": "Steelmaking",
+"form": "ferromanganese, silicomanganese",
+"next": "batteries (MnO₂)",
+"see": "steel; torch batteries",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/25/Manganese"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-manganese.pdf"
+}
+],
+"alloy": {
+"z": 25,
+"host": "iron (steel)",
+"added": "manganese",
+"pct": {
+"min": 13,
+"max": 13,
+"text": "about 13% manganese (ordinary steel about 1%)"
+},
+"gain": [
+"strength",
+"hardness"
+],
+"why": "manganese makes steel extremely strong and wear-resistant",
+"product": "railway tracks and safes",
+"alloy_name": "manganese steel",
+"sources": [
+{
+"name": "RSC periodic table: Manganese",
+"url": "https://periodic-table.rsc.org/element/25/Manganese"
+}
+]
+}
+},
+{
+"z": 26,
+"s": "Fe",
+"t": "A",
+"use": "Making steel",
+"form": "steel (Fe–C alloy)",
+"next": "cast iron pipes and pans",
+"see": "steel rebar; motorbikes",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/26/Iron"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-iron-ore.pdf"
+}
+],
+"share": {
+"scope": "US, 2024: iron ore",
+"parts": [
+[
+"steelmaking",
+98
+]
+],
+"src": "USGS"
+},
+"alloy": {
+"z": 26,
+"host": "iron",
+"added": "carbon",
+"pct": {
+"min": 0.1,
+"max": 2,
+"text": "0.1% (mild steel) to 2% carbon"
+},
+"gain": [
+"hardness",
+"strength"
+],
+"why": "carbon atoms stop iron layers sliding over each other",
+"product": "bridges, pylons and bicycle chains",
+"alloy_name": "carbon steel",
+"note": "products named by RSC for alloy steels",
+"sources": [
+{
+"name": "RSC periodic table: Iron",
+"url": "https://periodic-table.rsc.org/element/26/Iron"
+},
+{
+"name": "RSC Education: Modelling alloys with plasticine",
+"url": "https://edu.rsc.org/experiments/modelling-alloys-with-plasticine/1755.article"
+}
+]
+}
+},
+{
+"z": 27,
+"s": "Co",
+"t": "D",
+"use": "Lithium-ion battery cathodes",
+"form": "Co compounds in Li-ion cathodes",
+"next": "superalloys for jet engines",
+"see": "phone and laptop batteries",
+"card": "MINOR",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/27/Cobalt"
+},
+{
+"name": "Cobalt Institute",
+"url": "https://www.cobaltinstitute.org/wp-content/uploads/2025/05/Cobalt-Market-Report-2024.pdf"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-cobalt.pdf"
+}
+],
+"share": {
+"scope": "World, 2024",
+"parts": [
+[
+"batteries",
+76
+]
+],
+"src": "Cobalt Institute"
+},
+"battery": {
+"z": 27,
+"cell": "lithium-ion cell",
+"anode": "graphite (carbon)",
+"cathode": "lithium cobalt oxide (LiCoO₂); cobalt also in NMC",
+"electrolyte": "lithium salt (e.g. LiPF₆) in organic carbonate solvents",
+"volts": 3.7,
+"ion": "Li⁺",
+"where": "phones and laptops",
+"element_role": "cobalt is in the cathode oxide that takes in lithium ions",
+"sources": [
+{
+"name": "ORNL/TM-2020/1729: Operation, manufacturing and supply chain of lithium-ion batteries",
+"url": "https://info.ornl.gov/sites/publications/Files/Pub146947.pdf"
+},
+{
+"name": "US DOE: Technology Strategy Assessment – Lithium-ion (2023)",
+"url": "https://www.energy.gov/sites/default/files/2023-07/Technology%20Strategy%20Assessment%20-%20Lithium-ion.pdf"
+},
+{
+"name": "US DOE Basic Energy Sciences: Electrical Energy Storage factual document (2017)",
+"url": "https://science.osti.gov/-/media/bes/pdf/reports/2017/EES_BRN_Factual_Doc.pdf"
+},
+{
+"name": "RSC periodic table: Cobalt",
+"url": "https://periodic-table.rsc.org/element/27/Cobalt"
+}
+]
+}
+},
+{
+"z": 28,
+"s": "Ni",
+"t": "A",
+"use": "Stainless steel and other alloys",
+"form": "Ni in stainless steel",
+"next": "plating; batteries",
+"see": "stainless steel spoons; coins",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/28/Nickel"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-nickel.pdf"
+}
+],
+"share": {
+"scope": "US",
+"parts": [
+[
+"stainless steel and alloys",
+85
+]
+],
+"src": "USGS"
+},
+"alloy": {
+"z": 28,
+"host": "iron (steel)",
+"added": "nickel",
+"pct": {
+"min": 8,
+"max": 10,
+"text": "typically 8–10% nickel (type 304 has 8%)"
+},
+"gain": [
+"corrosion"
+],
+"why": "nickel makes stainless steel tough, easy to shape and rust-resistant",
+"product": "kitchen sinks and cooking pots",
+"alloy_name": "austenitic stainless steel",
+"sources": [
+{
+"name": "Nickel Institute: Stainless steel – the role of nickel",
+"url": "https://nickelinstitute.org/en/nickel-applications/stainless-steel/"
+},
+{
+"name": "RSC periodic table: Nickel",
+"url": "https://periodic-table.rsc.org/element/28/Nickel"
+}
+]
+}
+},
+{
+"z": 29,
+"s": "Cu",
+"t": "E",
+"use": "Electrical wiring, cables and motors",
+"form": "Cu metal",
+"next": "plumbing and roofing",
+"see": "house wiring; phone chargers",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/29/Copper"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-copper.pdf"
+}
+],
+"share": {
+"scope": "US",
+"parts": [
+[
+"buildings (wiring, pipes)",
+42
+],
+[
+"electrical goods",
+23
+]
+],
+"src": "USGS"
+}
+},
+{
+"z": 30,
+"s": "Zn",
+"t": "B",
+"use": "Galvanising steel to stop rust",
+"form": "Zn coating",
+"next": "brass and bronze",
+"see": "galvanised roofing sheets (tôn kẽm)",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/30/Zinc"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-zinc.pdf"
+}
+]
+},
+{
+"z": 31,
+"s": "Ga",
+"t": "E",
+"use": "Integrated circuits (gallium arsenide chips)",
+"form": "GaAs, GaN",
+"next": "LEDs and laser diodes",
+"see": "chips in phones; LED lights",
+"card": "MINOR",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/31/Gallium"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-gallium.pdf"
+}
+],
+"share": {
+"scope": "US",
+"parts": [
+[
+"chips (integrated circuits)",
+79
+],
+[
+"LEDs and lasers",
+20
+]
+],
+"src": "USGS"
+}
+},
+{
+"z": 32,
+"s": "Ge",
+"t": "G",
+"use": "Fibre-optic cables",
+"form": "GeCl₄ → GeO₂ in glass fibre",
+"next": "infrared optics (night-vision lenses)",
+"see": "internet fibre cables",
+"card": "MAIN",
+"one": true,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/32/Germanium"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-germanium.pdf"
+}
+],
+"dispute": "Sources disagree: RSC says lenses are now the major use; USGS ranks fibre optics first (US)"
+},
+{
+"z": 33,
+"s": "As",
+"t": "I",
+"use": "Wood preservatives and pesticides",
+"form": "arsenic compounds",
+"next": "semiconductors (GaAs)",
+"see": "treated wooden posts",
+"card": "MINOR",
+"one": true,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/33/Arsenic"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-arsenic.pdf"
+}
+],
+"share": {
+"scope": "US",
+"parts": [
+[
+"pesticides and wood preservatives",
+84
+]
+],
+"src": "USGS"
+},
+"hazard": "Arsenic is toxic: its uses are strictly controlled, and some are banned.",
+"flow": {
+"z": 33,
+"title": "Arsenic: preserving wood",
+"stages": [
+{
+"label": "Smelter dust",
+"icon": "factory",
+"caption": "Arsenic is collected from the flue dust of copper, gold and lead smelters."
+},
+{
+"label": "Arsenic trioxide",
+"icon": "tank",
+"caption": "The arsenic is obtained as arsenic trioxide, a white powder."
+},
+{
+"label": "Arsenic acid",
+"icon": "factory",
+"caption": "Arsenic trioxide is made into arsenic acid, a key ingredient of wood preservative."
+},
+{
+"label": "Treated wood",
+"icon": "house",
+"caption": "Timber for poles and retaining walls is pressure-treated with the preservative."
+},
+{
+"label": "Strict control",
+"icon": "shield",
+"caption": "Arsenic is toxic, so its uses are strictly controlled."
+}
+],
+"sources": [
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-arsenic.pdf"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/33/Arsenic"
+}
+]
+}
+},
+{
+"z": 34,
+"s": "Se",
+"t": "I",
+"use": "Metallurgy, mainly making manganese metal",
+"form": "Se compounds",
+"next": "glassmaking; animal feed",
+"see": "bronze-tinted building glass",
+"card": "MINOR",
+"one": true,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/34/Selenium"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-selenium.pdf"
+}
+],
+"dispute": "Sources disagree: RSC says glass biggest; MCS 2025 page failed, MCS 2026 used",
+"share": {
+"scope": "World, 2025",
+"parts": [
+[
+"metallurgy",
+40
+],
+[
+"glass",
+20
+],
+[
+"agriculture",
+20
+]
+],
+"src": "USGS"
+},
+"flow": {
+"z": 34,
+"title": "Selenium: helping to make manganese",
+"stages": [
+{
+"label": "Copper refining",
+"icon": "factory",
+"caption": "Copper is purified by electrolysis, and selenium collects in the anode slimes."
+},
+{
+"label": "Selenium recovered",
+"icon": "tank",
+"caption": "Selenium is recovered from the slimes as a by-product."
+},
+{
+"label": "Manganese cells",
+"icon": "battery",
+"caption": "Selenium is added when manganese metal is made by electrolysis, so the yield is raised."
+},
+{
+"label": "Steel",
+"icon": "car",
+"caption": "The manganese metal is used in alloys such as steel."
+}
+],
+"sources": [
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-selenium.pdf"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/34/Selenium"
+}
+]
+}
+},
+{
+"z": 35,
+"s": "Br",
+"t": "I",
+"use": "Flame retardants and oil-well drilling fluids",
+"form": "organobromine compounds, bromide brines",
+"next": "water treatment; chemical intermediates",
+"see": "fire-safe TV and computer cases",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/35/Bromine"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-bromine.pdf"
+}
+],
+"flow": {
+"z": 35,
+"title": "Bromine: flame retardants",
+"stages": [
+{
+"label": "Bromide brine",
+"icon": "sea",
+"caption": "Hot brine that is rich in bromide is pumped down a tower."
+},
+{
+"label": "Chlorine added",
+"icon": "tank",
+"caption": "Chlorine is added, and the bromide is oxidised to bromine."
+},
+{
+"label": "Steam stripping",
+"icon": "factory",
+"caption": "Bromine is blown out with steam, condensed and purified."
+},
+{
+"label": "Flame retardant",
+"icon": "factory",
+"caption": "Bromine compounds are bonded to or mixed into plastics."
+},
+{
+"label": "Fire-safe cases",
+"icon": "house",
+"caption": "The plastic is made into TV and computer cases that resist fire."
+}
+],
+"equation": {
+"text": "Cl₂ + 2Br⁻ → Br₂ + 2Cl⁻",
+"say": "C L two plus two B R minus gives B R two plus two C L minus"
+},
+"sources": [
+{
+"name": "Essential Chemical Industry",
+"url": "https://essentialchemicalindustry.org/chemicals/bromine.html"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/35/Bromine"
+}
+]
+}
+},
+{
+"z": 36,
+"s": "Kr",
+"t": "H",
+"use": "Lighting and insulating double-glazed windows",
+"form": "Kr gas",
+"next": "lasers and camera flash lamps",
+"see": "energy-saving lamps",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/36/Krypton"
+},
+{
+"name": "Air Products",
+"url": "https://www.airproducts.co.uk/gases/krypton"
+}
+]
+},
+{
+"z": 37,
+"s": "Rb",
+"t": "I",
+"use": "Specialty glass (e.g. for fibre optics)",
+"form": "Rb₂CO₃",
+"next": "atomic clocks for GPS; medical imaging",
+"see": "GPS on phones (via satellites)",
+"card": "MINOR",
+"one": true,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/37/Rubidium"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-rubidium.pdf"
+}
+],
+"flow": {
+"z": 37,
+"title": "Rubidium: special glass for fibre optics",
+"stages": [
+{
+"label": "Lepidolite mine",
+"icon": "mine",
+"caption": "Lepidolite is mined for lithium, and rubidium is recovered as a by-product."
+},
+{
+"label": "Rubidium carbonate",
+"icon": "tank",
+"caption": "The rubidium concentrate is made into rubidium carbonate."
+},
+{
+"label": "Special glass",
+"icon": "glass",
+"caption": "Rubidium carbonate is added to special glass to make it more stable."
+},
+{
+"label": "Optical fibres",
+"icon": "wire",
+"caption": "The glass is used in fibre-optic networks that carry internet signals."
+}
+],
+"sources": [
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-rubidium.pdf"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/37/Rubidium"
+}
+]
+}
+},
+{
+"z": 38,
+"s": "Sr",
+"t": "G",
+"use": "Ceramic magnets and red fireworks (tied)",
+"form": "SrCO₃, Sr(NO₃)₂",
+"next": "drilling fluids",
+"see": "red Tết fireworks; fridge magnets",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/38/Strontium"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-strontium.pdf"
+}
+],
+"share": {
+"scope": "US",
+"parts": [
+[
+"ceramic magnets",
+40
+],
+[
+"fireworks and flares",
+40
+]
+],
+"src": "USGS"
+}
+},
+{
+"z": 39,
+"s": "Y",
+"t": "I",
+"use": "Ceramics and catalysts (sources do not rank its uses)",
+"form": "Y₂O₃, YAG",
+"next": "lasers; phosphors in LEDs and screens",
+"see": "white LED bulbs",
+"card": "MINOR",
+"one": true,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/39/Yttrium"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-yttrium.pdf"
+}
+],
+"unranked": true,
+"flow": {
+"z": 39,
+"title": "Yttrium: ceramics and catalysts",
+"stages": [
+{
+"label": "Clay ore",
+"icon": "mine",
+"caption": "Yttrium is mined mostly from weathered clay deposits in China and Burma."
+},
+{
+"label": "Separation plant",
+"icon": "factory",
+"caption": "Yttrium is separated from the other rare earth elements."
+},
+{
+"label": "Yttrium oxide",
+"icon": "tank",
+"caption": "Most yttrium is used as oxide compounds."
+},
+{
+"label": "Ceramics",
+"icon": "rock",
+"caption": "The oxide is added to zirconia to make tough ceramics for seals and bearings."
+},
+{
+"label": "Catalysts",
+"icon": "factory",
+"caption": "Yttrium is also used in catalysts, lasers and phosphors for lighting."
+}
+],
+"sources": [
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-yttrium.pdf"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/39/Yttrium"
+}
+]
+}
+},
+{
+"z": 40,
+"s": "Zr",
+"t": "I",
+"use": "Zircon in ceramics (tiles, glazes) and foundry sand",
+"form": "zircon (ZrSiO₄)",
+"next": "Zr alloy tubes in nuclear reactors",
+"see": "white glazed floor tiles",
+"card": "MINOR",
+"one": true,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/40/Zirconium"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-zirconium-hafnium.pdf"
+}
+],
+"dispute": "Sources disagree: RSC says >90% nuclear (Zr metal only); USGS: ceramics lead for zircon",
+"flow": {
+"z": 40,
+"title": "Zirconium: zircon in tiles and glazes",
+"stages": [
+{
+"label": "Mineral sands",
+"icon": "sea",
+"caption": "Heavy mineral sands are dug up, and zircon is recovered as a coproduct."
+},
+{
+"label": "Zircon sand",
+"icon": "rock",
+"caption": "Zircon, which is zirconium silicate, is separated and ground."
+},
+{
+"label": "Glaze mix",
+"icon": "tank",
+"caption": "Zircon is added to ceramic glazes to make them white and opaque."
+},
+{
+"label": "Glazed tiles",
+"icon": "house",
+"caption": "The glazed tiles are fired and used on floors and walls."
+}
+],
+"sources": [
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-zirconium-hafnium.pdf"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/40/Zirconium"
+}
+]
+}
+},
+{
+"z": 41,
+"s": "Nb",
+"t": "A",
+"use": "Added to steel to make it stronger, e.g. for pipelines and bridges",
+"form": "ferroniobium (niobium-iron alloy) in steel",
+"next": "Superalloys for jet engines; superconducting MRI magnets",
+"see": "steel in gas pipelines and bridges",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-niobium.pdf"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/41/Niobium"
+}
+],
+"share": {
+"scope": "US",
+"parts": [
+[
+"steels",
+77
+],
+[
+"superalloys",
+21
+]
+],
+"src": "USGS"
+},
+"alloy": {
+"z": 41,
+"host": "iron (steel)",
+"added": "niobium",
+"pct": {
+"min": 0.1,
+"max": 0.1,
+"text": "about 0.1% niobium"
+},
+"gain": [
+"strength"
+],
+"why": "a tiny amount of niobium makes steel stronger, even when cold",
+"product": "gas pipelines and bridge girders",
+"alloy_name": "niobium steel",
+"sources": [
+{
+"name": "RSC periodic table: Niobium",
+"url": "https://periodic-table.rsc.org/element/41/Niobium"
+},
+{
+"name": "USGS Mineral Commodity Summaries 2025: Niobium",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-niobium.pdf"
+}
+]
+}
+},
+{
+"z": 42,
+"s": "Mo",
+"t": "A",
+"use": "Alloying agent in steel and cast iron for strength and heat resistance",
+"form": "molybdenum alloyed into steel, cast iron, superalloys",
+"next": "Catalysts, lubricants (molybdenum disulfide) and pigments",
+"see": "spanners, drill bits, engine parts",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-molybdenum.pdf"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/42/Molybdenum"
+}
+],
+"alloy": {
+"z": 42,
+"host": "iron (steel)",
+"added": "molybdenum",
+"pct": {
+"min": 0.25,
+"max": 0.9,
+"text": "about 0.25%, up to 0.9% molybdenum"
+},
+"gain": [
+"strength",
+"hardness"
+],
+"why": "molybdenum lets thick steel parts harden right through",
+"product": "car crankshafts and high-strength bolts",
+"alloy_name": "chromium–molybdenum steel",
+"sources": [
+{
+"name": "IMOA: Heat treatable engineering steel",
+"url": "https://www.imoa.info/molybdenum-uses/molybdenum-grade-alloy-steels-irons/heat-treatable-engineering-steel.php"
+},
+{
+"name": "RSC periodic table: Molybdenum",
+"url": "https://periodic-table.rsc.org/element/42/Molybdenum"
+}
+]
+}
+},
+{
+"z": 43,
+"s": "Tc",
+"t": "K",
+"use": "Medical scans of bones, heart and other organs",
+"form": "Tc-99m isotope in injected compounds",
+"next": "Corrosion inhibitor for steel in closed systems",
+"see": "hospital bone and heart scans",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/43/Technetium"
+},
+{
+"name": "World Nuclear Association",
+"url": "https://world-nuclear.org/information-library/non-power-nuclear-applications/radioisotopes-research/radioisotopes-in-medicine"
+}
+],
+"share": {
+"scope": "World: nuclear medicine scans",
+"parts": [
+[
+"use Tc-99m",
+80
+]
+],
+"src": "WNA"
+},
+"hazard": "Radioactive: it is handled only in licensed labs, hospitals or power stations."
+},
+{
+"z": 44,
+"s": "Ru",
+"t": "C",
+"use": "Catalysts for making chemicals",
+"form": "ruthenium metal and compounds as catalysts",
+"next": "Chip resistors, electrical contacts and hard disks",
+"see": "computer hard disks",
+"card": "MINOR",
+"one": true,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/44/Ruthenium"
+},
+{
+"name": "Johnson Matthey",
+"url": "https://matthey.com/documents/161599/509428/PGM-Market-Report-24.pdf"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-platinum-group.pdf"
+}
+],
+"dispute": "Sources disagree: RSC says electronics is main use; JM 2023 data put chemical first",
+"share": {
+"scope": "World, 2023",
+"parts": [
+[
+"chemical catalysts",
+42
+],
+[
+"electrical",
+31
+]
+],
+"src": "Johnson Matthey"
+},
+"catalyst": {
+"z": 44,
+"where": "ammonia plant",
+"reaction": "N₂ + 3H₂ → 2NH₃",
+"reactants": [
+"N₂",
+"H₂"
+],
+"products": [
+"NH₃"
+],
+"say": "N two plus three H two gives two N H three",
+"fact": "In 2023, 42% of ruthenium demand was for chemical uses",
+"sources": [
+{
+"name": "RSC periodic table: Ruthenium",
+"url": "https://periodic-table.rsc.org/element/44/Ruthenium"
+},
+{
+"name": "Johnson Matthey PGM Market Report 2024",
+"url": "https://matthey.com/documents/161599/509428/PGM-Market-Report-24.pdf"
+}
+],
+"note": "RSC names ammonia and acetic acid catalysts but says most ruthenium goes to electronics"
+}
+},
+{
+"z": 45,
+"s": "Rh",
+"t": "C",
+"use": "Catalytic converters that clean car exhaust fumes",
+"form": "rhodium metal coated on converter",
+"next": "Catalysts for nitric and acetic acid; mirrors and reflectors",
+"see": "car exhaust converters",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/45/Rhodium"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-platinum-group.pdf"
+},
+{
+"name": "Johnson Matthey",
+"url": "https://matthey.com/documents/161599/509428/PGM-Market-Report-24.pdf"
+}
+],
+"share": {
+"scope": "World",
+"parts": [
+[
+"catalytic converters",
+80
+]
+],
+"src": "RSC"
+},
+"catalyst": {
+"z": 45,
+"where": "catalytic converter",
+"reaction": "2CO + 2NO → 2CO₂ + N₂",
+"reactants": [
+"CO",
+"NO"
+],
+"products": [
+"CO₂",
+"N₂"
+],
+"say": "two C O plus two N O gives two C O two plus N two",
+"fact": "About 80% of rhodium goes into car catalytic converters",
+"sources": [
+{
+"name": "RSC periodic table: Rhodium",
+"url": "https://periodic-table.rsc.org/element/45/Rhodium"
+}
+]
+}
+},
+{
+"z": 46,
+"s": "Pd",
+"t": "C",
+"use": "Catalytic converters that clean car exhaust fumes",
+"form": "palladium metal coated on converter",
+"next": "Capacitors in phones and laptops; jewellery and dental alloys",
+"see": "car exhaust converters",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/46/Palladium"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-platinum-group.pdf"
+}
+],
+"catalyst": {
+"z": 46,
+"where": "catalytic converter",
+"reaction": "2C₈H₁₈ + 25O₂ → 16CO₂ + 18H₂O",
+"reactants": [
+"C₈H₁₈",
+"O₂"
+],
+"products": [
+"CO₂",
+"H₂O"
+],
+"say": "two C eight H eighteen plus twenty-five O two gives sixteen C O two plus eighteen H two O",
+"fact": "Most palladium is used in car catalytic converters",
+"sources": [
+{
+"name": "RSC periodic table: Palladium",
+"url": "https://periodic-table.rsc.org/element/46/Palladium"
+}
+],
+"note": "RSC: converters turn unburned hydrocarbons into CO₂ and water; octane stands in for petrol"
+}
+},
+{
+"z": 47,
+"s": "Ag",
+"t": "B",
+"use": "Electrical and electronic parts, and investment bars",
+"form": "silver metal",
+"next": "Solar panels; coins and medals",
+"see": "phone circuit boards, solar panels",
+"card": "MINOR",
+"one": true,
+"sources": [
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-silver.pdf"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/47/Silver"
+}
+],
+"share": {
+"scope": "US, 2024",
+"parts": [
+[
+"investment bars",
+30
+],
+[
+"electrical",
+29
+],
+[
+"coins",
+12
+],
+[
+"solar panels",
+12
+]
+],
+"src": "USGS"
+}
+},
+{
+"z": 48,
+"s": "Cd",
+"t": "D",
+"use": "Nickel-cadmium rechargeable batteries",
+"form": "cadmium metal and compounds in NiCd cells",
+"next": "Coatings, pigments, alloys; cadmium telluride solar panels",
+"see": "old cordless-drill batteries",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-cadmium.pdf"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/48/Cadmium"
+}
+],
+"share": {
+"scope": "World",
+"parts": [
+[
+"NiCd batteries",
+80
+]
+],
+"src": "RSC"
+},
+"hazard": "Cadmium is toxic, and its use in batteries is being phased out.",
+"battery": {
+"z": 48,
+"cell": "nickel–cadmium (NiCd) cell",
+"anode": "cadmium (Cd)",
+"cathode": "nickel oxyhydroxide (NiOOH)",
+"electrolyte": "potassium hydroxide solution (KOH)",
+"volts": 1.2,
+"ion": "OH⁻",
+"where": "older cordless power tools",
+"element_role": "cadmium is the negative electrode; it becomes Cd(OH)₂",
+"sources": [
+{
+"name": "US DOE Basic Energy Sciences: Electrical Energy Storage factual document (2017)",
+"url": "https://science.osti.gov/-/media/bes/pdf/reports/2017/EES_BRN_Factual_Doc.pdf"
+},
+{
+"name": "RSC periodic table: Cadmium",
+"url": "https://periodic-table.rsc.org/element/48/Cadmium"
+}
+]
+}
+},
+{
+"z": 49,
+"s": "In",
+"t": "E",
+"use": "Indium tin oxide coating for touchscreens and flat-panel displays",
+"form": "indium tin oxide (ITO) thin film",
+"next": "Alloys and solders; semiconductors",
+"see": "phone and TV screens",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-indium.pdf"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/49/Indium"
+}
+]
+},
+{
+"z": 50,
+"s": "Sn",
+"t": "B",
+"use": "Tin coating on steel cans (tinplate) and tin chemicals",
+"form": "tin metal coating; tin compounds",
+"next": "Solder for electronics; bronze and other alloys",
+"see": "tin cans; solder on circuit boards",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-tin.pdf"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/50/Tin"
+}
+],
+"share": {
+"scope": "US, 2024",
+"parts": [
+[
+"tinplate",
+23
+],
+[
+"chemicals",
+22
+],
+[
+"solder",
+11
+]
+],
+"src": "USGS"
+}
+},
+{
+"z": 51,
+"s": "Sb",
+"t": "A",
+"use": "Hardening lead for batteries and bullets; flame retardants",
+"form": "antimony-lead alloy; antimony compounds",
+"next": "Glass, ceramics and rubber products",
+"see": "car batteries; fire-safe plastics",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-antimony.pdf"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/51/Antimony"
+}
+],
+"share": {
+"scope": "US",
+"parts": [
+[
+"metal products",
+40
+],
+[
+"flame retardants",
+39
+]
+],
+"src": "USGS"
+},
+"alloy": {
+"z": 51,
+"host": "lead",
+"added": "antimony",
+"pct": {
+"min": 4,
+"max": 6,
+"text": "4–6% antimony"
+},
+"gain": [
+"hardness",
+"strength"
+],
+"why": "antimony hardens soft lead",
+"product": "car battery plates",
+"alloy_name": "antimonial lead (lead–antimony alloy)",
+"sources": [
+{
+"name": "USGS Professional Paper 1802-C: Antimony",
+"url": "https://pubs.usgs.gov/pp/1802/c/pp1802c.pdf"
+},
+{
+"name": "RSC periodic table: Antimony",
+"url": "https://periodic-table.rsc.org/element/51/Antimony"
+}
+]
+}
+},
+{
+"z": 52,
+"s": "Te",
+"t": "E",
+"use": "Thin-film solar panels",
+"form": "cadmium telluride",
+"next": "Thermoelectric coolers; alloys in steel and copper",
+"see": "solar panel farms",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-tellurium.pdf"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/52/Tellurium"
+}
+],
+"share": {
+"scope": "World, 2025",
+"parts": [
+[
+"solar cells",
+70
+],
+[
+"thermoelectric devices",
+15
+]
+],
+"src": "USGS"
+}
+},
+{
+"z": 53,
+"s": "I",
+"t": "K",
+"use": "X-ray contrast dyes injected for medical scans",
+"form": "organic iodine compounds",
+"next": "Medicines; LCD polarising filters; iodised salt; disinfectants",
+"see": "CT-scan contrast dye in hospitals",
+"card": "MINOR",
+"one": true,
+"sources": [
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-iodine.pdf"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/53/Iodine"
+}
+]
+},
+{
+"z": 54,
+"s": "Xe",
+"t": "G",
+"use": "Bright lamps: car headlights, cinema projectors, camera flashes",
+"form": "xenon gas",
+"next": "Ion thrusters for satellites; etching computer chips",
+"see": "car headlights",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/54/Xenon"
+},
+{
+"name": "SFA Oxford",
+"url": "https://www.sfa-oxford.com/rare-earths-and-minor-metals/minor-metals-and-minerals/xenon-54-xe"
+}
+]
+},
+{
+"z": 55,
+"s": "Cs",
+"t": "J",
+"use": "Heavy drilling fluids for deep oil and gas wells",
+"form": "caesium formate brine",
+"next": "Atomic clocks for GPS and phone networks",
+"see": "GPS timing (atomic clocks)",
+"card": "MINOR",
+"one": false,
+"sources": [
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-cesium.pdf"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/55/Caesium"
+}
+]
+},
+{
+"z": 56,
+"s": "Ba",
+"t": "J",
+"use": "Weighting agent in drilling mud for oil and gas wells",
+"form": "barium sulfate (barite)",
+"next": "Fillers in paint and plastics; barium meal for X-rays",
+"see": "barium meal X-ray in hospital",
+"card": "MINOR",
+"one": false,
+"sources": [
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-barite.pdf"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/56/Barium"
+}
+],
+"share": {
+"scope": "US: barite",
+"parts": [
+[
+"drilling fluids",
+90
+]
+],
+"src": "USGS"
+}
+},
+{
+"z": 57,
+"s": "La",
+"t": "C",
+"use": "Catalysts for refining crude oil into petrol",
+"form": "lanthanum oxide in cracking catalysts",
+"next": "Optical glass; nickel-metal hydride batteries",
+"see": "petrol from oil refineries",
+"card": "MINOR",
+"one": false,
+"sources": [
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/sir/2011/5094/pdf/sir2011-5094.pdf"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-rare-earths.pdf"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/57/Lanthanum"
+}
+],
+"share": {
+"scope": "World, 2008",
+"parts": [
+[
+"catalysts",
+47
+],
+[
+"glass",
+21
+]
+],
+"src": "USGS"
+},
+"catalyst": {
+"z": 57,
+"where": "oil refinery cracking unit",
+"reaction": "C₁₂H₂₆ → C₈H₁₈ + C₄H₈",
+"reactants": [
+"C₁₂H₂₆"
+],
+"products": [
+"C₈H₁₈",
+"C₄H₈"
+],
+"say": "C twelve H twenty-six gives C eight H eighteen plus C four H eight",
+"fact": "In 2008, 47% of lanthanum went into catalysts",
+"sources": [
+{
+"name": "USGS SIR 2011-5094: rare earth elements",
+"url": "https://pubs.usgs.gov/sir/2011/5094/pdf/sir2011-5094.pdf"
+},
+{
+"name": "RSC periodic table: Lanthanum",
+"url": "https://periodic-table.rsc.org/element/57/Lanthanum"
+}
+],
+"note": "world share, 2008 data (earlier research row)"
+}
+},
+{
+"z": 58,
+"s": "Ce",
+"t": "I",
+"use": "Polishing and making glass, e.g. screens and lenses",
+"form": "cerium oxide",
+"next": "Catalysts, e.g. car exhaust converters and self-cleaning ovens",
+"see": "polished glass on phone screens",
+"card": "MAIN",
+"one": true,
+"sources": [
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/sir/2011/5094/pdf/sir2011-5094.pdf"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/58/Cerium"
+}
+],
+"share": {
+"scope": "World, 2008",
+"parts": [
+[
+"glass and polishing",
+44
+],
+[
+"catalysts",
+21
+]
+],
+"src": "USGS"
+},
+"flow": {
+"z": 58,
+"title": "Cerium: polishing glass",
+"stages": [
+{
+"label": "Bastnaesite ore",
+"icon": "mine",
+"caption": "Bastnaesite ore is mined as a source of cerium and other rare earths."
+},
+{
+"label": "Acid treatment",
+"icon": "factory",
+"caption": "The ore is heated and treated with hydrochloric acid, and cerium oxide is produced."
+},
+{
+"label": "Polishing powder",
+"icon": "tank",
+"caption": "Cerium oxide is made into a hard polishing powder."
+},
+{
+"label": "Spinning glass",
+"icon": "factory",
+"caption": "The powder is sprayed onto spinning glass, so that the surface is polished smooth."
+},
+{
+"label": "Screens, lenses",
+"icon": "glass",
+"caption": "Polished glass is used for screens and lenses."
+}
+],
+"sources": [
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/sir/2011/5094/pdf/sir2011-5094.pdf"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/58/Cerium"
+}
+]
+}
+},
+{
+"z": 59,
+"s": "Pr",
+"t": "F",
+"use": "Strong neodymium-iron-boron magnets",
+"form": "praseodymium metal in NdFeB alloy",
+"next": "Colouring glass yellow; welders' goggles; magnesium alloys",
+"see": "electric motorbike motors",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/sir/2011/5094/pdf/sir2011-5094.pdf"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/59/Praseodymium"
+}
+],
+"share": {
+"scope": "World, 2008",
+"parts": [
+[
+"NdFeB magnets",
+70
+]
+],
+"src": "USGS"
+}
+},
+{
+"z": 60,
+"s": "Nd",
+"t": "F",
+"use": "Very strong permanent magnets for motors, speakers and turbines",
+"form": "neodymium-iron-boron (NdFeB) alloy",
+"next": "Coloured glass; lasers",
+"see": "earbuds, speakers, electric motors",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/sir/2011/5094/pdf/sir2011-5094.pdf"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/60/Neodymium"
+}
+],
+"share": {
+"scope": "World, 2008",
+"parts": [
+[
+"NdFeB magnets",
+76
+]
+],
+"src": "USGS"
+}
+},
+{
+"z": 61,
+"s": "Pm",
+"t": "M",
+"use": "None outside research",
+"form": "Pm-147 isotope",
+"next": "Tiny nuclear batteries; thickness gauges",
+"see": null,
+"card": "MINOR",
+"one": true,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/61/Promethium"
+}
+],
+"hazard": "Radioactive: it is handled only in licensed labs, hospitals or power stations.",
+"made": {
+"z": 61,
+"how": "reactor",
+"target": "uranium",
+"isotope": "promethium-147",
+"half_life": {
+"value": 2.62,
+"unit": "y",
+"text": "about 2.6 years"
+},
+"decays_to": "samarium-147",
+"decay_mode": "beta-minus",
+"amount": null,
+"first_made": "1945, Oak Ridge, Tennessee (Marinsky, Glendenin, Coryell)",
+"research_use": "tiny nuclear batteries and thickness gauges",
+"note": "separated from fission products of uranium reactor fuel; Pm-145 (17.7 y) is longest-lived but Pm-147 is the one used",
+"sources": [
+{
+"name": "RSC periodic table: Promethium",
+"url": "https://periodic-table.rsc.org/element/61/Promethium"
+},
+{
+"name": "NNDC/BNL Nuclear Wallet Cards (radioactive), Oct 2023",
+"url": "https://www.nndc.bnl.gov/walletcards/doc/wallet-cards-radioactive-2023-10.pdf"
+}
+]
+}
+},
+{
+"z": 62,
+"s": "Sm",
+"t": "F",
+"use": "Samarium-cobalt magnets that work at high temperatures",
+"form": "samarium-cobalt alloy",
+"next": "Neutron absorber in reactors; Sm-153 bone-pain treatment",
+"see": "older headphones",
+"card": "MAIN",
+"one": true,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/62/Samarium"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/sir/2011/5094/pdf/sir2011-5094.pdf"
+},
+{
+"name": "World Nuclear Association",
+"url": "https://world-nuclear.org/information-library/non-power-nuclear-applications/radioisotopes-research/radioisotopes-in-medicine"
+}
+],
+"dispute": "Sources disagree: USGS 2008 table puts most Sm under battery alloys; RSC stresses magnets"
+},
+{
+"z": 63,
+"s": "Eu",
+"t": "G",
+"use": "Red and blue phosphors in lamps and screens",
+"form": "europium oxide phosphors",
+"next": "Anti-forgery glow on euro banknotes; reactor control rods",
+"see": "LED lamps and screens",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/sir/2011/5094/pdf/sir2011-5094.pdf"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/63/Europium"
+}
+],
+"share": {
+"scope": "World, 2008",
+"parts": [
+[
+"phosphors",
+100
+]
+],
+"src": "USGS"
+}
+},
+{
+"z": 64,
+"s": "Gd",
+"t": "F",
+"use": "Additive in magnets and heat-resistant alloys",
+"form": "gadolinium metal in alloys",
+"next": "Contrast agent injected for MRI scans",
+"see": "MRI scans in hospitals",
+"card": "MINOR",
+"one": true,
+"sources": [
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/sir/2011/5094/pdf/sir2011-5094.pdf"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/64/Gadolinium"
+}
+],
+"share": {
+"scope": "World, 2008",
+"parts": [
+[
+"magnets",
+69
+],
+[
+"phosphors",
+21
+]
+],
+"src": "USGS"
+}
+},
+{
+"z": 65,
+"s": "Tb",
+"t": "F",
+"use": "Heat-resistant magnets for electric motors, with dysprosium",
+"form": "terbium in NdFeB alloy",
+"next": "Green phosphors in lamps and screens",
+"see": "electric car motors",
+"card": "MINOR",
+"one": true,
+"sources": [
+{
+"name": "S&P Global",
+"url": "https://www.spglobal.com/content/dam/spglobal/global-assets/en/special-reports/critical-mineral-market-reports/Market%20Report%20-%20DyTb%20oxide%20Oct26.pdf"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/sir/2011/5094/pdf/sir2011-5094.pdf"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/65/Terbium"
+}
+],
+"share": {
+"scope": "World, about 2025",
+"parts": [
+[
+"magnets",
+64
+],
+[
+"phosphors and electronics",
+36
+]
+],
+"src": "S&P Global"
+}
+},
+{
+"z": 66,
+"s": "Dy",
+"t": "F",
+"use": "Heat-resistant magnets for electric car motors and wind turbines",
+"form": "dysprosium in NdFeB alloy",
+"next": "Halide lamps; reactor control rods",
+"see": "electric car and wind turbine motors",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/66/Dysprosium"
+},
+{
+"name": "S&P Global",
+"url": "https://www.spglobal.com/content/dam/spglobal/global-assets/en/special-reports/critical-mineral-market-reports/Market%20Report%20-%20DyTb%20oxide%20Oct26.pdf"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/sir/2011/5094/pdf/sir2011-5094.pdf"
+}
+],
+"share": {
+"scope": "World",
+"parts": [
+[
+"permanent magnets",
+98
+]
+],
+"src": "S&P Global"
+}
+},
+{
+"z": 67,
+"s": "Ho",
+"t": "F",
+"use": "Few uses: small amounts in magnets and nuclear control rods",
+"form": "holmium metal in alloys",
+"next": "Ho-166 microspheres for liver tumours",
+"see": null,
+"card": "MINOR",
+"one": true,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/67/Holmium"
+},
+{
+"name": "Los Alamos",
+"url": "https://periodic.lanl.gov/67.shtml"
+},
+{
+"name": "World Nuclear Association",
+"url": "https://world-nuclear.org/information-library/non-power-nuclear-applications/radioisotopes-research/radioisotopes-in-medicine"
+}
+]
+},
+{
+"z": 68,
+"s": "Er",
+"t": "G",
+"use": "Amplifying signals in fibre-optic cables",
+"form": "erbium-doped glass fibre",
+"next": "Pink colour for glass and glazes; infrared safety glasses",
+"see": "fibre-optic internet cables",
+"card": "MAIN",
+"one": true,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/68/Erbium"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths-heavy.pdf"
+}
+]
+},
+{
+"z": 69,
+"s": "Tm",
+"t": "K",
+"use": "Radiation source in portable X-ray machines",
+"form": "Tm-170 isotope made in reactors",
+"next": "Surgical and fibre lasers",
+"see": null,
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/69/Thulium"
+},
+{
+"name": "Los Alamos",
+"url": "https://periodic.lanl.gov/69.shtml"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths-heavy.pdf"
+}
+]
+},
+{
+"z": 70,
+"s": "Yb",
+"t": "G",
+"use": "Lasers for cutting, welding and microscopy",
+"form": "ytterbium-doped laser glass and crystals",
+"next": "Industrial catalysts; stainless-steel additive",
+"see": null,
+"card": "MINOR",
+"one": true,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/70/Ytterbium"
+},
+{
+"name": "Los Alamos",
+"url": "https://periodic.lanl.gov/70.shtml"
+},
+{
+"name": "coherent.com",
+"url": "https://www.coherent.com/news/glossary/ytterbium-laser"
+}
+],
+"dispute": "Sources disagree; no tonnage data; atomic clocks are research use"
+},
+{
+"z": 71,
+"s": "Lu",
+"t": "K",
+"use": "Medical: PET scanner crystals and Lu-177 cancer treatment",
+"form": "lutetium silicate crystals; Lu-177 isotope",
+"next": "Catalysts for cracking oil in refineries",
+"see": "PET scans in hospitals",
+"card": "MAIN",
+"one": true,
+"sources": [
+{
+"name": "SFA Oxford",
+"url": "https://www.sfa-oxford.com/rare-earths-and-minor-metals/rare-earths-elements/lutetium-market-and-lutetium-price-drivers/"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/71/Lutetium"
+},
+{
+"name": "Los Alamos",
+"url": "https://periodic.lanl.gov/71.shtml"
+},
+{
+"name": "World Nuclear Association",
+"url": "https://world-nuclear.org/information-library/non-power-nuclear-applications/radioisotopes-research/radioisotopes-in-medicine"
+}
+],
+"dispute": "Sources disagree: RSC and LANL give refinery catalysts as one of few uses"
+},
+{
+"z": 72,
+"s": "Hf",
+"t": "A",
+"use": "Superalloys for jet engine and turbine parts",
+"form": "hafnium metal in nickel superalloys",
+"next": "Nuclear reactor control rods; plasma cutting torches",
+"see": "jet engines",
+"card": "MINOR",
+"one": true,
+"sources": [
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-zirconium-hafnium.pdf"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/72/Hafnium"
+}
+],
+"alloy": {
+"z": 72,
+"host": "nickel (superalloy)",
+"added": "hafnium",
+"pct": {
+"min": null,
+"max": null,
+"text": null
+},
+"gain": [
+"heat"
+],
+"why": "helps superalloys withstand very high temperatures",
+"product": "jet engine parts",
+"alloy_name": "nickel-based superalloy",
+"note": "no sourced percentage",
+"sources": [
+{
+"name": "RSC periodic table: Hafnium",
+"url": "https://periodic-table.rsc.org/element/72/Hafnium"
+},
+{
+"name": "USGS Mineral Commodity Summaries 2025: Zirconium Hafnium",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-zirconium-hafnium.pdf"
+}
+]
+}
+},
+{
+"z": 73,
+"s": "Ta",
+"t": "E",
+"use": "Tiny capacitors in phones, laptops and cars",
+"form": "tantalum powder and wire",
+"next": "Superalloys; surgical implants; corrosion-proof chemical equipment",
+"see": "capacitors in phones and laptops",
+"card": "MAIN",
+"one": true,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/73/Tantalum"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-tantalum.pdf?v=050706"
+}
+]
+},
+{
+"z": 74,
+"s": "W",
+"t": "J",
+"use": "Cemented carbide cutting and drilling tools",
+"form": "tungsten carbide",
+"next": "Alloys, welding electrodes, heating elements",
+"see": "drill bits and cutting tools",
+"card": "MINOR",
+"one": false,
+"sources": [
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-tungsten.pdf"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/74/Tungsten"
+}
+],
+"share": {
+"scope": "US",
+"parts": [
+[
+"cemented carbide tools",
+60
+]
+],
+"src": "USGS"
+}
+},
+{
+"z": 75,
+"s": "Re",
+"t": "A",
+"use": "Superalloys for hot jet engine turbine blades",
+"form": "rhenium in nickel superalloys",
+"next": "Catalysts for making high-octane petrol",
+"see": "jet engines",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-rhenium.pdf"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/75/Rhenium"
+}
+],
+"share": {
+"scope": "US",
+"parts": [
+[
+"superalloys",
+80
+],
+[
+"catalysts",
+15
+]
+],
+"src": "USGS"
+},
+"alloy": {
+"z": 75,
+"host": "nickel (superalloy)",
+"added": "rhenium",
+"pct": {
+"min": 3,
+"max": 6,
+"text": "3 or 6% rhenium"
+},
+"gain": [
+"heat"
+],
+"why": "rhenium keeps turbine blades strong at very high temperatures",
+"product": "jet engine turbine blades",
+"alloy_name": "nickel-based superalloy",
+"sources": [
+{
+"name": "USGS Fact Sheet 2014–3101: Rhenium",
+"url": "https://pubs.usgs.gov/fs/2014/3101/pdf/fs2014-3101.pdf"
+},
+{
+"name": "RSC periodic table: Rhenium",
+"url": "https://periodic-table.rsc.org/element/75/Rhenium"
+}
+]
+}
+},
+{
+"z": 76,
+"s": "Os",
+"t": "J",
+"use": "Very hard alloys for pen nibs, pivots and contacts",
+"form": "osmium alloyed with other platinum metals",
+"next": "Catalyst in chemical industry",
+"see": "fountain-pen nibs",
+"card": "MAIN",
+"one": true,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/76/Osmium"
+}
+]
+},
+{
+"z": 77,
+"s": "Ir",
+"t": "B",
+"use": "Long-lasting electrodes for electrochemical plants",
+"form": "iridium coatings on electrodes",
+"next": "Electrical uses (crucibles); spark plugs; catalysts",
+"see": null,
+"card": "MINOR",
+"one": true,
+"sources": [
+{
+"name": "Johnson Matthey",
+"url": "https://matthey.com/documents/161599/509428/PGM-Market-Report-24.pdf"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/77/Iridium"
+}
+],
+"share": {
+"scope": "World, 2023",
+"parts": [
+[
+"electrochemical electrodes",
+46
+]
+],
+"src": "Johnson Matthey"
+}
+},
+{
+"z": 78,
+"s": "Pt",
+"t": "C",
+"use": "Catalytic converters that clean vehicle exhaust",
+"form": "platinum metal coated on converter",
+"next": "Jewellery; glass-making and chemical catalysts",
+"see": "car exhaust converters; jewellery",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/78/Platinum"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-platinum-group.pdf"
+},
+{
+"name": "Johnson Matthey",
+"url": "https://matthey.com/documents/161599/509428/PGM-Market-Report-24.pdf"
+}
+],
+"share": {
+"scope": "World",
+"parts": [
+[
+"catalytic converters",
+50
+]
+],
+"src": "RSC"
+},
+"catalyst": {
+"z": 78,
+"where": "catalytic converter",
+"reaction": "2CO + O₂ → 2CO₂",
+"reactants": [
+"CO",
+"O₂"
+],
+"products": [
+"CO₂"
+],
+"say": "two C O plus O two gives two C O two",
+"fact": "Converters take about half of platinum demand each year",
+"sources": [
+{
+"name": "RSC periodic table: Platinum",
+"url": "https://periodic-table.rsc.org/element/78/Platinum"
+},
+{
+"name": "RSC periodic table: Palladium",
+"url": "https://periodic-table.rsc.org/element/46/Palladium"
+}
+]
+}
+},
+{
+"z": 79,
+"s": "Au",
+"t": "B",
+"use": "Jewellery",
+"form": "gold metal and gold alloys",
+"next": "Central-bank reserves and investment bars",
+"see": "gold jewellery shops",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-gold.pdf"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/79/Gold"
+}
+],
+"share": {
+"scope": "World, 2024",
+"parts": [
+[
+"jewellery",
+45
+],
+[
+"central banks",
+21
+],
+[
+"bars",
+19
+]
+],
+"src": "USGS"
+}
+},
+{
+"z": 80,
+"s": "Hg",
+"t": "E",
+"use": "Switches, relays and sensors (US); small-scale gold mining worldwide",
+"form": "liquid mercury metal",
+"next": "Dental amalgam fillings; chemical catalysts",
+"see": "dental fillings",
+"card": "MINOR",
+"one": true,
+"sources": [
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-mercury.pdf"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/80/Mercury"
+}
+],
+"dispute": "Sources disagree: RSC says chemical catalysts; world gold-mining use is harmful and restricted",
+"share": {
+"scope": "US",
+"parts": [
+[
+"switches, relays and sensors",
+65
+],
+[
+"dental",
+27
+]
+],
+"src": "USGS"
+},
+"hazard": "Mercury is toxic: an international treaty (the Minamata Convention) limits its uses."
+},
+{
+"z": 81,
+"s": "Tl",
+"t": "E",
+"use": "Electronics: light sensors and gamma-ray detectors",
+"form": "thallium compounds; thallium-doped sodium iodide crystals",
+"next": "Tl-201 heart scans; special glass and infrared optics",
+"see": null,
+"card": "MINOR",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/81/Thallium"
+},
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-thallium.pdf"
+},
+{
+"name": "World Nuclear Association",
+"url": "https://world-nuclear.org/information-library/non-power-nuclear-applications/radioisotopes-research/radioisotopes-in-medicine"
+}
+],
+"hazard": "Thallium is very toxic and is handled only in controlled settings."
+},
+{
+"z": 82,
+"s": "Pb",
+"t": "D",
+"use": "Lead-acid batteries for cars and backup power",
+"form": "lead and lead dioxide plates",
+"next": "Ammunition, radiation shielding, cable sheathing",
+"see": "car and motorbike batteries",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lead.pdf"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/82/Lead"
+}
+],
+"share": {
+"scope": "US, 2025",
+"parts": [
+[
+"lead–acid batteries",
+67
+]
+],
+"src": "USGS"
+},
+"hazard": "Lead is toxic, so batteries are collected and recycled.",
+"battery": {
+"z": 82,
+"cell": "lead–acid battery",
+"anode": "lead (Pb)",
+"cathode": "lead dioxide (PbO₂)",
+"electrolyte": "sulfuric acid",
+"volts": 2.0,
+"ion": "H⁺ and SO₄²⁻",
+"where": "car starter batteries",
+"element_role": "both electrodes are lead or lead compounds",
+"sources": [
+{
+"name": "US DOE Basic Energy Sciences: Electrical Energy Storage factual document (2017)",
+"url": "https://science.osti.gov/-/media/bes/pdf/reports/2017/EES_BRN_Factual_Doc.pdf"
+},
+{
+"name": "USGS Mineral Commodity Summaries 2026: Lead",
+"url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lead.pdf"
+},
+{
+"name": "RSC periodic table: Lead",
+"url": "https://periodic-table.rsc.org/element/82/Lead"
+}
+]
+}
+},
+{
+"z": 83,
+"s": "Bi",
+"t": "I",
+"use": "Chemicals for medicines, cosmetics and pigments",
+"form": "bismuth compounds (subsalicylate, oxychloride)",
+"next": "Lead-free alloys for plumbing, solder and fire sprinklers",
+"see": "pink stomach medicine",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-bismuth.pdf"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/83/Bismuth"
+}
+],
+"flow": {
+"z": 83,
+"title": "Bismuth: medicines and cosmetics",
+"stages": [
+{
+"label": "Lead ore",
+"icon": "mine",
+"caption": "Bismuth is produced mostly as a by-product when lead ores are processed."
+},
+{
+"label": "Refining",
+"icon": "factory",
+"caption": "The bismuth is separated and refined into a pure metal."
+},
+{
+"label": "Bismuth compounds",
+"icon": "tank",
+"caption": "The metal is made into compounds such as bismuth subsalicylate and bismuth oxychloride."
+},
+{
+"label": "Medicines, cosmetics",
+"icon": "pill",
+"caption": "These are used in stomach medicines and to give cosmetics a pearly shine."
+}
+],
+"sources": [
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-bismuth.pdf"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/83/Bismuth"
+}
+]
+}
+},
+{
+"z": 84,
+"s": "Po",
+"t": "K",
+"use": "Removing static electricity in factories",
+"form": "Po-210 in metal foil",
+"next": "Heat source for space equipment; neutron sources",
+"see": null,
+"card": "NONE",
+"one": false,
+"sources": [
+{
+"name": "US NRC",
+"url": "https://www.nrc.gov/reading-rm/doc-collections/fact-sheets/polonium.html"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/84/Polonium"
+}
+],
+"hazard": "Radioactive: it is handled only in licensed labs, hospitals or power stations."
+},
+{
+"z": 85,
+"s": "At",
+"t": "M",
+"use": "None outside research",
+"form": "At-211 isotope",
+"next": "Targeted cancer-therapy trials",
+"see": null,
+"card": "NONE",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/85/Astatine"
+},
+{
+"name": "World Nuclear Association",
+"url": "https://world-nuclear.org/information-library/non-power-nuclear-applications/radioisotopes-research/radioisotopes-in-medicine"
+}
+],
+"hazard": "Radioactive: it is handled only in licensed labs, hospitals or power stations.",
+"made": {
+"z": 85,
+"how": "beam",
+"beam": "helium-4 (alpha particles)",
+"target": "bismuth-209",
+"isotope": "astatine-211",
+"half_life": {
+"value": 7.2,
+"unit": "h",
+"text": "about 7.2 hours"
+},
+"decays_to": "polonium-211",
+"decay_mode": "electron capture",
+"amount": "never made in weighable amounts",
+"first_made": "1940, University of California, Berkeley",
+"research_use": "trials of targeted alpha therapy against cancer",
+"note": "At-211 also decays by alpha (to bismuth-207); At-210 (8.1 h) is slightly longer-lived",
+"sources": [
+{
+"name": "RSC periodic table: Astatine",
+"url": "https://periodic-table.rsc.org/element/85/Astatine"
+},
+{
+"name": "NNDC/BNL Nuclear Wallet Cards (radioactive), Oct 2023",
+"url": "https://www.nndc.bnl.gov/walletcards/doc/wallet-cards-radioactive-2023-10.pdf"
+},
+{
+"name": "World Nuclear Association: Radioisotopes in Medicine",
+"url": "https://world-nuclear.org/information-library/non-power-nuclear-applications/radioisotopes-research/radioisotopes-in-medicine"
+}
+]
+}
+},
+{
+"z": 86,
+"s": "Rn",
+"t": "M",
+"use": "None outside research: radon is a health hazard in homes, not a use",
+"form": "radon gas",
+"next": "Formerly sealed in tubes to treat cancer",
+"see": null,
+"card": "NONE",
+"one": true,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/86/Radon"
+}
+],
+"hazard": "Radon seeps from uranium in rocks and soil, builds up indoors, especially in basements, and is a leading cause of lung cancer, far more so in smokers (WHO).",
+"made": {
+"z": 86,
+"how": "decay",
+"chain_from": "uranium-238",
+"isotope": "radon-222",
+"half_life": {
+"value": 3.8,
+"unit": "d",
+"text": "about 3.8 days"
+},
+"decays_to": "polonium-218",
+"decay_mode": "alpha",
+"amount": "tiny but detectable amounts in the air",
+"first_made": "1900, Friedrich Ernst Dorn, Halle (Germany)",
+"research_use": "once sealed in tubes to treat cancer",
+"hazard": "Radon seeps from uranium in rocks and soil, builds up indoors, especially in basements, and is a leading cause of lung cancer, far more so in smokers (WHO).",
+"note": "immediate parent is radium-226",
+"sources": [
+{
+"name": "RSC periodic table: Radon",
+"url": "https://periodic-table.rsc.org/element/86/Radon"
+},
+{
+"name": "NNDC/BNL Nuclear Wallet Cards (radioactive), Oct 2023",
+"url": "https://www.nndc.bnl.gov/walletcards/doc/wallet-cards-radioactive-2023-10.pdf"
+},
+{
+"name": "US NRC: Radiological and Chemical Properties of Uranium",
+"url": "https://www.nrc.gov/docs/ml1122/ml11227a233.pdf"
+},
+{
+"name": "WHO fact sheet: Radon and health",
+"url": "https://www.who.int/news-room/fact-sheets/detail/radon-and-health"
+}
+]
+}
+},
+{
+"z": 87,
+"s": "Fr",
+"t": "M",
+"use": "None outside research",
+"form": "francium atoms",
+"next": "Studying how alkali-metal atoms behave",
+"see": null,
+"card": "NONE",
+"one": true,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/87/Francium"
+}
+],
+"hazard": "Radioactive: it is handled only in licensed labs, hospitals or power stations.",
+"made": {
+"z": 87,
+"how": "decay",
+"chain_from": "uranium-235",
+"isotope": "francium-223",
+"half_life": {
+"value": 22,
+"unit": "min",
+"text": "about 22 minutes"
+},
+"decays_to": "radium-223",
+"decay_mode": "beta-minus",
+"amount": "less than a kilogram in the whole of Earth's crust",
+"first_made": "1939, Marguerite Perey, Curie Institute, Paris",
+"research_use": "studying how alkali-metal atoms behave",
+"note": "found by Perey in purified actinium; actinium-227 is in the uranium-235 chain (NRC); the branch to francium is not stated in these sources",
+"sources": [
+{
+"name": "RSC periodic table: Francium",
+"url": "https://periodic-table.rsc.org/element/87/Francium"
+},
+{
+"name": "NNDC/BNL Nuclear Wallet Cards (radioactive), Oct 2023",
+"url": "https://www.nndc.bnl.gov/walletcards/doc/wallet-cards-radioactive-2023-10.pdf"
+},
+{
+"name": "US NRC: Radiological and Chemical Properties of Uranium",
+"url": "https://www.nrc.gov/docs/ml1122/ml11227a233.pdf"
+}
+]
+}
+},
+{
+"z": 88,
+"s": "Ra",
+"t": "K",
+"use": "Treating prostate cancer that has spread to bone",
+"form": "Ra-223 isotope (injected)",
+"next": "Formerly glow-in-the-dark watch paint",
+"see": null,
+"card": "MINOR",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/88/Radium"
+},
+{
+"name": "World Nuclear Association",
+"url": "https://world-nuclear.org/information-library/non-power-nuclear-applications/radioisotopes-research/radioisotopes-in-medicine"
+}
+],
+"hazard": "Radioactive: it is handled only in licensed labs, hospitals or power stations."
+},
+{
+"z": 89,
+"s": "Ac",
+"t": "K",
+"use": "Targeted cancer therapy, still mostly in clinical trials",
+"form": "Ac-225 isotope attached to molecules",
+"next": "Strong alpha-particle source for research",
+"see": null,
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "US DOE",
+"url": "https://www.energy.gov/science/articles/journey-actinium-225-how-scientists-discovered-new-way-produce-rare-medical"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/89/Actinium"
+},
+{
+"name": "World Nuclear Association",
+"url": "https://world-nuclear.org/information-library/non-power-nuclear-applications/radioisotopes-research/radioisotopes-in-medicine"
+}
+],
+"hazard": "Radioactive: it is handled only in licensed labs, hospitals or power stations."
+},
+{
+"z": 90,
+"s": "Th",
+"t": "K",
+"use": "Few uses: welding electrodes, lamps, heat-resistant ceramics",
+"form": "thorium oxide",
+"next": "Possible future nuclear fuel (India, China)",
+"see": null,
+"card": "MINOR",
+"one": false,
+"sources": [
+{
+"name": "USGS",
+"url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-thorium.pdf"
+},
+{
+"name": "World Nuclear Association",
+"url": "https://world-nuclear.org/information-library/current-and-future-generation/thorium"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/90/Thorium"
+}
+],
+"hazard": "Radioactive: it is handled only in licensed labs, hospitals or power stations."
+},
+{
+"z": 91,
+"s": "Pa",
+"t": "M",
+"use": "None outside research",
+"form": "Pa-231 isotope",
+"next": "Studying actinide chemistry",
+"see": null,
+"card": "NONE",
+"one": true,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/91/Protactinium"
+}
+],
+"hazard": "Radioactive: it is handled only in licensed labs, hospitals or power stations.",
+"made": {
+"z": 91,
+"how": "decay",
+"chain_from": "uranium-235",
+"isotope": "protactinium-231",
+"half_life": {
+"value": 32740,
+"unit": "y",
+"text": "about 33,000 years"
+},
+"decays_to": "actinium-227",
+"decay_mode": "alpha",
+"amount": null,
+"first_made": "1913, Fajans and Göhring (Pa-234); Pa-231 in 1918, Berlin",
+"research_use": "studying actinide chemistry",
+"note": "found in uranium ores and spent reactor fuel",
+"sources": [
+{
+"name": "RSC periodic table: Protactinium",
+"url": "https://periodic-table.rsc.org/element/91/Protactinium"
+},
+{
+"name": "NNDC/BNL Nuclear Wallet Cards (radioactive), Oct 2023",
+"url": "https://www.nndc.bnl.gov/walletcards/doc/wallet-cards-radioactive-2023-10.pdf"
+},
+{
+"name": "US NRC: Radiological and Chemical Properties of Uranium",
+"url": "https://www.nrc.gov/docs/ml1122/ml11227a233.pdf"
+}
+]
+}
+},
+{
+"z": 92,
+"s": "U",
+"t": "K",
+"use": "Fuel for nuclear power stations",
+"form": "uranium dioxide pellets enriched to 3-5% U-235",
+"next": "Depleted uranium for ballast, armour; making heavier elements",
+"see": "nuclear power stations",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/92/Uranium"
+},
+{
+"name": "US EIA",
+"url": "https://www.eia.gov/energyexplained/nuclear/the-nuclear-fuel-cycle.php"
+}
+],
+"hazard": "Radioactive: it is handled only in licensed labs, hospitals or power stations."
+},
+{
+"z": 93,
+"s": "Np",
+"t": "K",
+"use": "Target for making Pu-238 for space batteries",
+"form": "neptunium-237 oxide targets",
+"next": "Neutron detectors",
+"see": null,
+"card": "NONE",
+"one": true,
+"sources": [
+{
+"name": "ORNL",
+"url": "https://www.ornl.gov/publication/design-studies-optimization-238-pu-production-npo-2-targets-irradiated-high-flux"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/93/Neptunium"
+}
+],
+"hazard": "Radioactive: it is handled only in licensed labs, hospitals or power stations."
+},
+{
+"z": 94,
+"s": "Pu",
+"t": "K",
+"use": "Nuclear fuel in power reactors, including MOX fuel",
+"form": "Pu-239 (forms in fuel; MOX mixed oxide)",
+"next": "Nuclear weapons; Pu-238 powers space probes",
+"see": "nuclear power stations",
+"card": "MINOR",
+"one": false,
+"sources": [
+{
+"name": "World Nuclear Association",
+"url": "https://www.world-nuclear.org/information-library/Nuclear-Fuel-Cycle/Fuel-Recycling/Plutonium.aspx"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/94/Plutonium"
+}
+],
+"hazard": "Radioactive: it is handled only in licensed labs, hospitals or power stations."
+},
+{
+"z": 95,
+"s": "Am",
+"t": "K",
+"use": "Ionisation smoke alarms",
+"form": "Am-241 sealed in metal foil",
+"next": "Possible future spacecraft batteries",
+"see": "smoke alarms",
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "US NRC",
+"url": "https://www.nrc.gov/reading-rm/doc-collections/fact-sheets/smoke-detectors.html"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/95/Americium"
+}
+],
+"hazard": "Radioactive: it is handled only in licensed labs, hospitals or power stations."
+},
+{
+"z": 96,
+"s": "Cm",
+"t": "K",
+"use": "Power and alpha sources for space missions",
+"form": "Cm-244 isotope",
+"next": "Alpha source in X-ray spectrometers on Mars rovers",
+"see": "Mars rover instruments",
+"card": "NONE",
+"one": true,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/96/Curium"
+}
+],
+"hazard": "Radioactive: it is handled only in licensed labs, hospitals or power stations."
+},
+{
+"z": 97,
+"s": "Bk",
+"t": "M",
+"use": "None outside research",
+"form": "Bk-249 isotope",
+"next": "Target for making element 117, tennessine",
+"see": null,
+"card": "NONE",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/97/Berkelium"
+},
+{
+"name": "ORNL",
+"url": "https://www.ornl.gov/blog/charmed-half-life-target-used-discover-element-117-took-circuitous-route-russia"
+}
+],
+"hazard": "Radioactive: it is handled only in licensed labs, hospitals or power stations.",
+"made": {
+"z": 97,
+"how": "reactor",
+"target": "plutonium-239",
+"isotope": "berkelium-249",
+"half_life": {
+"value": 327,
+"unit": "d",
+"text": "about 330 days"
+},
+"decays_to": "californium-249",
+"decay_mode": "beta-minus",
+"amount": "less than a gram a year; 22 mg made at ORNL for element 117",
+"first_made": "1949, University of California, Berkeley",
+"research_use": "target for making tennessine, element 117",
+"note": "RSC: made by neutron bombardment of plutonium-239; ORNL's HFIR made the 22 mg batch; Bk-247 (about 1,380 y) is longest-lived",
+"sources": [
+{
+"name": "RSC periodic table: Berkelium",
+"url": "https://periodic-table.rsc.org/element/97/Berkelium"
+},
+{
+"name": "NNDC/BNL Nuclear Wallet Cards (radioactive), Oct 2023",
+"url": "https://www.nndc.bnl.gov/walletcards/doc/wallet-cards-radioactive-2023-10.pdf"
+},
+{
+"name": "ORNL: berkelium-249 target for element 117",
+"url": "https://www.ornl.gov/blog/charmed-half-life-target-used-discover-element-117-took-circuitous-route-russia"
+}
+]
+}
+},
+{
+"z": 98,
+"s": "Cf",
+"t": "K",
+"use": "Neutron source to start reactors and scan oil wells",
+"form": "Cf-252 isotope",
+"next": "Finding ores; checking metal fatigue; security scanners",
+"see": null,
+"card": "MAIN",
+"one": false,
+"sources": [
+{
+"name": "ORNL",
+"url": "https://www.ornl.gov/news/californium-252-demand-continues-climb-ornl-increasing-production"
+},
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/98/Californium"
+}
+],
+"hazard": "Radioactive: it is handled only in licensed labs, hospitals or power stations."
+},
+{
+"z": 99,
+"s": "Es",
+"t": "M",
+"use": "None outside research",
+"form": "Es isotopes, microgram amounts",
+"next": "Studying properties of heavy elements",
+"see": null,
+"card": "NONE",
+"one": true,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/99/Einsteinium"
+}
+],
+"hazard": "Radioactive: it is handled only in licensed labs, hospitals or power stations.",
+"made": {
+"z": 99,
+"how": "reactor",
+"target": "plutonium",
+"isotope": "einsteinium-253",
+"half_life": {
+"value": 20.5,
+"unit": "d",
+"text": "about 20 days"
+},
+"decays_to": "berkelium-249",
+"decay_mode": "alpha",
+"amount": "only a few milligrams a year",
+"first_made": "1952, Berkeley team, in debris of the first H-bomb test",
+"research_use": "studying the properties of heavy elements",
+"note": "Es-252 (about 472 days) is longest-lived; Es-253 is the isotope found in 1952 and made in reactors",
+"sources": [
+{
+"name": "RSC periodic table: Einsteinium",
+"url": "https://periodic-table.rsc.org/element/99/Einsteinium"
+},
+{
+"name": "NNDC/BNL Nuclear Wallet Cards (radioactive), Oct 2023",
+"url": "https://www.nndc.bnl.gov/walletcards/doc/wallet-cards-radioactive-2023-10.pdf"
+}
+]
+}
+},
+{
+"z": 100,
+"s": "Fm",
+"t": "M",
+"use": "None outside research",
+"form": "Fm isotopes, tiny amounts",
+"next": "Studying properties of heavy elements",
+"see": null,
+"card": "NONE",
+"one": true,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/100/Fermium"
+}
+],
+"hazard": "Radioactive: it is handled only in licensed labs, hospitals or power stations.",
+"made": {
+"z": 100,
+"how": "reactor",
+"target": "plutonium",
+"isotope": "fermium-257",
+"half_life": {
+"value": 100.5,
+"unit": "d",
+"text": "about 100 days"
+},
+"decays_to": "californium-253",
+"decay_mode": "alpha",
+"amount": "only microgram amounts",
+"first_made": "1953, Berkeley team, in debris of the first H-bomb test",
+"research_use": "studying the properties of heavy elements",
+"sources": [
+{
+"name": "RSC periodic table: Fermium",
+"url": "https://periodic-table.rsc.org/element/100/Fermium"
+},
+{
+"name": "NNDC/BNL Nuclear Wallet Cards (radioactive), Oct 2023",
+"url": "https://www.nndc.bnl.gov/walletcards/doc/wallet-cards-radioactive-2023-10.pdf"
+}
+]
+}
+},
+{
+"z": 101,
+"s": "Md",
+"t": "M",
+"use": "None outside research",
+"form": "Md atoms",
+"next": "Studying properties of heavy elements",
+"see": null,
+"card": "NONE",
+"one": true,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/101/Mendelevium"
+}
+],
+"hazard": "Radioactive: it is handled only in licensed labs, hospitals or power stations.",
+"made": {
+"z": 101,
+"how": "beam",
+"beam": "helium-4 (alpha particles)",
+"target": "einsteinium-253",
+"isotope": "mendelevium-258",
+"half_life": {
+"value": 51.5,
+"unit": "d",
+"text": "about 51 days"
+},
+"decays_to": "einsteinium-254",
+"decay_mode": "alpha",
+"amount": "millions of atoms can now be made",
+"first_made": "1955, Berkeley cyclotron (17 atoms)",
+"research_use": "studying the properties of heavy elements",
+"sources": [
+{
+"name": "RSC periodic table: Mendelevium",
+"url": "https://periodic-table.rsc.org/element/101/Mendelevium"
+},
+{
+"name": "NNDC/BNL Nuclear Wallet Cards (radioactive), Oct 2023",
+"url": "https://www.nndc.bnl.gov/walletcards/doc/wallet-cards-radioactive-2023-10.pdf"
+}
+]
+}
+},
+{
+"z": 102,
+"s": "No",
+"t": "M",
+"use": "None outside research",
+"form": "No atoms",
+"next": "Studying properties of heavy elements",
+"see": null,
+"card": "NONE",
+"one": true,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/102/Nobelium"
+}
+],
+"hazard": "Radioactive: it is handled only in licensed labs, hospitals or power stations.",
+"made": {
+"z": 102,
+"how": "beam",
+"beam": "carbon",
+"target": "curium",
+"isotope": "nobelium-259",
+"half_life": {
+"value": 58,
+"unit": "min",
+"text": "about 58 minutes"
+},
+"decays_to": "fermium-255",
+"decay_mode": "alpha",
+"amount": "only a few atoms",
+"first_made": "1960s, JINR Dubna (credited by IUPAC)",
+"research_use": "studying the properties of heavy elements",
+"note": "disputed earlier claims: Stockholm 1957, Berkeley 1958",
+"sources": [
+{
+"name": "RSC periodic table: Nobelium",
+"url": "https://periodic-table.rsc.org/element/102/Nobelium"
+}
+]
+}
+},
+{
+"z": 103,
+"s": "Lr",
+"t": "M",
+"use": "None outside research",
+"form": "Lr atoms",
+"next": "Studying properties of heavy elements",
+"see": null,
+"card": "NONE",
+"one": true,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/103/Lawrencium"
+}
+],
+"hazard": "Radioactive: it is handled only in licensed labs, hospitals or power stations.",
+"made": {
+"z": 103,
+"how": "beam",
+"beam": "boron",
+"target": "californium",
+"isotope": "lawrencium-262",
+"half_life": {
+"value": 3.6,
+"unit": "h",
+"text": "about 3.6 hours"
+},
+"decays_to": "nobelium-262",
+"decay_mode": "electron capture",
+"amount": null,
+"first_made": "1961, Lawrence Berkeley Laboratory",
+"research_use": "studying the properties of heavy elements",
+"note": "RSC lists only Lr-262; Dubna also made Lr in 1965",
+"sources": [
+{
+"name": "RSC periodic table: Lawrencium",
+"url": "https://periodic-table.rsc.org/element/103/Lawrencium"
+}
+]
+}
+},
+{
+"z": 104,
+"s": "Rf",
+"t": "M",
+"use": "None outside research",
+"form": "Rf atoms made in accelerators",
+"next": "Testing the 'island of stability' and superheavy chemistry",
+"see": null,
+"card": "NONE",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/104/Rutherfordium"
+},
+{
+"name": "US DOE",
+"url": "https://www.energy.gov/node/4852471"
+}
+],
+"hazard": "Radioactive: it is handled only in licensed labs, hospitals or power stations.",
+"made": {
+"z": 104,
+"how": "beam",
+"beam": "carbon-12",
+"target": "californium-249",
+"isotope": "rutherfordium-265",
+"half_life": {
+"value": 2,
+"unit": "min",
+"text": "about 2 minutes"
+},
+"decays_to": "nobelium-261",
+"decay_mode": "alpha",
+"amount": "relatively few atoms",
+"first_made": "1964, JINR Dubna; 1969, Berkeley",
+"research_use": "testing how heavy a nucleus can be",
+"sources": [
+{
+"name": "RSC periodic table: Rutherfordium",
+"url": "https://periodic-table.rsc.org/element/104/Rutherfordium"
+},
+{
+"name": "US DOE: DOE Explains...Superheavy Elements",
+"url": "https://www.energy.gov/node/4852471"
+}
+]
+}
+},
+{
+"z": 105,
+"s": "Db",
+"t": "M",
+"use": "None outside research",
+"form": "Db atoms made in accelerators",
+"next": "Testing the 'island of stability' and superheavy chemistry",
+"see": null,
+"card": "NONE",
+"one": false,
+"sources": [
+{
+"name": "US DOE",
+"url": "https://www.energy.gov/node/4852471"
+}
+],
+"hazard": "Radioactive: it is handled only in licensed labs, hospitals or power stations.",
+"made": {
+"z": 105,
+"how": "beam",
+"beam": "nitrogen-15",
+"target": "californium-249",
+"isotope": "dubnium-268",
+"half_life": {
+"value": 1.2,
+"unit": "d",
+"text": "about a day"
+},
+"decays_to": null,
+"decay_mode": "spontaneous fission",
+"amount": "only a few atoms",
+"first_made": "1968, JINR Dubna; 1970, Berkeley",
+"research_use": "testing how heavy a nucleus can be",
+"note": "RSC lists fission and electron capture; Db-268 itself is seen at the end of moscovium chains",
+"sources": [
+{
+"name": "RSC periodic table: Dubnium",
+"url": "https://periodic-table.rsc.org/element/105/Dubnium"
+}
+]
+}
+},
+{
+"z": 106,
+"s": "Sg",
+"t": "M",
+"use": "None outside research",
+"form": "Sg atoms made in accelerators",
+"next": "Testing the 'island of stability' and superheavy chemistry",
+"see": null,
+"card": "NONE",
+"one": false,
+"sources": [
+{
+"name": "US DOE",
+"url": "https://www.energy.gov/node/4852471"
+}
+],
+"hazard": "Radioactive: it is handled only in licensed labs, hospitals or power stations.",
+"made": {
+"z": 106,
+"how": "beam",
+"beam": "oxygen-18",
+"target": "californium-249",
+"isotope": "seaborgium-271",
+"half_life": {
+"value": 2,
+"unit": "min",
+"text": "about 2 minutes"
+},
+"decays_to": "rutherfordium-267",
+"decay_mode": "alpha",
+"amount": "several atoms, about one an hour",
+"first_made": "1974, Lawrence Berkeley Laboratory",
+"research_use": "testing how heavy a nucleus can be",
+"sources": [
+{
+"name": "RSC periodic table: Seaborgium",
+"url": "https://periodic-table.rsc.org/element/106/Seaborgium"
+}
+]
+}
+},
+{
+"z": 107,
+"s": "Bh",
+"t": "M",
+"use": "None outside research",
+"form": "Bh atoms made in accelerators",
+"next": "Testing the 'island of stability' and superheavy chemistry",
+"see": null,
+"card": "NONE",
+"one": false,
+"sources": [
+{
+"name": "US DOE",
+"url": "https://www.energy.gov/node/4852471"
+}
+],
+"hazard": "Radioactive: it is handled only in licensed labs, hospitals or power stations.",
+"made": {
+"z": 107,
+"how": "beam",
+"beam": "chromium",
+"target": "bismuth",
+"isotope": "bohrium-272",
+"half_life": {
+"value": 10,
+"unit": "s",
+"text": "about 10 seconds"
+},
+"decays_to": "dubnium-268",
+"decay_mode": "alpha",
+"amount": "only a few atoms",
+"first_made": "1981, GSI Darmstadt",
+"research_use": "testing how heavy a nucleus can be",
+"sources": [
+{
+"name": "RSC periodic table: Bohrium",
+"url": "https://periodic-table.rsc.org/element/107/Bohrium"
+}
+]
+}
+},
+{
+"z": 108,
+"s": "Hs",
+"t": "M",
+"use": "None outside research",
+"form": "Hs atoms made in accelerators",
+"next": "Testing the 'island of stability' and superheavy chemistry",
+"see": null,
+"card": "NONE",
+"one": false,
+"sources": [
+{
+"name": "US DOE",
+"url": "https://www.energy.gov/node/4852471"
+}
+],
+"hazard": "Radioactive: it is handled only in licensed labs, hospitals or power stations.",
+"made": {
+"z": 108,
+"how": "beam",
+"beam": "iron",
+"target": "lead",
+"isotope": "hassium-270",
+"half_life": {
+"value": 18,
+"unit": "s",
+"text": "about 18 seconds"
+},
+"decays_to": "seaborgium-266",
+"decay_mode": "alpha",
+"amount": "only a few atoms",
+"first_made": "1984, GSI Darmstadt",
+"research_use": "testing how heavy a nucleus can be",
+"note": "RSC prints 0.3 min",
+"sources": [
+{
+"name": "RSC periodic table: Hassium",
+"url": "https://periodic-table.rsc.org/element/108/Hassium"
+}
+]
+}
+},
+{
+"z": 109,
+"s": "Mt",
+"t": "M",
+"use": "None outside research",
+"form": "Mt atoms made in accelerators",
+"next": "Testing the 'island of stability' and superheavy chemistry",
+"see": null,
+"card": "NONE",
+"one": false,
+"sources": [
+{
+"name": "US DOE",
+"url": "https://www.energy.gov/node/4852471"
+}
+],
+"hazard": "Radioactive: it is handled only in licensed labs, hospitals or power stations.",
+"made": {
+"z": 109,
+"how": "beam",
+"beam": "iron",
+"target": "bismuth",
+"isotope": "meitnerium-276",
+"half_life": {
+"value": 0.7,
+"unit": "s",
+"text": "about 0.7 seconds"
+},
+"decays_to": "bohrium-272",
+"decay_mode": "alpha",
+"amount": "fewer than 10 atoms (RSC)",
+"first_made": "1982, GSI Darmstadt",
+"research_use": "testing how heavy a nucleus can be",
+"note": "RSC text says Mt-278 (about 8 s) is longest-lived",
+"sources": [
+{
+"name": "RSC periodic table: Meitnerium",
+"url": "https://periodic-table.rsc.org/element/109/Meitnerium"
+}
+]
+}
+},
+{
+"z": 110,
+"s": "Ds",
+"t": "M",
+"use": "None outside research",
+"form": "Ds atoms made in accelerators",
+"next": "Testing the 'island of stability' and superheavy chemistry",
+"see": null,
+"card": "NONE",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/110/Darmstadtium"
+},
+{
+"name": "US DOE",
+"url": "https://www.energy.gov/node/4852471"
+}
+],
+"hazard": "Radioactive: it is handled only in licensed labs, hospitals or power stations.",
+"made": {
+"z": 110,
+"how": "beam",
+"beam": "nickel",
+"target": "lead",
+"isotope": "darmstadtium-281",
+"half_life": {
+"value": 13,
+"unit": "s",
+"text": "about 13 seconds"
+},
+"decays_to": null,
+"decay_mode": "spontaneous fission",
+"amount": "only a few atoms; 3 atoms in 1994",
+"first_made": "1994, GSI Darmstadt",
+"research_use": "testing how heavy a nucleus can be",
+"sources": [
+{
+"name": "RSC periodic table: Darmstadtium",
+"url": "https://periodic-table.rsc.org/element/110/Darmstadtium"
+}
+]
+}
+},
+{
+"z": 111,
+"s": "Rg",
+"t": "M",
+"use": "None outside research",
+"form": "Rg atoms made in accelerators",
+"next": "Testing the 'island of stability' and superheavy chemistry",
+"see": null,
+"card": "NONE",
+"one": false,
+"sources": [
+{
+"name": "US DOE",
+"url": "https://www.energy.gov/node/4852471"
+}
+],
+"hazard": "Radioactive: it is handled only in licensed labs, hospitals or power stations.",
+"made": {
+"z": 111,
+"how": "beam",
+"beam": "nickel",
+"target": "bismuth",
+"isotope": "roentgenium-280",
+"half_life": {
+"value": 3.6,
+"unit": "s",
+"text": "about 3.6 seconds"
+},
+"decays_to": "meitnerium-276",
+"decay_mode": "alpha",
+"amount": "only a few atoms",
+"first_made": "1994, GSI Darmstadt",
+"research_use": "testing how heavy a nucleus can be",
+"note": "RSC text says Rg-281 (22.8 s) is longest-lived",
+"sources": [
+{
+"name": "RSC periodic table: Roentgenium",
+"url": "https://periodic-table.rsc.org/element/111/Roentgenium"
+}
+]
+}
+},
+{
+"z": 112,
+"s": "Cn",
+"t": "M",
+"use": "None outside research",
+"form": "Cn atoms made in accelerators",
+"next": "Testing the 'island of stability' and superheavy chemistry",
+"see": null,
+"card": "NONE",
+"one": false,
+"sources": [
+{
+"name": "US DOE",
+"url": "https://www.energy.gov/node/4852471"
+}
+],
+"hazard": "Radioactive: it is handled only in licensed labs, hospitals or power stations.",
+"made": {
+"z": 112,
+"how": "beam",
+"beam": "zinc",
+"target": "lead",
+"isotope": "copernicium-285",
+"half_life": {
+"value": 29,
+"unit": "s",
+"text": "about 29 seconds"
+},
+"decays_to": "darmstadtium-281",
+"decay_mode": "alpha",
+"amount": "only a few atoms",
+"first_made": "1996, GSI Darmstadt",
+"research_use": "testing how heavy a nucleus can be",
+"sources": [
+{
+"name": "RSC periodic table: Copernicium",
+"url": "https://periodic-table.rsc.org/element/112/Copernicium"
+}
+]
+}
+},
+{
+"z": 113,
+"s": "Nh",
+"t": "M",
+"use": "None outside research",
+"form": "Nh atoms made in accelerators",
+"next": "Testing the 'island of stability' and superheavy chemistry",
+"see": null,
+"card": "NONE",
+"one": false,
+"sources": [
+{
+"name": "US DOE",
+"url": "https://www.energy.gov/node/4852471"
+},
+{
+"name": "IUPAC",
+"url": "https://iupac.org/iupac-announces-the-names-of-the-elements-113-115-117-and-118/"
+}
+],
+"hazard": "Radioactive: it is handled only in licensed labs, hospitals or power stations.",
+"made": {
+"z": 113,
+"how": "beam",
+"beam": "zinc-70",
+"target": "bismuth-209",
+"isotope": "nihonium-284",
+"half_life": {
+"value": 0.48,
+"unit": "s",
+"text": "about half a second"
+},
+"decays_to": "roentgenium-280",
+"decay_mode": "alpha",
+"amount": "only a few atoms",
+"first_made": "2004, RIKEN (Japan)",
+"research_use": "testing how heavy a nucleus can be",
+"note": "RIKEN's own isotope was nihonium-278 (one chain in 2004); Nh-284 comes from moscovium decay",
+"sources": [
+{
+"name": "RSC periodic table: Nihonium",
+"url": "https://periodic-table.rsc.org/element/113/Nihonium"
+},
+{
+"name": "NNDC/BNL Discovery of Nuclides: 278 (Z=113)",
+"url": "https://www.nndc.bnl.gov/discovery/abstracts/113/278.pdf"
+},
+{
+"name": "IUPAC: Discovery and assignment of elements 113, 115, 117 and 118",
+"url": "https://iupac.org/discovery-and-assignment-of-elements-with-atomic-numbers-113-115-117-and-118/"
+}
+]
+}
+},
+{
+"z": 114,
+"s": "Fl",
+"t": "M",
+"use": "None outside research",
+"form": "Fl atoms made in accelerators",
+"next": "Testing the 'island of stability' and superheavy chemistry",
+"see": null,
+"card": "NONE",
+"one": false,
+"sources": [
+{
+"name": "US DOE",
+"url": "https://www.energy.gov/node/4852471"
+}
+],
+"hazard": "Radioactive: it is handled only in licensed labs, hospitals or power stations.",
+"made": {
+"z": 114,
+"how": "beam",
+"beam": "calcium-48",
+"target": "plutonium-244",
+"isotope": "flerovium-289",
+"half_life": {
+"value": 2.1,
+"unit": "s",
+"text": "about 2 seconds"
+},
+"decays_to": "copernicium-285",
+"decay_mode": "alpha",
+"amount": "only a few atoms",
+"first_made": "1998–99, JINR Dubna with LLNL",
+"research_use": "testing superheavy chemistry, such as flerovium in water",
+"sources": [
+{
+"name": "RSC periodic table: Flerovium",
+"url": "https://periodic-table.rsc.org/element/114/Flerovium"
+},
+{
+"name": "NNDC/BNL Discovery of Nuclides: 289 (Z=114)",
+"url": "https://www.nndc.bnl.gov/discovery/abstracts/114/289.pdf"
+},
+{
+"name": "LLNL Science & Technology Review, Dec 2016: Superheavy Elements",
+"url": "https://str.llnl.gov/sites/str/files/2024-04/12.16.2.pdf"
+}
+]
+}
+},
+{
+"z": 115,
+"s": "Mc",
+"t": "M",
+"use": "None outside research",
+"form": "Mc atoms made in accelerators",
+"next": "Testing the 'island of stability' and superheavy chemistry",
+"see": null,
+"card": "NONE",
+"one": false,
+"sources": [
+{
+"name": "US DOE",
+"url": "https://www.energy.gov/node/4852471"
+},
+{
+"name": "IUPAC",
+"url": "https://iupac.org/iupac-announces-the-names-of-the-elements-113-115-117-and-118/"
+}
+],
+"hazard": "Radioactive: it is handled only in licensed labs, hospitals or power stations.",
+"made": {
+"z": 115,
+"how": "beam",
+"beam": "calcium-48",
+"target": "americium-243",
+"isotope": "moscovium-288",
+"half_life": {
+"value": 0.09,
+"unit": "s",
+"text": "about 0.09 seconds"
+},
+"decays_to": "nihonium-284",
+"decay_mode": "alpha",
+"amount": "only a few atoms (3 chains in 2004)",
+"first_made": "2004, JINR Dubna with LLNL",
+"research_use": "testing how heavy a nucleus can be",
+"sources": [
+{
+"name": "RSC periodic table: Moscovium",
+"url": "https://periodic-table.rsc.org/element/115/Moscovium"
+},
+{
+"name": "NNDC/BNL Discovery of Nuclides: 288 (Z=115)",
+"url": "https://www.nndc.bnl.gov/discovery/abstracts/115/288.pdf"
+},
+{
+"name": "IUPAC: Discovery and assignment of elements 113, 115, 117 and 118",
+"url": "https://iupac.org/discovery-and-assignment-of-elements-with-atomic-numbers-113-115-117-and-118/"
+}
+]
+}
+},
+{
+"z": 116,
+"s": "Lv",
+"t": "M",
+"use": "None outside research",
+"form": "Lv atoms made in accelerators",
+"next": "Testing the 'island of stability' and superheavy chemistry",
+"see": null,
+"card": "NONE",
+"one": false,
+"sources": [
+{
+"name": "US DOE",
+"url": "https://www.energy.gov/node/4852471"
+}
+],
+"hazard": "Radioactive: it is handled only in licensed labs, hospitals or power stations.",
+"made": {
+"z": 116,
+"how": "beam",
+"beam": "calcium-48",
+"target": "curium-248",
+"isotope": "livermorium-293",
+"half_life": {
+"value": 0.06,
+"unit": "s",
+"text": "about 60 milliseconds"
+},
+"decays_to": "flerovium-289",
+"decay_mode": "alpha",
+"amount": "only a few atoms",
+"first_made": "2000, JINR Dubna with LLNL",
+"research_use": "testing how heavy a nucleus can be",
+"sources": [
+{
+"name": "RSC periodic table: Livermorium",
+"url": "https://periodic-table.rsc.org/element/116/Livermorium"
+},
+{
+"name": "Utyonkov, Oganessian et al., The Discovery of Elements 113-118 (LLNL-CONF-697258, 2016)",
+"url": "https://www.osti.gov/servlets/purl/1281674"
+}
+]
+}
+},
+{
+"z": 117,
+"s": "Ts",
+"t": "M",
+"use": "None outside research",
+"form": "Ts atoms made in accelerators",
+"next": "Testing the 'island of stability' and superheavy chemistry",
+"see": null,
+"card": "NONE",
+"one": false,
+"sources": [
+{
+"name": "US DOE",
+"url": "https://www.energy.gov/node/4852471"
+},
+{
+"name": "IUPAC",
+"url": "https://iupac.org/iupac-announces-the-names-of-the-elements-113-115-117-and-118/"
+}
+],
+"hazard": "Radioactive: it is handled only in licensed labs, hospitals or power stations.",
+"made": {
+"z": 117,
+"how": "beam",
+"beam": "calcium-48",
+"target": "berkelium-249",
+"isotope": "tennessine-294",
+"half_life": {
+"value": 78,
+"unit": "ms",
+"text": "about 80 milliseconds"
+},
+"decays_to": "moscovium-290",
+"decay_mode": "alpha",
+"amount": "about six atoms in the first run",
+"first_made": "2010, JINR Dubna with LLNL and ORNL",
+"research_use": "testing the island of stability",
+"sources": [
+{
+"name": "NNDC/BNL Discovery of Nuclides: 294 (Z=117)",
+"url": "https://www.nndc.bnl.gov/discovery/abstracts/117/294.pdf"
+},
+{
+"name": "US DOE: DOE Explains...Superheavy Elements",
+"url": "https://www.energy.gov/node/4852471"
+},
+{
+"name": "ORNL: berkelium-249 target for element 117",
+"url": "https://www.ornl.gov/blog/charmed-half-life-target-used-discover-element-117-took-circuitous-route-russia"
+},
+{
+"name": "IUPAC: Discovery and assignment of elements 113, 115, 117 and 118",
+"url": "https://iupac.org/discovery-and-assignment-of-elements-with-atomic-numbers-113-115-117-and-118/"
+}
+]
+}
+},
+{
+"z": 118,
+"s": "Og",
+"t": "M",
+"use": "None outside research",
+"form": "Og atoms made in accelerators",
+"next": "Testing the 'island of stability' and superheavy chemistry",
+"see": null,
+"card": "NONE",
+"one": false,
+"sources": [
+{
+"name": "RSC",
+"url": "https://periodic-table.rsc.org/element/118/Oganesson"
+},
+{
+"name": "US DOE",
+"url": "https://www.energy.gov/node/4852471"
+},
+{
+"name": "IUPAC",
+"url": "https://iupac.org/iupac-announces-the-names-of-the-elements-113-115-117-and-118/"
+}
+],
+"hazard": "Radioactive: it is handled only in licensed labs, hospitals or power stations.",
+"made": {
+"z": 118,
+"how": "beam",
+"beam": "calcium-48",
+"target": "californium-249",
+"isotope": "oganesson-294",
+"half_life": {
+"value": 0.7,
+"unit": "ms",
+"text": "about 0.7 milliseconds"
+},
+"decays_to": "livermorium-290",
+"decay_mode": "alpha",
+"amount": "only a handful of atoms (three by 2006)",
+"first_made": "2002, JINR Dubna with LLNL",
+"research_use": "testing how heavy a nucleus can be",
+"note": "Physics Today: mean lifetime about 1 ms, so half-life about 0.7 ms; RSC table prints 0.9 s, which disagrees",
+"sources": [
+{
+"name": "Physics Today: Element 118 is discovered (2006)",
+"url": "https://physicstoday.aip.org/news/element-118-is-discovered"
+},
+{
+"name": "NNDC/BNL Discovery of Nuclides: 294 (Z=118)",
+"url": "https://www.nndc.bnl.gov/discovery/abstracts/118/294.pdf"
+},
+{
+"name": "LLNL/JINR news release on element 118 (EurekAlert, 2006)",
+"url": "https://www.eurekalert.org/news-releases/466147"
+},
+{
+"name": "RSC periodic table: Oganesson",
+"url": "https://periodic-table.rsc.org/element/118/Oganesson"
+}
+]
+}
+}
+]
+}

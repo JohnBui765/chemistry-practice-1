@@ -653,3 +653,118 @@
 10. resist sth (v) /rɪˈzɪst/: to not be harmed or changed by sth; fluorapatite resists acid | chống lại, chịu được
 11. acid-resistant (adj) /ˌæsɪd rɪˈzɪstənt/: not easily damaged by acid | bền với acid, kháng acid
 12. sugar (n) /ˈʃʊɡə/: a sweet substance, such as sucrose or glucose, which bacteria in the mouth turn into acid | đường
+
+# uflow · Factory flows · Quy trình sản xuất
+1. refining (n) /rɪˈfaɪnɪŋ/: making a substance purer by removing what is not wanted, such as sulfur from crude oil | sự tinh chế, sự tinh luyện; lọc dầu
+2. refinery (n) /rɪˈfaɪnəri/: a factory where crude oil is separated and cleaned to make fuels | nhà máy lọc dầu
+3. desulfurisation (n) /diːˌsʌlfəraɪˈzeɪʃn/: removing sulfur compounds from a fuel or a gas | sự khử lưu huỳnh, sự loại bỏ sulfur
+> American books spell it desulfurization.
+4. feedstock (n) /ˈfiːdstɒk/: a raw material that is fed into a factory to make chemicals | nguyên liệu đầu vào, nguyên liệu cho công nghiệp hoá chất
+5. steam reforming (n phr) /ˌstiːm rɪˈfɔːmɪŋ/: making hydrogen by heating methane with steam over a nickel catalyst | reforming hơi nước, quá trình sản xuất hydrogen từ methane và hơi nước [?]
+6. Haber process (n phr) /ˈhɑːbə ˌprəʊses/: the industrial process that makes ammonia from nitrogen and hydrogen over an iron catalyst | quy trình Haber, phương pháp Haber–Bosch
+7. contact process (n phr) /ˈkɒntækt ˌprəʊses/: the industrial process that makes sulfuric acid, using a vanadium oxide catalyst | phương pháp tiếp xúc
+8. Solvay process (n phr) /ˈsɒlveɪ ˌprəʊses/: the industrial process that makes sodium carbonate from salt brine, limestone and ammonia | phương pháp Solvay, phương pháp sản xuất soda
+9. chlor-alkali process (n phr) /ˌklɔːr ˈælkəlaɪ ˌprəʊses/: the electrolysis of brine to make chlorine, hydrogen and sodium hydroxide | điện phân dung dịch muối ăn có màng ngăn, sản xuất xút – chlorine [?]
+10. brine (n) /braɪn/: water with a lot of salt dissolved in it | nước muối đặc, dung dịch muối ăn đậm đặc
+11. membrane cell (n phr) /ˈmembreɪn ˌsel/: an electrolysis cell with a thin wall that lets only sodium ions pass | bình điện phân có màng ngăn
+12. smelting (n) /ˈsmeltɪŋ/: heating an ore strongly so that the metal in it is taken out | sự luyện quặng, sự nấu chảy quặng
+13. flue dust (n phr) /ˈfluː ˌdʌst/: fine dust carried out of a furnace with its waste gases | bụi lò, bụi khói lò
+14. anode slime (n phr) /ˈænəʊd ˌslaɪm/: the sludge that collects under the anodes when copper is purified by electrolysis | bùn anode [?]
+15. fluorspar (n) /ˈflʊəspɑː/: a mineral made of calcium fluoride, CaF₂, the main source of fluorine | fluorite, khoáng fluorite (CaF₂)
+16. phosphate rock (n phr) /ˈfɒsfeɪt ˌrɒk/: rock rich in calcium phosphate, mined to make fertilisers | quặng phosphate, quặng apatite
+17. potash (n) /ˈpɒtæʃ/: potassium compounds, mainly potassium chloride, used as fertiliser | potash, phân kali
+18. sulfuric acid (n phr) /sʌlˌfjʊərɪk ˈæsɪd/: a strong acid, H₂SO₄, and one of the most important industrial chemicals | sulfuric acid, axit sunfuric
+19. phosphoric acid (n phr) /fɒsˌfɒrɪk ˈæsɪd/: the acid H₃PO₄, made from phosphate rock and used to make fertilisers | phosphoric acid, axit photphoric
+20. hydrogen fluoride (n phr) /ˌhaɪdrədʒən ˈflɔːraɪd/: a very dangerous gas, HF, made from fluorspar and used to make fluorine compounds | hydrogen fluoride, HF
+21. sulfur dioxide (n phr) /ˌsʌlfə daɪˈɒksaɪd/: a choking gas, SO₂, made when sulfur burns | sulfur dioxide, khí SO₂
+22. sulfur trioxide (n phr) /ˌsʌlfə traɪˈɒksaɪd/: the oxide SO₃, which reacts with water to give sulfuric acid | sulfur trioxide, SO₃
+23. fractional distillation (n phr) /ˌfrækʃənl ˌdɪstɪˈleɪʃn/: separating a mixture of liquids by their different boiling points | chưng cất phân đoạn
+24. liquefy (v) /ˈlɪkwɪfaɪ/: to turn a gas into a liquid, usually by cooling it | hoá lỏng
+25. absorption tower (n phr) /əbˈzɔːpʃn ˌtaʊə/: a tall tank where a gas is taken up by a liquid | tháp hấp thụ
+26. wood preservative (n phr) /ˈwʊd prɪˌzɜːvətɪv/: a chemical forced into wood to stop it rotting or being eaten by insects | chất bảo quản gỗ
+27. flame retardant (n phr) /ˈfleɪm rɪˌtɑːdənt/: a chemical added to a material to make it harder to set on fire | chất chống cháy, chất làm chậm cháy
+28. opacifier (n) /əʊˈpæsɪfaɪə/: a substance added to a glaze or glass to stop light passing through | chất làm đục, chất cản quang trong men [?]
+
+# ualloy · Alloys at work · Hợp kim
+1. alloying element (n phr) /əˈlɔɪɪŋ ˌelɪmənt/: an element added in small amounts to a metal to change its properties | nguyên tố hợp kim
+2. ferroalloy (n) /ˌferəʊˈælɔɪ/: an alloy of iron with a lot of another element, used to add that element to steel | hợp kim ferro, fero hợp kim [?]
+3. carbon steel (n phr) /ˌkɑːbən ˈstiːl/: steel whose main added element is carbon | thép carbon
+4. stainless steel (n phr) /ˌsteɪnləs ˈstiːl/: steel with chromium added so that it does not rust | thép không gỉ, inox
+5. cast iron (n phr) /ˌkɑːst ˈaɪən/: iron with a lot of carbon, poured into moulds; it is hard but brittle | gang
+6. superalloy (n) /ˈsuːpərælɔɪ/: an alloy that stays strong at very high temperatures, as in jet engines | siêu hợp kim
+7. brass (n) /brɑːs/: a yellow alloy of copper and zinc | đồng thau
+8. bronze (n) /brɒnz/: a brown alloy of copper and tin | đồng thanh, đồng điếu
+9. solder (n) /ˈsəʊldə/: an alloy that melts easily, used to join metal parts and wires | thiếc hàn, hợp kim hàn
+> American English says it with no l sound: sodder.
+10. fusible alloy (n phr) /ˌfjuːzəbl ˈælɔɪ/: an alloy that melts at a low temperature, as in fire sprinkler triggers | hợp kim dễ nóng chảy
+11. lead-free (adj) /ˌled ˈfriː/: containing no lead | không chứa chì
+12. lattice (n) /ˈlætɪs/: a regular pattern of particles repeated in every direction | mạng tinh thể
+13. slip (n) /slɪp/: the sliding of layers of metal atoms over each other when a metal is bent | sự trượt (của các lớp nguyên tử)
+> Atoms of a different size in an alloy get in the way of slip, so the alloy is harder.
+14. ductile (adj) /ˈdʌktaɪl/: able to be pulled into a thin wire without breaking | dễ kéo sợi, có tính dẻo
+15. hardness (n) /ˈhɑːdnəs/: how well a material resists being scratched or dented | độ cứng
+16. tensile strength (n phr) /ˌtensaɪl ˈstreŋθ/: how hard a material can be pulled before it breaks | độ bền kéo
+17. corrosion (n) /kəˈrəʊʒn/: the slow damage of a metal by reaction with air, water or acid | sự ăn mòn kim loại
+18. corrosion resistance (n phr) /kəˈrəʊʒn rɪˌzɪstəns/: the ability of a material not to be damaged by corrosion | khả năng chống ăn mòn
+19. heat-resistant (adj) /ˌhiːt rɪˈzɪstənt/: not damaged or weakened by high temperatures | chịu nhiệt
+20. strength-to-weight ratio (n phr) /ˌstreŋθ tə ˈweɪt ˌreɪʃiəʊ/: how strong a material is compared with how heavy it is | tỉ lệ độ bền trên khối lượng [?]
+
+# ubattery · Batteries · Pin và ắc quy
+1. electrochemical cell (n phr) /ɪˌlektrəʊˌkemɪkl ˈsel/: a device that turns chemical energy into electrical energy | pin điện hoá
+2. battery (n) /ˈbætəri/: one or more cells joined together to supply electricity | pin, ắc quy
+> In chemistry, a cell is one unit; a battery is strictly two or more cells.
+3. anode (n) /ˈænəʊd/: the electrode where oxidation happens; in a battery it is the negative terminal | anode, cực âm của pin
+4. cathode (n) /ˈkæθəʊd/: the electrode where reduction happens; in a battery it is the positive terminal | cathode, cực dương của pin
+> In electrolysis the signs swap: the anode is positive and the cathode is negative.
+5. electrolyte (n) /ɪˈlektrəlaɪt/: a liquid or paste with ions that can move, so that it conducts electricity | chất điện li
+6. terminal (n) /ˈtɜːmɪnl/: one of the two ends of a battery where a wire is connected | cực, đầu cực
+7. separator (n) /ˈsepəreɪtə/: a thin sheet between the electrodes that lets ions pass but stops them touching | màng ngăn
+8. oxidation (n) /ˌɒksɪˈdeɪʃn/: the loss of electrons by a substance | sự oxi hoá, quá trình oxi hoá
+9. redox reaction (n phr) /ˈriːdɒks riˌækʃn/: a reaction in which one substance loses electrons and another gains them | phản ứng oxi hoá – khử
+10. discharge (v) /dɪsˈtʃɑːdʒ/: to give out stored electrical energy | phóng điện
+11. recharge (v) /ˌriːˈtʃɑːdʒ/: to put electrical energy back into a battery | sạc lại, nạp lại điện
+12. rechargeable (adj) /ˌriːˈtʃɑːdʒəbl/: able to be charged again after it has been used | sạc lại được
+13. lithium-ion battery (n phr) /ˌlɪθiəm ˌaɪən ˈbætəri/: a light rechargeable battery in which lithium ions move between the electrodes | pin lithium-ion, pin Li-ion
+14. lead–acid battery (n phr) /ˌled ˈæsɪd ˌbætəri/: a heavy rechargeable battery with lead plates in sulfuric acid, used in cars | ắc quy chì, ắc quy chì – acid
+15. alkaline battery (n phr) /ˌælkəlaɪn ˈbætəri/: a common single-use battery with zinc, manganese dioxide and an alkaline electrolyte | pin kiềm
+
+# ucatalyst · Catalysts · Chất xúc tác
+1. rate of reaction (n phr) /ˌreɪt əv riˈækʃn/: how fast reactants are used up or products are made | tốc độ phản ứng
+2. activation energy (n phr) /ˌæktɪˈveɪʃn ˌenədʒi/: the smallest amount of energy that particles need to react when they collide | năng lượng hoạt hoá
+3. heterogeneous catalyst (n phr) /ˌhetərəˌdʒiːniəs ˈkætəlɪst/: a catalyst in a different state from the reactants, such as a solid with gases | chất xúc tác dị thể
+4. homogeneous catalyst (n phr) /ˌhɒməˌdʒiːniəs ˈkætəlɪst/: a catalyst in the same state as the reactants | chất xúc tác đồng thể
+5. adsorption (n) /ədˈzɔːpʃn/: the sticking of particles onto the surface of a solid | sự hấp phụ
+> Adsorption happens on a surface; absorption means taking something in.
+6. active surface (n phr) /ˌæktɪv ˈsɜːfɪs/: the part of a solid catalyst where reacting particles stick and react | bề mặt hoạt động của chất xúc tác [?]
+7. catalyst support (n phr) /ˈkætəlɪst səˌpɔːt/: a material that holds a thin layer of catalyst so that a large surface is exposed | chất mang xúc tác
+8. promoter (n) /prəˈməʊtə/: a substance added to a catalyst to make it work better | chất trợ xúc tác, chất kích hoạt xúc tác [?]
+9. catalyst poisoning (n phr) /ˈkætəlɪst ˌpɔɪzənɪŋ/: the loss of a catalyst's activity when an impurity covers its surface | sự ngộ độc xúc tác
+10. platinum-group metal (n phr) /ˌplætɪnəm ˈɡruːp ˌmetl/: one of six rare metals, such as platinum, palladium and rhodium, used as catalysts | kim loại nhóm platinum, kim loại nhóm bạch kim
+11. catalytic converter (n phr) /ˌkætəˌlɪtɪk kənˈvɜːtə/: a part of a car exhaust that turns harmful gases into less harmful ones | bộ chuyển đổi xúc tác
+12. exhaust gas (n phr) /ɪɡˈzɔːst ˌɡæs/: the waste gas that comes out of an engine | khí thải
+13. nitrogen oxides (n phr) /ˌnaɪtrədʒən ˈɒksaɪdz/: harmful gases such as NO and NO₂, made in hot engines; written NOₓ | các oxide của nitrogen, NOₓ
+14. cracking (n) /ˈkrækɪŋ/: breaking large hydrocarbon molecules into smaller, more useful ones, often with a catalyst | sự cracking, phản ứng cracking
+15. zeolite (n) /ˈziːəlaɪt/: a mineral full of tiny holes, used as a catalyst in cracking and to dry gases | zeolite
+
+# umade · Made, not mined · Nguyên tố nhân tạo
+1. man-made (adj) /ˌmæn ˈmeɪd/: made by people, not found in nature | nhân tạo
+2. transuranium element (n phr) /ˌtrænzjʊˌreɪniəm ˈelɪmənt/: any element with an atomic number greater than 92, uranium's | nguyên tố siêu urani, nguyên tố sau urani
+3. superheavy element (n phr) /ˌsuːpəˌhevi ˈelɪmənt/: an element with atomic number 104 or more, made only a few atoms at a time | nguyên tố siêu nặng
+4. nuclide (n) /ˈnjuːklaɪd/: one particular kind of nucleus, with a set number of protons and neutrons | nuclide, hạt nhân xác định [?]
+5. nuclear reactor (n phr) /ˌnjuːkliə riˈæktə/: a machine in which nuclei split in a controlled way, giving out energy and neutrons | lò phản ứng hạt nhân
+6. neutron capture (n phr) /ˈnjuːtrɒn ˌkæptʃə/: when a nucleus takes in a neutron and becomes a heavier isotope | sự bắt neutron
+7. particle accelerator (n phr) /ˈpɑːtɪkl əkˌseləreɪtə/: a machine that uses electric and magnetic fields to make particles move very fast | máy gia tốc hạt
+8. beam (n) /biːm/: a narrow stream of fast particles aimed at a target | chùm hạt
+9. target (n) /ˈtɑːɡɪt/: a thin layer of material that a beam of particles is fired at | bia, hạt nhân bia [?]
+10. collide (v) /kəˈlaɪd/: to hit each other while moving | va chạm
+11. nuclear fusion (n phr) /ˌnjuːkliə ˈfjuːʒn/: the joining of two nuclei to make one heavier nucleus | phản ứng tổng hợp hạt nhân
+12. radioactive decay (n phr) /ˌreɪdiəʊˌæktɪv dɪˈkeɪ/: the change of an unstable nucleus into another nucleus, giving out radiation | sự phân rã phóng xạ
+13. half-life (n) /ˈhɑːf laɪf/: the time it takes for half of the nuclei in a sample to decay | chu kì bán rã
+> The plural is half-lives.
+14. parent nucleus (n phr) /ˌpeərənt ˈnjuːkliəs/: the nucleus before it decays | hạt nhân mẹ
+15. daughter nucleus (n phr) /ˌdɔːtə ˈnjuːkliəs/: the new nucleus formed when another nucleus decays | hạt nhân con
+16. decay chain (n phr) /dɪˈkeɪ ˌtʃeɪn/: a series of decays in which each new nucleus decays in turn | chuỗi phân rã
+17. alpha particle (n phr) /ˈælfə ˌpɑːtɪkl/: two protons and two neutrons together, the same as a helium nucleus | hạt alpha
+18. alpha decay (n phr) /ˈælfə dɪˌkeɪ/: decay in which a nucleus gives out an alpha particle, so Z falls by 2 | phân rã alpha
+19. beta decay (n phr) /ˈbiːtə dɪˌkeɪ/: decay in which a neutron turns into a proton and an electron is given out | phân rã beta
+20. spontaneous fission (n phr) /spɒnˌteɪniəs ˈfɪʃn/: the splitting of a heavy nucleus into two smaller nuclei on its own | sự phân hạch tự phát

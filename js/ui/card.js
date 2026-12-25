@@ -1,5 +1,6 @@
 /* The element card: a sheet with the element's name (IPA, read aloud), its atom and its facts.
    It says plainly where the planetary picture stops being true. */
+import { openInAction, usePanelHTML } from './elemuses.js';
 import { CAT, META, cfgPretty, groupLabel } from '../engine/elements.js';
 import { gainOne, loseOne, showAtom, stopBuild, toggleBuild, toggleSubs } from './atom.js';
 import { clearMarks } from './table.js';
@@ -46,7 +47,7 @@ function notes(e) {
 }
 
 export function openCard(e) {
-  if (!wordsReady() && (USE_ELS.includes(e.z) || BODY_ELS.includes(e.z) || MEET_ELS.includes(e.z))) loadWords().then(() => { if (open === e) openCard(e); }, () => {});
+  if (!wordsReady()) loadWords().then(() => { if (open === e) openCard(e); }, () => {});
   open = e; openedAt = performance.now();
   $('#cTile').className = 'tile c-' + e.cat;
   $('#cTile').innerHTML = `<span class="z">${e.z}</span>${esc(e.s)}`;
@@ -56,7 +57,7 @@ export function openCard(e) {
   $('#cSay').hidden = !canSpeak();
   showAtom(e);
   const pages = pagesFor(e.z);
-  $('#cFacts').innerHTML = `<p class="use">${esc(e.use)}</p>` +
+  $('#cFacts').innerHTML = (wordsReady() ? usePanelHTML(e) : `<p class="use">${esc(e.use)}</p>`) +
     pages.map(([lead, pg]) => `<div class="btnrow"><button type="button" class="btn" data-usepage="${pg.id}">${esc(lead)}: ${esc(pg.title.replace(/^[^:]+:\s*/, '').replace(/^./, c => c.toLowerCase()))}</button></div>`).join('') +
     `<div class="small">Electron configuration</div><div class="cfg" style="text-align:left">${esc(cfgPretty(e.cfg))}</div>` +
     facts(e) + notes(e) +
@@ -87,6 +88,7 @@ export function init() {
   $('#aSub').addEventListener('click', toggleSubs);
   $('#cFacts').addEventListener('click', ev => {
     const u = ev.target.closest('[data-usepage]'); if (u) { closeCard(); openUse(u.dataset.usepage); }
+    const a = ev.target.closest('[data-action]'); if (a) { closeCard(); openInAction(+a.dataset.action); }
     const w = ev.target.closest('[data-word]'); if (w) { closeCard(); openWord(w.dataset.word); }
   });
   addEventListener('keydown', ev => { if (ev.key === 'Escape') closeCard(); });
